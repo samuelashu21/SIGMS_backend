@@ -228,6 +228,10 @@ import examinationScheduleRoutes from '../../timetables/routes/examination-sched
 import schoolHolidayRoutes from '../../timetables/routes/school-holiday.routes.js';
 import academicCalendarEventRoutes from '../../timetables/routes/academic-calendar-event.routes.js';
 import timetablePublicationRoutes from '../../timetables/routes/timetable-publication.routes.js';
+import userNotificationRoutes
+  from '../../notifications/routes/user-notification.routes.js';
+import notificationDeliveryRoutes
+  from '../../notifications/routes/notification-delivery.routes.js';
  
 
 const router = Router();
@@ -1309,4 +1313,12 @@ router.use('/:schoolId/holidays', schoolHolidayRoutes);
 router.use('/:schoolId/calendar-events', academicCalendarEventRoutes);
 
 router.use('/:schoolId/timetables', timetablePublicationRoutes);
+
+router.use('/:schoolId/notifications', userNotificationRoutes);
+
+router.use(
+  '/:schoolId/notification-deliveries',
+  notificationDeliveryRoutes
+);
+
 export default router;

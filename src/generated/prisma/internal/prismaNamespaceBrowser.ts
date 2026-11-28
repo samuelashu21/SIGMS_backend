@@ -137,7 +137,10 @@ export const ModelName = {
   Timetable: 'Timetable',
   TimetableEntry: 'TimetableEntry',
   SubjectSchedulingRequirement: 'SubjectSchedulingRequirement',
-  SchoolHoliday: 'SchoolHoliday'
+  SchoolHoliday: 'SchoolHoliday',
+  Notification: 'Notification',
+  NotificationPreference: 'NotificationPreference',
+  NotificationDelivery: 'NotificationDelivery'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1816,6 +1819,57 @@ export const SchoolHolidayScalarFieldEnum = {
 } as const
 
 export type SchoolHolidayScalarFieldEnum = (typeof SchoolHolidayScalarFieldEnum)[keyof typeof SchoolHolidayScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  recipientId: 'recipientId',
+  actorId: 'actorId',
+  category: 'category',
+  priority: 'priority',
+  title: 'title',
+  message: 'message',
+  actionUrl: 'actionUrl',
+  metadata: 'metadata',
+  readAt: 'readAt',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const NotificationPreferenceScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  userId: 'userId',
+  inAppEnabled: 'inAppEnabled',
+  emailEnabled: 'emailEnabled',
+  categoryPreferences: 'categoryPreferences',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NotificationPreferenceScalarFieldEnum = (typeof NotificationPreferenceScalarFieldEnum)[keyof typeof NotificationPreferenceScalarFieldEnum]
+
+
+export const NotificationDeliveryScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  notificationId: 'notificationId',
+  channel: 'channel',
+  status: 'status',
+  attempts: 'attempts',
+  lastAttemptAt: 'lastAttemptAt',
+  deliveredAt: 'deliveredAt',
+  failureReason: 'failureReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NotificationDeliveryScalarFieldEnum = (typeof NotificationDeliveryScalarFieldEnum)[keyof typeof NotificationDeliveryScalarFieldEnum]
 
 
 export const SortOrder = {

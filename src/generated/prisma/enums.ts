@@ -664,3 +664,48 @@ export const SchoolHolidayType = {
 } as const
 
 export type SchoolHolidayType = (typeof SchoolHolidayType)[keyof typeof SchoolHolidayType]
+
+
+export const NotificationCategory = {
+  GENERAL: 'GENERAL',
+  ACADEMIC: 'ACADEMIC',
+  ATTENDANCE: 'ATTENDANCE',
+  EXAMINATION: 'EXAMINATION',
+  MARKS: 'MARKS',
+  RESULTS: 'RESULTS',
+  REPORT: 'REPORT',
+  ADMISSION: 'ADMISSION',
+  ENROLLMENT: 'ENROLLMENT',
+  TIMETABLE: 'TIMETABLE',
+  ANNOUNCEMENT: 'ANNOUNCEMENT',
+  SYSTEM: 'SYSTEM'
+} as const
+
+export type NotificationCategory = (typeof NotificationCategory)[keyof typeof NotificationCategory]
+
+
+export const NotificationPriority = {
+  LOW: 'LOW',
+  NORMAL: 'NORMAL',
+  HIGH: 'HIGH',
+  URGENT: 'URGENT'
+} as const
+
+export type NotificationPriority = (typeof NotificationPriority)[keyof typeof NotificationPriority]
+
+
+export const NotificationChannel = {
+  IN_APP: 'IN_APP',
+  EMAIL: 'EMAIL'
+} as const
+
+export type NotificationChannel = (typeof NotificationChannel)[keyof typeof NotificationChannel]
+
+
+export const NotificationDeliveryStatus = {
+  PENDING: 'PENDING',
+  SENT: 'SENT',
+  FAILED: 'FAILED'
+} as const
+
+export type NotificationDeliveryStatus = (typeof NotificationDeliveryStatus)[keyof typeof NotificationDeliveryStatus]

@@ -115,6 +115,10 @@ model School {
   subjectSchedulingRequirements SubjectSchedulingRequirement[]
   schoolHolidays SchoolHoliday[]
 
+  notifications Notification[]
+  notificationPreferences NotificationPreference[]
+  notificationDeliveries NotificationDelivery[]
+
   @@index([schoolType], map: "schools_school_type_idx")
   @@index([region, zone], map: "schools_region_zone_idx")
   @@index([isActive], map: "schools_is_active_idx")
@@ -304,6 +308,10 @@ model User {
 
   submittedTimetables Timetable[] @relation("TimetableSubmitter")
   approvedTimetables Timetable[] @relation("TimetableApprover")
+
+  receivedNotifications Notification[] @relation("NotificationRecipient")
+  createdNotifications Notification[] @relation("NotificationActor")
+  notificationPreferences NotificationPreference[]
  
   createdPromotionConfigurations PromotionConfiguration[] @relation("PromotionConfigurationCreator")
   updatedPromotionConfigurations PromotionConfiguration[] @relation("PromotionConfigurationUpdater")
@@ -3913,4 +3921,143 @@ model SchoolHoliday {
   @@index([schoolId, academicYearId, startDate, endDate])
   @@index([schoolId, isActive])
   @@map("school_holidays")
+}
+
+
+
+
+
+enum NotificationCategory {
+  GENERAL
+  ACADEMIC
+  ATTENDANCE
+  EXAMINATION
+  MARKS
+  RESULTS
+  REPORT
+  ADMISSION
+  ENROLLMENT
+  TIMETABLE
+  ANNOUNCEMENT
+  SYSTEM
+  @@map("notification_categories")
+}
+
+enum NotificationPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+  @@map("notification_priorities")
+}
+
+enum NotificationChannel {
+  IN_APP
+  EMAIL
+  @@map("notification_channels")
+}
+
+enum NotificationDeliveryStatus {
+  PENDING
+  SENT
+  FAILED
+  @@map("notification_delivery_statuses")
+}
+
+
+
+model Notification {
+  id String @id @default(uuid()) @db.Uuid
+
+  schoolId String @map("school_id") @db.Uuid
+  recipientId String @map("recipient_id") @db.Uuid
+  actorId String? @map("actor_id") @db.Uuid
+
+  category NotificationCategory @default(GENERAL)
+  priority NotificationPriority @default(NORMAL)
+
+  title String @db.VarChar(200)
+  message String @db.Text
+
+  actionUrl String? @map("action_url") @db.VarChar(500)
+  metadata Json?
+
+  readAt DateTime? @map("read_at") @db.Timestamptz(3)
+  expiresAt DateTime? @map("expires_at") @db.Timestamptz(3)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  school School @relation(fields: [schoolId],references: [id],onDelete: Restrict)
+
+  recipient User @relation("NotificationRecipient",fields: [recipientId],references: [id],onDelete: Restrict)
+
+  actor User? @relation("NotificationActor", fields: [actorId],references: [id],onDelete: SetNull)
+
+  deliveries NotificationDelivery[]
+
+  @@unique([id, schoolId])
+  @@index([schoolId, recipientId, createdAt])
+  @@index([schoolId, recipientId, readAt])
+  @@index([schoolId, category, createdAt])
+  @@index([expiresAt])
+  @@map("notifications")
+}
+
+
+
+model NotificationPreference {
+  id String @id @default(uuid()) @db.Uuid
+
+  schoolId String @map("school_id") @db.Uuid
+  userId String @map("user_id") @db.Uuid
+
+  inAppEnabled Boolean @default(true) @map("in_app_enabled")
+  emailEnabled Boolean @default(false) @map("email_enabled")
+
+  categoryPreferences Json? @map("category_preferences")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  school School @relation(fields: [schoolId],references: [id],onDelete: Restrict)
+
+  user User @relation(fields: [userId],references: [id],onDelete: Restrict)
+
+  @@unique([schoolId, userId])
+  @@unique([id, schoolId])
+  @@index([userId])
+  @@map("notification_preferences")
+}
+
+
+
+model NotificationDelivery {
+  id String @id @default(uuid()) @db.Uuid
+
+  schoolId String @map("school_id") @db.Uuid
+  notificationId String @map("notification_id") @db.Uuid
+
+  channel NotificationChannel
+  status NotificationDeliveryStatus @default(PENDING)
+
+  attempts Int @default(0)
+
+  lastAttemptAt DateTime? @map("last_attempt_at") @db.Timestamptz(3)
+  deliveredAt DateTime? @map("delivered_at") @db.Timestamptz(3)
+
+  failureReason String? @map("failure_reason") @db.Text
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  school School @relation(fields: [schoolId],references: [id],onDelete: Restrict)
+
+  notification Notification @relation(fields: [notificationId, schoolId],references: [id, schoolId],onDelete: Restrict)
+
+  @@unique([schoolId, notificationId, channel])
+  @@unique([id, schoolId])
+  @@index([schoolId, status, createdAt])
+  @@index([notificationId])
+  @@map("notification_deliveries")
 }

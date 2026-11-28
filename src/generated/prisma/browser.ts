@@ -452,3 +452,18 @@ export type SubjectSchedulingRequirement = Prisma.SubjectSchedulingRequirementMo
  * 
  */
 export type SchoolHoliday = Prisma.SchoolHolidayModel
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel
+/**
+ * Model NotificationPreference
+ * 
+ */
+export type NotificationPreference = Prisma.NotificationPreferenceModel
+/**
+ * Model NotificationDelivery
+ * 
+ */
+export type NotificationDelivery = Prisma.NotificationDeliveryModel
