@@ -2,6 +2,13 @@
 import { prisma } from '../../../database/index.js';
 import { AppError } from '../../../utils/app-error.js';
 
+import {
+  emitPublishedAnnouncement,
+  emitUpdatedAnnouncement
+} from './realtime-announcement.service.js';
+
+import { resolveAnnouncementRecipients } from './announcement-recipient.service.js';
+
 type SourceType = 'SCHOOL' | 'CLASS' | 'TEACHER';
 
 const getAnnouncement = async (
@@ -99,7 +106,7 @@ export const publishAnnouncement = async (
   actorId: string,
   remarks?: string
 ) => {
-  return prisma.$transaction(async (tx) => {
+  const result = await prisma.$transaction(async (tx) => {
     const announcement = await getAnnouncement(
       schoolId,
       announcementId,
@@ -179,6 +186,41 @@ export const publishAnnouncement = async (
 
     return { announcementId, status: 'PUBLISHED' };
   });
+
+  // Retrieve the published announcement after transaction commits.
+  let announcement;
+
+  if (sourceType === 'SCHOOL') {
+    announcement = await prisma.schoolAnnouncement.findFirst({
+      where: { id: announcementId, schoolId }
+    });
+  } else if (sourceType === 'CLASS') {
+    announcement = await prisma.classAnnouncement.findFirst({
+      where: { id: announcementId, schoolId }
+    });
+  } else {
+    announcement = await prisma.teacherAnnouncement.findFirst({
+      where: { id: announcementId, schoolId }
+    });
+  }
+
+  // Notify connected recipients about publication.
+  if (announcement) {
+    await emitPublishedAnnouncement(sourceType, {
+      id: announcement.id,
+      schoolId,
+      title: announcement.title,
+      content: announcement.content,
+      priority: announcement.priority,
+      audience: 'audience' in announcement
+        ? announcement.audience
+        : undefined,
+      publishedAt: announcement.publishedAt,
+      expiresAt: announcement.expiresAt
+    });
+  }
+
+  return result;
 };
 
 export const cancelScheduledAnnouncement = async (
@@ -240,7 +282,7 @@ export const archiveAnnouncement = async (
   actorId: string,
   remarks?: string
 ) => {
-  return prisma.$transaction(async (tx) => {
+  const result = await prisma.$transaction(async (tx) => {
     const announcement = await getAnnouncement(
       schoolId,
       announcementId,
@@ -298,6 +340,37 @@ export const archiveAnnouncement = async (
 
     return { announcementId, status: 'ARCHIVED' };
   });
+
+  // Resolve recipients after the archive transaction commits.
+  const recipients = await resolveAnnouncementRecipients(
+    schoolId,
+    announcementId,
+    sourceType
+  );
+
+  // Retrieve the archived announcement.
+  const announcement = await getAnnouncement(
+    schoolId,
+    announcementId,
+    sourceType
+  );
+
+  // Notify connected recipients about the update.
+  if (announcement && recipients.recipientIds.length > 0) {
+    await emitUpdatedAnnouncement(
+      schoolId,
+      recipients.recipientIds,
+      {
+        id: announcement.id,
+        title: announcement.title,
+        content: announcement.content,
+        status: announcement.status,
+        publishedAt: announcement.publishedAt
+      }
+    );
+  }
+
+  return result;
 };
 
 export const getAnnouncementPublicationHistory = async (

@@ -7,9 +7,13 @@ import { AppError } from '../../../utils/app-error.js';
 import type {
   CreateNotificationInput
 } from '../types/notification.types.js';
+
 import {
   getDefaultNotificationPriority
 } from '../constants/notification-categories.js';
+
+import { emitNewNotification } from
+  './realtime-notification.service.js';
 
 const validateRecipient = async (
   tx: Prisma.TransactionClient,
@@ -40,7 +44,7 @@ export const createNotification = async (
   schoolId: string,
   input: CreateNotificationInput
 ) => {
-  return prisma.$transaction(async (tx) => {
+  const notification = await prisma.$transaction(async (tx) => {
     await validateRecipient(tx, schoolId, input.recipientId);
 
     if (input.actorId) {
@@ -53,11 +57,15 @@ export const createNotification = async (
         recipientId: input.recipientId,
         actorId: input.actorId,
         category: input.category,
-        priority: input.priority ?? getDefaultNotificationPriority(input.category),
+        priority:
+          input.priority ??
+          getDefaultNotificationPriority(input.category),
         title: input.title,
         message: input.message,
         actionUrl: input.actionUrl,
-        metadata: input.metadata as Prisma.InputJsonObject | undefined,
+        metadata: input.metadata as
+          | Prisma.InputJsonObject
+          | undefined,
         expiresAt: input.expiresAt,
         deliveries: {
           create: {
@@ -74,6 +82,11 @@ export const createNotification = async (
 
     return notification;
   });
+
+  // Emit only after the database transaction commits.
+  emitNewNotification(notification);
+
+  return notification;
 };
 
 export const createBulkNotifications = async (
@@ -83,7 +96,7 @@ export const createBulkNotifications = async (
 ) => {
   const uniqueRecipientIds = [...new Set(recipientIds)];
 
-  return prisma.$transaction(async (tx) => {
+  const notifications = await prisma.$transaction(async (tx) => {
     const memberships = await tx.userSchoolMembership.findMany({
       where: {
         schoolId,
@@ -94,7 +107,9 @@ export const createBulkNotifications = async (
           deletedAt: null
         }
       },
-      select: { userId: true }
+      select: {
+        userId: true
+      }
     });
 
     const validRecipientIds = new Set(
@@ -116,7 +131,9 @@ export const createBulkNotifications = async (
             recipientId,
             actorId: input.actorId,
             category: input.category,
-           priority: input.priority ?? getDefaultNotificationPriority(input.category),
+            priority:
+              input.priority ??
+              getDefaultNotificationPriority(input.category),
             title: input.title,
             message: input.message,
             actionUrl: input.actionUrl,
@@ -138,4 +155,11 @@ export const createBulkNotifications = async (
 
     return notifications;
   });
+
+  // Emit each notification only after the bulk transaction commits.
+  for (const notification of notifications) {
+    emitNewNotification(notification);
+  }
+
+  return notifications;
 };

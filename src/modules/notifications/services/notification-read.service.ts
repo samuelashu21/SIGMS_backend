@@ -2,6 +2,10 @@
 import { prisma } from '../../../database/index.js';
 import { AppError } from '../../../utils/app-error.js';
 
+import {
+  emitNotificationRead
+} from './realtime-notification.service.js';
+
 export const markNotificationAsRead = async (
   schoolId: string,
   userId: string,
@@ -35,7 +39,7 @@ export const markNotificationAsRead = async (
     return notification;
   }
 
-  return prisma.notification.update({
+  const updatedNotification = await prisma.notification.update({
     where: {
       id: notificationId
     },
@@ -43,6 +47,16 @@ export const markNotificationAsRead = async (
       readAt: new Date()
     }
   });
+
+  // Emit the read event only after the database update succeeds.
+  emitNotificationRead(
+    schoolId,
+    userId,
+    notificationId,
+    updatedNotification.readAt
+  );
+
+  return updatedNotification;
 };
 
 export const markAllNotificationsAsRead = async (

@@ -15,3 +15,5 @@ export * from './validators/class-announcement.validator.js';
 export * from './validators/teacher-announcement.validator.js';
 export * from './validators/announcement-target.validator.js';
 export * from './validators/announcement-publication.validator.js';
+
+export * from './services/realtime-announcement.service.js';
