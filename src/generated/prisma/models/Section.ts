@@ -272,6 +272,8 @@ export type SectionWhereInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryListRelationFilter
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryListRelationFilter
   timetables?: Prisma.TimetableListRelationFilter
+  classAnnouncements?: Prisma.ClassAnnouncementListRelationFilter
+  teacherAnnouncements?: Prisma.TeacherAnnouncementListRelationFilter
 }
 
 export type SectionOrderByWithRelationInput = {
@@ -301,6 +303,8 @@ export type SectionOrderByWithRelationInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryOrderByRelationAggregateInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryOrderByRelationAggregateInput
   timetables?: Prisma.TimetableOrderByRelationAggregateInput
+  classAnnouncements?: Prisma.ClassAnnouncementOrderByRelationAggregateInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementOrderByRelationAggregateInput
 }
 
 export type SectionWhereUniqueInput = Prisma.AtLeast<{
@@ -336,6 +340,8 @@ export type SectionWhereUniqueInput = Prisma.AtLeast<{
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryListRelationFilter
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryListRelationFilter
   timetables?: Prisma.TimetableListRelationFilter
+  classAnnouncements?: Prisma.ClassAnnouncementListRelationFilter
+  teacherAnnouncements?: Prisma.TeacherAnnouncementListRelationFilter
 }, "id" | "academicYearId_gradeId_name" | "id_schoolId" | "id_schoolId_gradeId_academicYearId">
 
 export type SectionOrderByWithAggregationInput = {
@@ -396,6 +402,8 @@ export type SectionCreateInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateInput = {
@@ -422,6 +430,8 @@ export type SectionUncheckedCreateInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUpdateInput = {
@@ -448,6 +458,8 @@ export type SectionUpdateInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateInput = {
@@ -474,6 +486,8 @@ export type SectionUncheckedUpdateInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateManyInput = {
@@ -927,6 +941,34 @@ export type SectionUpdateOneRequiredWithoutTimetablesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SectionUpdateToOneWithWhereWithoutTimetablesInput, Prisma.SectionUpdateWithoutTimetablesInput>, Prisma.SectionUncheckedUpdateWithoutTimetablesInput>
 }
 
+export type SectionCreateNestedOneWithoutClassAnnouncementsInput = {
+  create?: Prisma.XOR<Prisma.SectionCreateWithoutClassAnnouncementsInput, Prisma.SectionUncheckedCreateWithoutClassAnnouncementsInput>
+  connectOrCreate?: Prisma.SectionCreateOrConnectWithoutClassAnnouncementsInput
+  connect?: Prisma.SectionWhereUniqueInput
+}
+
+export type SectionUpdateOneRequiredWithoutClassAnnouncementsNestedInput = {
+  create?: Prisma.XOR<Prisma.SectionCreateWithoutClassAnnouncementsInput, Prisma.SectionUncheckedCreateWithoutClassAnnouncementsInput>
+  connectOrCreate?: Prisma.SectionCreateOrConnectWithoutClassAnnouncementsInput
+  upsert?: Prisma.SectionUpsertWithoutClassAnnouncementsInput
+  connect?: Prisma.SectionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SectionUpdateToOneWithWhereWithoutClassAnnouncementsInput, Prisma.SectionUpdateWithoutClassAnnouncementsInput>, Prisma.SectionUncheckedUpdateWithoutClassAnnouncementsInput>
+}
+
+export type SectionCreateNestedOneWithoutTeacherAnnouncementsInput = {
+  create?: Prisma.XOR<Prisma.SectionCreateWithoutTeacherAnnouncementsInput, Prisma.SectionUncheckedCreateWithoutTeacherAnnouncementsInput>
+  connectOrCreate?: Prisma.SectionCreateOrConnectWithoutTeacherAnnouncementsInput
+  connect?: Prisma.SectionWhereUniqueInput
+}
+
+export type SectionUpdateOneRequiredWithoutTeacherAnnouncementsNestedInput = {
+  create?: Prisma.XOR<Prisma.SectionCreateWithoutTeacherAnnouncementsInput, Prisma.SectionUncheckedCreateWithoutTeacherAnnouncementsInput>
+  connectOrCreate?: Prisma.SectionCreateOrConnectWithoutTeacherAnnouncementsInput
+  upsert?: Prisma.SectionUpsertWithoutTeacherAnnouncementsInput
+  connect?: Prisma.SectionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SectionUpdateToOneWithWhereWithoutTeacherAnnouncementsInput, Prisma.SectionUpdateWithoutTeacherAnnouncementsInput>, Prisma.SectionUncheckedUpdateWithoutTeacherAnnouncementsInput>
+}
+
 export type SectionCreateWithoutSchoolInput = {
   id?: string
   name: string
@@ -950,6 +992,8 @@ export type SectionCreateWithoutSchoolInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutSchoolInput = {
@@ -975,6 +1019,8 @@ export type SectionUncheckedCreateWithoutSchoolInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutSchoolInput = {
@@ -1042,6 +1088,8 @@ export type SectionCreateWithoutAcademicYearInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutAcademicYearInput = {
@@ -1066,6 +1114,8 @@ export type SectionUncheckedCreateWithoutAcademicYearInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutAcademicYearInput = {
@@ -1117,6 +1167,8 @@ export type SectionCreateWithoutGradeInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutGradeInput = {
@@ -1141,6 +1193,8 @@ export type SectionUncheckedCreateWithoutGradeInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutGradeInput = {
@@ -1192,6 +1246,8 @@ export type SectionCreateWithoutAcademicEnrollmentsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutAcademicEnrollmentsInput = {
@@ -1217,6 +1273,8 @@ export type SectionUncheckedCreateWithoutAcademicEnrollmentsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutAcademicEnrollmentsInput = {
@@ -1258,6 +1316,8 @@ export type SectionUpdateWithoutAcademicEnrollmentsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutAcademicEnrollmentsInput = {
@@ -1283,6 +1343,8 @@ export type SectionUncheckedUpdateWithoutAcademicEnrollmentsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateWithoutTeacherAssignmentsInput = {
@@ -1308,6 +1370,8 @@ export type SectionCreateWithoutTeacherAssignmentsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutTeacherAssignmentsInput = {
@@ -1333,6 +1397,8 @@ export type SectionUncheckedCreateWithoutTeacherAssignmentsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutTeacherAssignmentsInput = {
@@ -1374,6 +1440,8 @@ export type SectionUpdateWithoutTeacherAssignmentsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutTeacherAssignmentsInput = {
@@ -1399,6 +1467,8 @@ export type SectionUncheckedUpdateWithoutTeacherAssignmentsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateWithoutHomeroomAssignmentsInput = {
@@ -1424,6 +1494,8 @@ export type SectionCreateWithoutHomeroomAssignmentsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutHomeroomAssignmentsInput = {
@@ -1449,6 +1521,8 @@ export type SectionUncheckedCreateWithoutHomeroomAssignmentsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutHomeroomAssignmentsInput = {
@@ -1490,6 +1564,8 @@ export type SectionUpdateWithoutHomeroomAssignmentsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutHomeroomAssignmentsInput = {
@@ -1515,6 +1591,8 @@ export type SectionUncheckedUpdateWithoutHomeroomAssignmentsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateWithoutClassAttendanceInput = {
@@ -1540,6 +1618,8 @@ export type SectionCreateWithoutClassAttendanceInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutClassAttendanceInput = {
@@ -1565,6 +1645,8 @@ export type SectionUncheckedCreateWithoutClassAttendanceInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutClassAttendanceInput = {
@@ -1606,6 +1688,8 @@ export type SectionUpdateWithoutClassAttendanceInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutClassAttendanceInput = {
@@ -1631,6 +1715,8 @@ export type SectionUncheckedUpdateWithoutClassAttendanceInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateWithoutExaminationsInput = {
@@ -1656,6 +1742,8 @@ export type SectionCreateWithoutExaminationsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutExaminationsInput = {
@@ -1681,6 +1769,8 @@ export type SectionUncheckedCreateWithoutExaminationsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutExaminationsInput = {
@@ -1722,6 +1812,8 @@ export type SectionUpdateWithoutExaminationsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutExaminationsInput = {
@@ -1747,6 +1839,8 @@ export type SectionUncheckedUpdateWithoutExaminationsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateWithoutAcademicStudentRankingsInput = {
@@ -1772,6 +1866,8 @@ export type SectionCreateWithoutAcademicStudentRankingsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutAcademicStudentRankingsInput = {
@@ -1797,6 +1893,8 @@ export type SectionUncheckedCreateWithoutAcademicStudentRankingsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutAcademicStudentRankingsInput = {
@@ -1838,6 +1936,8 @@ export type SectionUpdateWithoutAcademicStudentRankingsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutAcademicStudentRankingsInput = {
@@ -1863,6 +1963,8 @@ export type SectionUncheckedUpdateWithoutAcademicStudentRankingsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateWithoutReportCardsInput = {
@@ -1888,6 +1990,8 @@ export type SectionCreateWithoutReportCardsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutReportCardsInput = {
@@ -1913,6 +2017,8 @@ export type SectionUncheckedCreateWithoutReportCardsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutReportCardsInput = {
@@ -1954,6 +2060,8 @@ export type SectionUpdateWithoutReportCardsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutReportCardsInput = {
@@ -1979,6 +2087,8 @@ export type SectionUncheckedUpdateWithoutReportCardsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateWithoutAttendanceReportsInput = {
@@ -2004,6 +2114,8 @@ export type SectionCreateWithoutAttendanceReportsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutAttendanceReportsInput = {
@@ -2029,6 +2141,8 @@ export type SectionUncheckedCreateWithoutAttendanceReportsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutAttendanceReportsInput = {
@@ -2070,6 +2184,8 @@ export type SectionUpdateWithoutAttendanceReportsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutAttendanceReportsInput = {
@@ -2095,6 +2211,8 @@ export type SectionUncheckedUpdateWithoutAttendanceReportsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateWithoutExaminationReportsInput = {
@@ -2120,6 +2238,8 @@ export type SectionCreateWithoutExaminationReportsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutExaminationReportsInput = {
@@ -2145,6 +2265,8 @@ export type SectionUncheckedCreateWithoutExaminationReportsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutExaminationReportsInput = {
@@ -2186,6 +2308,8 @@ export type SectionUpdateWithoutExaminationReportsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutExaminationReportsInput = {
@@ -2211,6 +2335,8 @@ export type SectionUncheckedUpdateWithoutExaminationReportsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateWithoutPromotionDecisionsInput = {
@@ -2236,6 +2362,8 @@ export type SectionCreateWithoutPromotionDecisionsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutPromotionDecisionsInput = {
@@ -2261,6 +2389,8 @@ export type SectionUncheckedCreateWithoutPromotionDecisionsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutPromotionDecisionsInput = {
@@ -2302,6 +2432,8 @@ export type SectionUpdateWithoutPromotionDecisionsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutPromotionDecisionsInput = {
@@ -2327,6 +2459,8 @@ export type SectionUncheckedUpdateWithoutPromotionDecisionsInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateWithoutProgressionHistoryAsPreviousInput = {
@@ -2352,6 +2486,8 @@ export type SectionCreateWithoutProgressionHistoryAsPreviousInput = {
   promotionDecisions?: Prisma.PromotionDecisionCreateNestedManyWithoutTargetSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutProgressionHistoryAsPreviousInput = {
@@ -2377,6 +2513,8 @@ export type SectionUncheckedCreateWithoutProgressionHistoryAsPreviousInput = {
   promotionDecisions?: Prisma.PromotionDecisionUncheckedCreateNestedManyWithoutTargetSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutNewSectionInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutProgressionHistoryAsPreviousInput = {
@@ -2407,6 +2545,8 @@ export type SectionCreateWithoutProgressionHistoryAsNewInput = {
   promotionDecisions?: Prisma.PromotionDecisionCreateNestedManyWithoutTargetSectionInput
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutPreviousSectionInput
   timetables?: Prisma.TimetableCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutProgressionHistoryAsNewInput = {
@@ -2432,6 +2572,8 @@ export type SectionUncheckedCreateWithoutProgressionHistoryAsNewInput = {
   promotionDecisions?: Prisma.PromotionDecisionUncheckedCreateNestedManyWithoutTargetSectionInput
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutPreviousSectionInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutProgressionHistoryAsNewInput = {
@@ -2473,6 +2615,8 @@ export type SectionUpdateWithoutProgressionHistoryAsPreviousInput = {
   promotionDecisions?: Prisma.PromotionDecisionUpdateManyWithoutTargetSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutProgressionHistoryAsPreviousInput = {
@@ -2498,6 +2642,8 @@ export type SectionUncheckedUpdateWithoutProgressionHistoryAsPreviousInput = {
   promotionDecisions?: Prisma.PromotionDecisionUncheckedUpdateManyWithoutTargetSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUpsertWithoutProgressionHistoryAsNewInput = {
@@ -2534,6 +2680,8 @@ export type SectionUpdateWithoutProgressionHistoryAsNewInput = {
   promotionDecisions?: Prisma.PromotionDecisionUpdateManyWithoutTargetSectionNestedInput
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUpdateManyWithoutPreviousSectionNestedInput
   timetables?: Prisma.TimetableUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutProgressionHistoryAsNewInput = {
@@ -2559,6 +2707,8 @@ export type SectionUncheckedUpdateWithoutProgressionHistoryAsNewInput = {
   promotionDecisions?: Prisma.PromotionDecisionUncheckedUpdateManyWithoutTargetSectionNestedInput
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutPreviousSectionNestedInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateWithoutTimetablesInput = {
@@ -2584,6 +2734,8 @@ export type SectionCreateWithoutTimetablesInput = {
   promotionDecisions?: Prisma.PromotionDecisionCreateNestedManyWithoutTargetSectionInput
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutNewSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSectionInput
 }
 
 export type SectionUncheckedCreateWithoutTimetablesInput = {
@@ -2609,6 +2761,8 @@ export type SectionUncheckedCreateWithoutTimetablesInput = {
   promotionDecisions?: Prisma.PromotionDecisionUncheckedCreateNestedManyWithoutTargetSectionInput
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutPreviousSectionInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutNewSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSectionInput
 }
 
 export type SectionCreateOrConnectWithoutTimetablesInput = {
@@ -2650,6 +2804,8 @@ export type SectionUpdateWithoutTimetablesInput = {
   promotionDecisions?: Prisma.PromotionDecisionUpdateManyWithoutTargetSectionNestedInput
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUpdateManyWithoutNewSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutTimetablesInput = {
@@ -2675,6 +2831,256 @@ export type SectionUncheckedUpdateWithoutTimetablesInput = {
   promotionDecisions?: Prisma.PromotionDecisionUncheckedUpdateManyWithoutTargetSectionNestedInput
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutNewSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
+}
+
+export type SectionCreateWithoutClassAnnouncementsInput = {
+  id?: string
+  name: string
+  capacity?: number | null
+  room?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutSectionsInput
+  grade: Prisma.GradeCreateNestedOneWithoutSectionsInput
+  academicYear: Prisma.AcademicYearCreateNestedOneWithoutSectionsInput
+  academicEnrollments?: Prisma.AcademicEnrollmentCreateNestedManyWithoutSectionInput
+  teacherAssignments?: Prisma.TeacherClassAssignmentCreateNestedManyWithoutSectionInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentCreateNestedManyWithoutSectionInput
+  classAttendance?: Prisma.ClassAttendanceCreateNestedManyWithoutSectionInput
+  examinations?: Prisma.ExaminationCreateNestedManyWithoutSectionInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingCreateNestedManyWithoutSectionInput
+  reportCards?: Prisma.ReportCardCreateNestedManyWithoutSectionInput
+  attendanceReports?: Prisma.AttendanceReportCreateNestedManyWithoutSectionInput
+  examinationReports?: Prisma.ExaminationReportCreateNestedManyWithoutSectionInput
+  promotionDecisions?: Prisma.PromotionDecisionCreateNestedManyWithoutTargetSectionInput
+  progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutPreviousSectionInput
+  progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutNewSectionInput
+  timetables?: Prisma.TimetableCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSectionInput
+}
+
+export type SectionUncheckedCreateWithoutClassAnnouncementsInput = {
+  id?: string
+  schoolId: string
+  gradeId: string
+  academicYearId: string
+  name: string
+  capacity?: number | null
+  room?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  academicEnrollments?: Prisma.AcademicEnrollmentUncheckedCreateNestedManyWithoutSectionInput
+  teacherAssignments?: Prisma.TeacherClassAssignmentUncheckedCreateNestedManyWithoutSectionInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedCreateNestedManyWithoutSectionInput
+  classAttendance?: Prisma.ClassAttendanceUncheckedCreateNestedManyWithoutSectionInput
+  examinations?: Prisma.ExaminationUncheckedCreateNestedManyWithoutSectionInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUncheckedCreateNestedManyWithoutSectionInput
+  reportCards?: Prisma.ReportCardUncheckedCreateNestedManyWithoutSectionInput
+  attendanceReports?: Prisma.AttendanceReportUncheckedCreateNestedManyWithoutSectionInput
+  examinationReports?: Prisma.ExaminationReportUncheckedCreateNestedManyWithoutSectionInput
+  promotionDecisions?: Prisma.PromotionDecisionUncheckedCreateNestedManyWithoutTargetSectionInput
+  progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutPreviousSectionInput
+  progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutNewSectionInput
+  timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSectionInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSectionInput
+}
+
+export type SectionCreateOrConnectWithoutClassAnnouncementsInput = {
+  where: Prisma.SectionWhereUniqueInput
+  create: Prisma.XOR<Prisma.SectionCreateWithoutClassAnnouncementsInput, Prisma.SectionUncheckedCreateWithoutClassAnnouncementsInput>
+}
+
+export type SectionUpsertWithoutClassAnnouncementsInput = {
+  update: Prisma.XOR<Prisma.SectionUpdateWithoutClassAnnouncementsInput, Prisma.SectionUncheckedUpdateWithoutClassAnnouncementsInput>
+  create: Prisma.XOR<Prisma.SectionCreateWithoutClassAnnouncementsInput, Prisma.SectionUncheckedCreateWithoutClassAnnouncementsInput>
+  where?: Prisma.SectionWhereInput
+}
+
+export type SectionUpdateToOneWithWhereWithoutClassAnnouncementsInput = {
+  where?: Prisma.SectionWhereInput
+  data: Prisma.XOR<Prisma.SectionUpdateWithoutClassAnnouncementsInput, Prisma.SectionUncheckedUpdateWithoutClassAnnouncementsInput>
+}
+
+export type SectionUpdateWithoutClassAnnouncementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutSectionsNestedInput
+  grade?: Prisma.GradeUpdateOneRequiredWithoutSectionsNestedInput
+  academicYear?: Prisma.AcademicYearUpdateOneRequiredWithoutSectionsNestedInput
+  academicEnrollments?: Prisma.AcademicEnrollmentUpdateManyWithoutSectionNestedInput
+  teacherAssignments?: Prisma.TeacherClassAssignmentUpdateManyWithoutSectionNestedInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUpdateManyWithoutSectionNestedInput
+  classAttendance?: Prisma.ClassAttendanceUpdateManyWithoutSectionNestedInput
+  examinations?: Prisma.ExaminationUpdateManyWithoutSectionNestedInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUpdateManyWithoutSectionNestedInput
+  reportCards?: Prisma.ReportCardUpdateManyWithoutSectionNestedInput
+  attendanceReports?: Prisma.AttendanceReportUpdateManyWithoutSectionNestedInput
+  examinationReports?: Prisma.ExaminationReportUpdateManyWithoutSectionNestedInput
+  promotionDecisions?: Prisma.PromotionDecisionUpdateManyWithoutTargetSectionNestedInput
+  progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUpdateManyWithoutPreviousSectionNestedInput
+  progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUpdateManyWithoutNewSectionNestedInput
+  timetables?: Prisma.TimetableUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSectionNestedInput
+}
+
+export type SectionUncheckedUpdateWithoutClassAnnouncementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  gradeId?: Prisma.StringFieldUpdateOperationsInput | string
+  academicYearId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  academicEnrollments?: Prisma.AcademicEnrollmentUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAssignments?: Prisma.TeacherClassAssignmentUncheckedUpdateManyWithoutSectionNestedInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedUpdateManyWithoutSectionNestedInput
+  classAttendance?: Prisma.ClassAttendanceUncheckedUpdateManyWithoutSectionNestedInput
+  examinations?: Prisma.ExaminationUncheckedUpdateManyWithoutSectionNestedInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUncheckedUpdateManyWithoutSectionNestedInput
+  reportCards?: Prisma.ReportCardUncheckedUpdateManyWithoutSectionNestedInput
+  attendanceReports?: Prisma.AttendanceReportUncheckedUpdateManyWithoutSectionNestedInput
+  examinationReports?: Prisma.ExaminationReportUncheckedUpdateManyWithoutSectionNestedInput
+  promotionDecisions?: Prisma.PromotionDecisionUncheckedUpdateManyWithoutTargetSectionNestedInput
+  progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutPreviousSectionNestedInput
+  progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutNewSectionNestedInput
+  timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
+}
+
+export type SectionCreateWithoutTeacherAnnouncementsInput = {
+  id?: string
+  name: string
+  capacity?: number | null
+  room?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutSectionsInput
+  grade: Prisma.GradeCreateNestedOneWithoutSectionsInput
+  academicYear: Prisma.AcademicYearCreateNestedOneWithoutSectionsInput
+  academicEnrollments?: Prisma.AcademicEnrollmentCreateNestedManyWithoutSectionInput
+  teacherAssignments?: Prisma.TeacherClassAssignmentCreateNestedManyWithoutSectionInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentCreateNestedManyWithoutSectionInput
+  classAttendance?: Prisma.ClassAttendanceCreateNestedManyWithoutSectionInput
+  examinations?: Prisma.ExaminationCreateNestedManyWithoutSectionInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingCreateNestedManyWithoutSectionInput
+  reportCards?: Prisma.ReportCardCreateNestedManyWithoutSectionInput
+  attendanceReports?: Prisma.AttendanceReportCreateNestedManyWithoutSectionInput
+  examinationReports?: Prisma.ExaminationReportCreateNestedManyWithoutSectionInput
+  promotionDecisions?: Prisma.PromotionDecisionCreateNestedManyWithoutTargetSectionInput
+  progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutPreviousSectionInput
+  progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutNewSectionInput
+  timetables?: Prisma.TimetableCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSectionInput
+}
+
+export type SectionUncheckedCreateWithoutTeacherAnnouncementsInput = {
+  id?: string
+  schoolId: string
+  gradeId: string
+  academicYearId: string
+  name: string
+  capacity?: number | null
+  room?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  academicEnrollments?: Prisma.AcademicEnrollmentUncheckedCreateNestedManyWithoutSectionInput
+  teacherAssignments?: Prisma.TeacherClassAssignmentUncheckedCreateNestedManyWithoutSectionInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedCreateNestedManyWithoutSectionInput
+  classAttendance?: Prisma.ClassAttendanceUncheckedCreateNestedManyWithoutSectionInput
+  examinations?: Prisma.ExaminationUncheckedCreateNestedManyWithoutSectionInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUncheckedCreateNestedManyWithoutSectionInput
+  reportCards?: Prisma.ReportCardUncheckedCreateNestedManyWithoutSectionInput
+  attendanceReports?: Prisma.AttendanceReportUncheckedCreateNestedManyWithoutSectionInput
+  examinationReports?: Prisma.ExaminationReportUncheckedCreateNestedManyWithoutSectionInput
+  promotionDecisions?: Prisma.PromotionDecisionUncheckedCreateNestedManyWithoutTargetSectionInput
+  progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutPreviousSectionInput
+  progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutNewSectionInput
+  timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSectionInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSectionInput
+}
+
+export type SectionCreateOrConnectWithoutTeacherAnnouncementsInput = {
+  where: Prisma.SectionWhereUniqueInput
+  create: Prisma.XOR<Prisma.SectionCreateWithoutTeacherAnnouncementsInput, Prisma.SectionUncheckedCreateWithoutTeacherAnnouncementsInput>
+}
+
+export type SectionUpsertWithoutTeacherAnnouncementsInput = {
+  update: Prisma.XOR<Prisma.SectionUpdateWithoutTeacherAnnouncementsInput, Prisma.SectionUncheckedUpdateWithoutTeacherAnnouncementsInput>
+  create: Prisma.XOR<Prisma.SectionCreateWithoutTeacherAnnouncementsInput, Prisma.SectionUncheckedCreateWithoutTeacherAnnouncementsInput>
+  where?: Prisma.SectionWhereInput
+}
+
+export type SectionUpdateToOneWithWhereWithoutTeacherAnnouncementsInput = {
+  where?: Prisma.SectionWhereInput
+  data: Prisma.XOR<Prisma.SectionUpdateWithoutTeacherAnnouncementsInput, Prisma.SectionUncheckedUpdateWithoutTeacherAnnouncementsInput>
+}
+
+export type SectionUpdateWithoutTeacherAnnouncementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutSectionsNestedInput
+  grade?: Prisma.GradeUpdateOneRequiredWithoutSectionsNestedInput
+  academicYear?: Prisma.AcademicYearUpdateOneRequiredWithoutSectionsNestedInput
+  academicEnrollments?: Prisma.AcademicEnrollmentUpdateManyWithoutSectionNestedInput
+  teacherAssignments?: Prisma.TeacherClassAssignmentUpdateManyWithoutSectionNestedInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUpdateManyWithoutSectionNestedInput
+  classAttendance?: Prisma.ClassAttendanceUpdateManyWithoutSectionNestedInput
+  examinations?: Prisma.ExaminationUpdateManyWithoutSectionNestedInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUpdateManyWithoutSectionNestedInput
+  reportCards?: Prisma.ReportCardUpdateManyWithoutSectionNestedInput
+  attendanceReports?: Prisma.AttendanceReportUpdateManyWithoutSectionNestedInput
+  examinationReports?: Prisma.ExaminationReportUpdateManyWithoutSectionNestedInput
+  promotionDecisions?: Prisma.PromotionDecisionUpdateManyWithoutTargetSectionNestedInput
+  progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUpdateManyWithoutPreviousSectionNestedInput
+  progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUpdateManyWithoutNewSectionNestedInput
+  timetables?: Prisma.TimetableUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSectionNestedInput
+}
+
+export type SectionUncheckedUpdateWithoutTeacherAnnouncementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  gradeId?: Prisma.StringFieldUpdateOperationsInput | string
+  academicYearId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  academicEnrollments?: Prisma.AcademicEnrollmentUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAssignments?: Prisma.TeacherClassAssignmentUncheckedUpdateManyWithoutSectionNestedInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedUpdateManyWithoutSectionNestedInput
+  classAttendance?: Prisma.ClassAttendanceUncheckedUpdateManyWithoutSectionNestedInput
+  examinations?: Prisma.ExaminationUncheckedUpdateManyWithoutSectionNestedInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUncheckedUpdateManyWithoutSectionNestedInput
+  reportCards?: Prisma.ReportCardUncheckedUpdateManyWithoutSectionNestedInput
+  attendanceReports?: Prisma.AttendanceReportUncheckedUpdateManyWithoutSectionNestedInput
+  examinationReports?: Prisma.ExaminationReportUncheckedUpdateManyWithoutSectionNestedInput
+  promotionDecisions?: Prisma.PromotionDecisionUncheckedUpdateManyWithoutTargetSectionNestedInput
+  progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutPreviousSectionNestedInput
+  progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutNewSectionNestedInput
+  timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionCreateManySchoolInput = {
@@ -2712,6 +3118,8 @@ export type SectionUpdateWithoutSchoolInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutSchoolInput = {
@@ -2737,6 +3145,8 @@ export type SectionUncheckedUpdateWithoutSchoolInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateManyWithoutSchoolInput = {
@@ -2785,6 +3195,8 @@ export type SectionUpdateWithoutAcademicYearInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutAcademicYearInput = {
@@ -2809,6 +3221,8 @@ export type SectionUncheckedUpdateWithoutAcademicYearInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateManyWithoutAcademicYearInput = {
@@ -2856,6 +3270,8 @@ export type SectionUpdateWithoutGradeInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateWithoutGradeInput = {
@@ -2880,6 +3296,8 @@ export type SectionUncheckedUpdateWithoutGradeInput = {
   progressionHistoryAsPrevious?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutPreviousSectionNestedInput
   progressionHistoryAsNew?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutNewSectionNestedInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSectionNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSectionNestedInput
 }
 
 export type SectionUncheckedUpdateManyWithoutGradeInput = {
@@ -2912,6 +3330,8 @@ export type SectionCountOutputType = {
   progressionHistoryAsPrevious: number
   progressionHistoryAsNew: number
   timetables: number
+  classAnnouncements: number
+  teacherAnnouncements: number
 }
 
 export type SectionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2928,6 +3348,8 @@ export type SectionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   progressionHistoryAsPrevious?: boolean | SectionCountOutputTypeCountProgressionHistoryAsPreviousArgs
   progressionHistoryAsNew?: boolean | SectionCountOutputTypeCountProgressionHistoryAsNewArgs
   timetables?: boolean | SectionCountOutputTypeCountTimetablesArgs
+  classAnnouncements?: boolean | SectionCountOutputTypeCountClassAnnouncementsArgs
+  teacherAnnouncements?: boolean | SectionCountOutputTypeCountTeacherAnnouncementsArgs
 }
 
 /**
@@ -3031,6 +3453,20 @@ export type SectionCountOutputTypeCountTimetablesArgs<ExtArgs extends runtime.Ty
   where?: Prisma.TimetableWhereInput
 }
 
+/**
+ * SectionCountOutputType without action
+ */
+export type SectionCountOutputTypeCountClassAnnouncementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassAnnouncementWhereInput
+}
+
+/**
+ * SectionCountOutputType without action
+ */
+export type SectionCountOutputTypeCountTeacherAnnouncementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeacherAnnouncementWhereInput
+}
+
 
 export type SectionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3059,6 +3495,8 @@ export type SectionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   progressionHistoryAsPrevious?: boolean | Prisma.Section$progressionHistoryAsPreviousArgs<ExtArgs>
   progressionHistoryAsNew?: boolean | Prisma.Section$progressionHistoryAsNewArgs<ExtArgs>
   timetables?: boolean | Prisma.Section$timetablesArgs<ExtArgs>
+  classAnnouncements?: boolean | Prisma.Section$classAnnouncementsArgs<ExtArgs>
+  teacherAnnouncements?: boolean | Prisma.Section$teacherAnnouncementsArgs<ExtArgs>
   _count?: boolean | Prisma.SectionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["section"]>
 
@@ -3125,6 +3563,8 @@ export type SectionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   progressionHistoryAsPrevious?: boolean | Prisma.Section$progressionHistoryAsPreviousArgs<ExtArgs>
   progressionHistoryAsNew?: boolean | Prisma.Section$progressionHistoryAsNewArgs<ExtArgs>
   timetables?: boolean | Prisma.Section$timetablesArgs<ExtArgs>
+  classAnnouncements?: boolean | Prisma.Section$classAnnouncementsArgs<ExtArgs>
+  teacherAnnouncements?: boolean | Prisma.Section$teacherAnnouncementsArgs<ExtArgs>
   _count?: boolean | Prisma.SectionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SectionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3157,6 +3597,8 @@ export type $SectionPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     progressionHistoryAsPrevious: Prisma.$AcademicProgressionHistoryPayload<ExtArgs>[]
     progressionHistoryAsNew: Prisma.$AcademicProgressionHistoryPayload<ExtArgs>[]
     timetables: Prisma.$TimetablePayload<ExtArgs>[]
+    classAnnouncements: Prisma.$ClassAnnouncementPayload<ExtArgs>[]
+    teacherAnnouncements: Prisma.$TeacherAnnouncementPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3579,6 +4021,8 @@ export interface Prisma__SectionClient<T, Null = never, ExtArgs extends runtime.
   progressionHistoryAsPrevious<T extends Prisma.Section$progressionHistoryAsPreviousArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Section$progressionHistoryAsPreviousArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicProgressionHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   progressionHistoryAsNew<T extends Prisma.Section$progressionHistoryAsNewArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Section$progressionHistoryAsNewArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicProgressionHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   timetables<T extends Prisma.Section$timetablesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Section$timetablesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimetablePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  classAnnouncements<T extends Prisma.Section$classAnnouncementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Section$classAnnouncementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassAnnouncementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  teacherAnnouncements<T extends Prisma.Section$teacherAnnouncementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Section$teacherAnnouncementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherAnnouncementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4328,6 +4772,54 @@ export type Section$timetablesArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.TimetableScalarFieldEnum | Prisma.TimetableScalarFieldEnum[]
+}
+
+/**
+ * Section.classAnnouncements
+ */
+export type Section$classAnnouncementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClassAnnouncement
+   */
+  select?: Prisma.ClassAnnouncementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClassAnnouncement
+   */
+  omit?: Prisma.ClassAnnouncementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassAnnouncementInclude<ExtArgs> | null
+  where?: Prisma.ClassAnnouncementWhereInput
+  orderBy?: Prisma.ClassAnnouncementOrderByWithRelationInput | Prisma.ClassAnnouncementOrderByWithRelationInput[]
+  cursor?: Prisma.ClassAnnouncementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassAnnouncementScalarFieldEnum | Prisma.ClassAnnouncementScalarFieldEnum[]
+}
+
+/**
+ * Section.teacherAnnouncements
+ */
+export type Section$teacherAnnouncementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeacherAnnouncement
+   */
+  select?: Prisma.TeacherAnnouncementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeacherAnnouncement
+   */
+  omit?: Prisma.TeacherAnnouncementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeacherAnnouncementInclude<ExtArgs> | null
+  where?: Prisma.TeacherAnnouncementWhereInput
+  orderBy?: Prisma.TeacherAnnouncementOrderByWithRelationInput | Prisma.TeacherAnnouncementOrderByWithRelationInput[]
+  cursor?: Prisma.TeacherAnnouncementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeacherAnnouncementScalarFieldEnum | Prisma.TeacherAnnouncementScalarFieldEnum[]
 }
 
 /**

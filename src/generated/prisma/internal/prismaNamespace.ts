@@ -486,7 +486,13 @@ export const ModelName = {
   SchoolHoliday: 'SchoolHoliday',
   Notification: 'Notification',
   NotificationPreference: 'NotificationPreference',
-  NotificationDelivery: 'NotificationDelivery'
+  NotificationDelivery: 'NotificationDelivery',
+  SchoolAnnouncement: 'SchoolAnnouncement',
+  ClassAnnouncement: 'ClassAnnouncement',
+  TeacherAnnouncement: 'TeacherAnnouncement',
+  AnnouncementTarget: 'AnnouncementTarget',
+  AnnouncementAttachment: 'AnnouncementAttachment',
+  AnnouncementPublicationHistory: 'AnnouncementPublicationHistory'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -502,7 +508,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "school" | "student" | "authSession" | "user" | "passwordResetToken" | "userActivityLog" | "userSchoolMembership" | "schoolConfiguration" | "academicYear" | "semester" | "grade" | "section" | "subject" | "gradeSubject" | "academicConfiguration" | "gradingSystem" | "gradeScale" | "academicCalendarEvent" | "admissionApplication" | "applicantInformation" | "admissionDocument" | "admissionReview" | "admissionStatusHistory" | "studentProfile" | "studentIdSequence" | "academicEnrollment" | "studentTransfer" | "enrollmentHistory" | "studentAcademicRecord" | "teacherProfile" | "teacherEmployment" | "teacherQualification" | "teacherSubjectAssignment" | "teacherClassAssignment" | "homeroomTeacherAssignment" | "staffProfile" | "teacherWorkloadRecord" | "guardianProfile" | "studentGuardianRelationship" | "guardianPermission" | "guardianContact" | "classAttendance" | "attendanceRecord" | "attendanceCorrection" | "examination" | "examinationTypeConfiguration" | "quiz" | "assignment" | "examinationGradingConfiguration" | "examinationHistory" | "markRecord" | "markCorrection" | "academicGradingConfiguration" | "subjectGradeResult" | "semesterAcademicAverage" | "annualAcademicAverage" | "academicSubjectWeight" | "academicSemesterWeight" | "academicPerformanceSummary" | "academicRankingConfiguration" | "academicStudentRanking" | "academicPerformanceHistory" | "reportCard" | "reportCardSubject" | "reportCardAttendance" | "reportCardHistory" | "studentAcademicTranscript" | "academicTranscriptEntry" | "academicTranscriptHistory" | "attendanceReport" | "examinationReport" | "studentAccountLink" | "promotionConfiguration" | "promotionGradeRule" | "promotionEligibilityAssessment" | "promotionDecision" | "gradeProgressionRule" | "graduationConfiguration" | "graduationCandidate" | "graduationRecord" | "academicProgressionHistory" | "schoolTimetableConfiguration" | "timetablePeriod" | "timetable" | "timetableEntry" | "subjectSchedulingRequirement" | "schoolHoliday" | "notification" | "notificationPreference" | "notificationDelivery"
+    modelProps: "school" | "student" | "authSession" | "user" | "passwordResetToken" | "userActivityLog" | "userSchoolMembership" | "schoolConfiguration" | "academicYear" | "semester" | "grade" | "section" | "subject" | "gradeSubject" | "academicConfiguration" | "gradingSystem" | "gradeScale" | "academicCalendarEvent" | "admissionApplication" | "applicantInformation" | "admissionDocument" | "admissionReview" | "admissionStatusHistory" | "studentProfile" | "studentIdSequence" | "academicEnrollment" | "studentTransfer" | "enrollmentHistory" | "studentAcademicRecord" | "teacherProfile" | "teacherEmployment" | "teacherQualification" | "teacherSubjectAssignment" | "teacherClassAssignment" | "homeroomTeacherAssignment" | "staffProfile" | "teacherWorkloadRecord" | "guardianProfile" | "studentGuardianRelationship" | "guardianPermission" | "guardianContact" | "classAttendance" | "attendanceRecord" | "attendanceCorrection" | "examination" | "examinationTypeConfiguration" | "quiz" | "assignment" | "examinationGradingConfiguration" | "examinationHistory" | "markRecord" | "markCorrection" | "academicGradingConfiguration" | "subjectGradeResult" | "semesterAcademicAverage" | "annualAcademicAverage" | "academicSubjectWeight" | "academicSemesterWeight" | "academicPerformanceSummary" | "academicRankingConfiguration" | "academicStudentRanking" | "academicPerformanceHistory" | "reportCard" | "reportCardSubject" | "reportCardAttendance" | "reportCardHistory" | "studentAcademicTranscript" | "academicTranscriptEntry" | "academicTranscriptHistory" | "attendanceReport" | "examinationReport" | "studentAccountLink" | "promotionConfiguration" | "promotionGradeRule" | "promotionEligibilityAssessment" | "promotionDecision" | "gradeProgressionRule" | "graduationConfiguration" | "graduationCandidate" | "graduationRecord" | "academicProgressionHistory" | "schoolTimetableConfiguration" | "timetablePeriod" | "timetable" | "timetableEntry" | "subjectSchedulingRequirement" | "schoolHoliday" | "notification" | "notificationPreference" | "notificationDelivery" | "schoolAnnouncement" | "classAnnouncement" | "teacherAnnouncement" | "announcementTarget" | "announcementAttachment" | "announcementPublicationHistory"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -7166,6 +7172,450 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SchoolAnnouncement: {
+      payload: Prisma.$SchoolAnnouncementPayload<ExtArgs>
+      fields: Prisma.SchoolAnnouncementFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolAnnouncementFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolAnnouncementFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolAnnouncementFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolAnnouncementFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolAnnouncementFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolAnnouncementCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolAnnouncementCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolAnnouncementCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolAnnouncementDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload>
+        }
+        update: {
+          args: Prisma.SchoolAnnouncementUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolAnnouncementDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolAnnouncementUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolAnnouncementUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolAnnouncementUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolAnnouncementAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolAnnouncement>
+        }
+        groupBy: {
+          args: Prisma.SchoolAnnouncementGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolAnnouncementGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolAnnouncementCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolAnnouncementCountAggregateOutputType> | number
+        }
+      }
+    }
+    ClassAnnouncement: {
+      payload: Prisma.$ClassAnnouncementPayload<ExtArgs>
+      fields: Prisma.ClassAnnouncementFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ClassAnnouncementFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassAnnouncementPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ClassAnnouncementFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassAnnouncementPayload>
+        }
+        findFirst: {
+          args: Prisma.ClassAnnouncementFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassAnnouncementPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ClassAnnouncementFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassAnnouncementPayload>
+        }
+        findMany: {
+          args: Prisma.ClassAnnouncementFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassAnnouncementPayload>[]
+        }
+        create: {
+          args: Prisma.ClassAnnouncementCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassAnnouncementPayload>
+        }
+        createMany: {
+          args: Prisma.ClassAnnouncementCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ClassAnnouncementCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassAnnouncementPayload>[]
+        }
+        delete: {
+          args: Prisma.ClassAnnouncementDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassAnnouncementPayload>
+        }
+        update: {
+          args: Prisma.ClassAnnouncementUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassAnnouncementPayload>
+        }
+        deleteMany: {
+          args: Prisma.ClassAnnouncementDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ClassAnnouncementUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ClassAnnouncementUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassAnnouncementPayload>[]
+        }
+        upsert: {
+          args: Prisma.ClassAnnouncementUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClassAnnouncementPayload>
+        }
+        aggregate: {
+          args: Prisma.ClassAnnouncementAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateClassAnnouncement>
+        }
+        groupBy: {
+          args: Prisma.ClassAnnouncementGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClassAnnouncementGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ClassAnnouncementCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClassAnnouncementCountAggregateOutputType> | number
+        }
+      }
+    }
+    TeacherAnnouncement: {
+      payload: Prisma.$TeacherAnnouncementPayload<ExtArgs>
+      fields: Prisma.TeacherAnnouncementFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TeacherAnnouncementFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherAnnouncementPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TeacherAnnouncementFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherAnnouncementPayload>
+        }
+        findFirst: {
+          args: Prisma.TeacherAnnouncementFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherAnnouncementPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TeacherAnnouncementFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherAnnouncementPayload>
+        }
+        findMany: {
+          args: Prisma.TeacherAnnouncementFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherAnnouncementPayload>[]
+        }
+        create: {
+          args: Prisma.TeacherAnnouncementCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherAnnouncementPayload>
+        }
+        createMany: {
+          args: Prisma.TeacherAnnouncementCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TeacherAnnouncementCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherAnnouncementPayload>[]
+        }
+        delete: {
+          args: Prisma.TeacherAnnouncementDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherAnnouncementPayload>
+        }
+        update: {
+          args: Prisma.TeacherAnnouncementUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherAnnouncementPayload>
+        }
+        deleteMany: {
+          args: Prisma.TeacherAnnouncementDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TeacherAnnouncementUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TeacherAnnouncementUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherAnnouncementPayload>[]
+        }
+        upsert: {
+          args: Prisma.TeacherAnnouncementUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherAnnouncementPayload>
+        }
+        aggregate: {
+          args: Prisma.TeacherAnnouncementAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTeacherAnnouncement>
+        }
+        groupBy: {
+          args: Prisma.TeacherAnnouncementGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TeacherAnnouncementGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TeacherAnnouncementCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TeacherAnnouncementCountAggregateOutputType> | number
+        }
+      }
+    }
+    AnnouncementTarget: {
+      payload: Prisma.$AnnouncementTargetPayload<ExtArgs>
+      fields: Prisma.AnnouncementTargetFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AnnouncementTargetFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementTargetPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AnnouncementTargetFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementTargetPayload>
+        }
+        findFirst: {
+          args: Prisma.AnnouncementTargetFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementTargetPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AnnouncementTargetFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementTargetPayload>
+        }
+        findMany: {
+          args: Prisma.AnnouncementTargetFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementTargetPayload>[]
+        }
+        create: {
+          args: Prisma.AnnouncementTargetCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementTargetPayload>
+        }
+        createMany: {
+          args: Prisma.AnnouncementTargetCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AnnouncementTargetCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementTargetPayload>[]
+        }
+        delete: {
+          args: Prisma.AnnouncementTargetDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementTargetPayload>
+        }
+        update: {
+          args: Prisma.AnnouncementTargetUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementTargetPayload>
+        }
+        deleteMany: {
+          args: Prisma.AnnouncementTargetDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AnnouncementTargetUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AnnouncementTargetUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementTargetPayload>[]
+        }
+        upsert: {
+          args: Prisma.AnnouncementTargetUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementTargetPayload>
+        }
+        aggregate: {
+          args: Prisma.AnnouncementTargetAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAnnouncementTarget>
+        }
+        groupBy: {
+          args: Prisma.AnnouncementTargetGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AnnouncementTargetGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AnnouncementTargetCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AnnouncementTargetCountAggregateOutputType> | number
+        }
+      }
+    }
+    AnnouncementAttachment: {
+      payload: Prisma.$AnnouncementAttachmentPayload<ExtArgs>
+      fields: Prisma.AnnouncementAttachmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AnnouncementAttachmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementAttachmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AnnouncementAttachmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementAttachmentPayload>
+        }
+        findFirst: {
+          args: Prisma.AnnouncementAttachmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementAttachmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AnnouncementAttachmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementAttachmentPayload>
+        }
+        findMany: {
+          args: Prisma.AnnouncementAttachmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementAttachmentPayload>[]
+        }
+        create: {
+          args: Prisma.AnnouncementAttachmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementAttachmentPayload>
+        }
+        createMany: {
+          args: Prisma.AnnouncementAttachmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AnnouncementAttachmentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementAttachmentPayload>[]
+        }
+        delete: {
+          args: Prisma.AnnouncementAttachmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementAttachmentPayload>
+        }
+        update: {
+          args: Prisma.AnnouncementAttachmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementAttachmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.AnnouncementAttachmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AnnouncementAttachmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AnnouncementAttachmentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementAttachmentPayload>[]
+        }
+        upsert: {
+          args: Prisma.AnnouncementAttachmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementAttachmentPayload>
+        }
+        aggregate: {
+          args: Prisma.AnnouncementAttachmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAnnouncementAttachment>
+        }
+        groupBy: {
+          args: Prisma.AnnouncementAttachmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AnnouncementAttachmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AnnouncementAttachmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AnnouncementAttachmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    AnnouncementPublicationHistory: {
+      payload: Prisma.$AnnouncementPublicationHistoryPayload<ExtArgs>
+      fields: Prisma.AnnouncementPublicationHistoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AnnouncementPublicationHistoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementPublicationHistoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AnnouncementPublicationHistoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementPublicationHistoryPayload>
+        }
+        findFirst: {
+          args: Prisma.AnnouncementPublicationHistoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementPublicationHistoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AnnouncementPublicationHistoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementPublicationHistoryPayload>
+        }
+        findMany: {
+          args: Prisma.AnnouncementPublicationHistoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementPublicationHistoryPayload>[]
+        }
+        create: {
+          args: Prisma.AnnouncementPublicationHistoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementPublicationHistoryPayload>
+        }
+        createMany: {
+          args: Prisma.AnnouncementPublicationHistoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AnnouncementPublicationHistoryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementPublicationHistoryPayload>[]
+        }
+        delete: {
+          args: Prisma.AnnouncementPublicationHistoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementPublicationHistoryPayload>
+        }
+        update: {
+          args: Prisma.AnnouncementPublicationHistoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementPublicationHistoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.AnnouncementPublicationHistoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AnnouncementPublicationHistoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AnnouncementPublicationHistoryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementPublicationHistoryPayload>[]
+        }
+        upsert: {
+          args: Prisma.AnnouncementPublicationHistoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AnnouncementPublicationHistoryPayload>
+        }
+        aggregate: {
+          args: Prisma.AnnouncementPublicationHistoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAnnouncementPublicationHistory>
+        }
+        groupBy: {
+          args: Prisma.AnnouncementPublicationHistoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AnnouncementPublicationHistoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AnnouncementPublicationHistoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AnnouncementPublicationHistoryCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -8918,6 +9368,122 @@ export const NotificationDeliveryScalarFieldEnum = {
 export type NotificationDeliveryScalarFieldEnum = (typeof NotificationDeliveryScalarFieldEnum)[keyof typeof NotificationDeliveryScalarFieldEnum]
 
 
+export const SchoolAnnouncementScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  title: 'title',
+  content: 'content',
+  priority: 'priority',
+  audience: 'audience',
+  status: 'status',
+  publishedAt: 'publishedAt',
+  expiresAt: 'expiresAt',
+  createdById: 'createdById',
+  publishedById: 'publishedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  scheduledAt: 'scheduledAt',
+  archivedAt: 'archivedAt',
+  archivedById: 'archivedById'
+} as const
+
+export type SchoolAnnouncementScalarFieldEnum = (typeof SchoolAnnouncementScalarFieldEnum)[keyof typeof SchoolAnnouncementScalarFieldEnum]
+
+
+export const ClassAnnouncementScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  sectionId: 'sectionId',
+  academicYearId: 'academicYearId',
+  title: 'title',
+  content: 'content',
+  priority: 'priority',
+  status: 'status',
+  createdById: 'createdById',
+  publishedAt: 'publishedAt',
+  publishedById: 'publishedById',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  scheduledAt: 'scheduledAt',
+  archivedAt: 'archivedAt',
+  archivedById: 'archivedById'
+} as const
+
+export type ClassAnnouncementScalarFieldEnum = (typeof ClassAnnouncementScalarFieldEnum)[keyof typeof ClassAnnouncementScalarFieldEnum]
+
+
+export const TeacherAnnouncementScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  teacherId: 'teacherId',
+  sectionId: 'sectionId',
+  academicYearId: 'academicYearId',
+  title: 'title',
+  content: 'content',
+  priority: 'priority',
+  status: 'status',
+  createdById: 'createdById',
+  publishedAt: 'publishedAt',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  scheduledAt: 'scheduledAt',
+  archivedAt: 'archivedAt',
+  archivedById: 'archivedById',
+  publishedById: 'publishedById'
+} as const
+
+export type TeacherAnnouncementScalarFieldEnum = (typeof TeacherAnnouncementScalarFieldEnum)[keyof typeof TeacherAnnouncementScalarFieldEnum]
+
+
+export const AnnouncementTargetScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  announcementId: 'announcementId',
+  sourceType: 'sourceType',
+  targetType: 'targetType',
+  targetId: 'targetId',
+  createdAt: 'createdAt'
+} as const
+
+export type AnnouncementTargetScalarFieldEnum = (typeof AnnouncementTargetScalarFieldEnum)[keyof typeof AnnouncementTargetScalarFieldEnum]
+
+
+export const AnnouncementAttachmentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  announcementId: 'announcementId',
+  sourceType: 'sourceType',
+  originalName: 'originalName',
+  storedName: 'storedName',
+  mimeType: 'mimeType',
+  size: 'size',
+  storagePath: 'storagePath',
+  uploadedById: 'uploadedById',
+  createdAt: 'createdAt'
+} as const
+
+export type AnnouncementAttachmentScalarFieldEnum = (typeof AnnouncementAttachmentScalarFieldEnum)[keyof typeof AnnouncementAttachmentScalarFieldEnum]
+
+
+export const AnnouncementPublicationHistoryScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  announcementId: 'announcementId',
+  sourceType: 'sourceType',
+  action: 'action',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  performedById: 'performedById',
+  scheduledAt: 'scheduledAt',
+  performedAt: 'performedAt',
+  remarks: 'remarks'
+} as const
+
+export type AnnouncementPublicationHistoryScalarFieldEnum = (typeof AnnouncementPublicationHistoryScalarFieldEnum)[keyof typeof AnnouncementPublicationHistoryScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -10002,6 +10568,104 @@ export type ListEnumNotificationDeliveryStatusFieldRefInput<$PrismaModel> = Fiel
 
 
 /**
+ * Reference to a field of type 'AnnouncementPriority'
+ */
+export type EnumAnnouncementPriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AnnouncementPriority'>
+    
+
+
+/**
+ * Reference to a field of type 'AnnouncementPriority[]'
+ */
+export type ListEnumAnnouncementPriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AnnouncementPriority[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AnnouncementAudience'
+ */
+export type EnumAnnouncementAudienceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AnnouncementAudience'>
+    
+
+
+/**
+ * Reference to a field of type 'AnnouncementAudience[]'
+ */
+export type ListEnumAnnouncementAudienceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AnnouncementAudience[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AnnouncementStatus'
+ */
+export type EnumAnnouncementStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AnnouncementStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'AnnouncementStatus[]'
+ */
+export type ListEnumAnnouncementStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AnnouncementStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AnnouncementSourceType'
+ */
+export type EnumAnnouncementSourceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AnnouncementSourceType'>
+    
+
+
+/**
+ * Reference to a field of type 'AnnouncementSourceType[]'
+ */
+export type ListEnumAnnouncementSourceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AnnouncementSourceType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AnnouncementTargetType'
+ */
+export type EnumAnnouncementTargetTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AnnouncementTargetType'>
+    
+
+
+/**
+ * Reference to a field of type 'AnnouncementTargetType[]'
+ */
+export type ListEnumAnnouncementTargetTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AnnouncementTargetType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AnnouncementAttachmentSource'
+ */
+export type EnumAnnouncementAttachmentSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AnnouncementAttachmentSource'>
+    
+
+
+/**
+ * Reference to a field of type 'AnnouncementAttachmentSource[]'
+ */
+export type ListEnumAnnouncementAttachmentSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AnnouncementAttachmentSource[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AnnouncementPublicationAction'
+ */
+export type EnumAnnouncementPublicationActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AnnouncementPublicationAction'>
+    
+
+
+/**
+ * Reference to a field of type 'AnnouncementPublicationAction[]'
+ */
+export type ListEnumAnnouncementPublicationActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AnnouncementPublicationAction[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -10255,6 +10919,12 @@ export type GlobalOmitConfig = {
   notification?: Prisma.NotificationOmit
   notificationPreference?: Prisma.NotificationPreferenceOmit
   notificationDelivery?: Prisma.NotificationDeliveryOmit
+  schoolAnnouncement?: Prisma.SchoolAnnouncementOmit
+  classAnnouncement?: Prisma.ClassAnnouncementOmit
+  teacherAnnouncement?: Prisma.TeacherAnnouncementOmit
+  announcementTarget?: Prisma.AnnouncementTargetOmit
+  announcementAttachment?: Prisma.AnnouncementAttachmentOmit
+  announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryOmit
 }
 
 /* Types for Logging */

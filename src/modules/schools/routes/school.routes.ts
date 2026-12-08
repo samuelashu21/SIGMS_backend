@@ -232,6 +232,20 @@ import userNotificationRoutes
   from '../../notifications/routes/user-notification.routes.js';
 import notificationDeliveryRoutes
   from '../../notifications/routes/notification-delivery.routes.js';
+import schoolAnnouncementRoutes
+  from '../../announcements/routes/school-announcement.routes.js';
+import classAnnouncementRoutes
+  from '../../announcements/routes/class-announcement.routes.js';
+import teacherAnnouncementRoutes
+  from '../../announcements/routes/teacher-announcement.routes.js';
+import parentAnnouncementRoutes
+  from '../../announcements/routes/parent-announcement.routes.js';
+import announcementTargetRoutes
+  from '../../announcements/routes/announcement-target.routes.js';
+import announcementAttachmentRoutes
+  from '../../announcements/routes/announcement-attachment.routes.js';
+import announcementPublicationRoutes
+  from '../../announcements/routes/announcement-publication.routes.js';
  
 
 const router = Router();
@@ -300,6 +314,9 @@ router.patch(
   authorizeSchoolRoles("SUPER_ADMIN", "SCHOOL_ADMIN"),
   updateSchoolMembershipController,
 );
+
+
+router.use('/:schoolId/announcements', schoolAnnouncementRoutes);
 
 // School configuration
 router.get(
@@ -1320,5 +1337,18 @@ router.use(
   '/:schoolId/notification-deliveries',
   notificationDeliveryRoutes
 );
+
+
+router.use('/:schoolId/class-announcements', classAnnouncementRoutes);
+
+router.use('/:schoolId/teacher-announcements', teacherAnnouncementRoutes);
+
+router.use('/:schoolId/parent-announcements', parentAnnouncementRoutes);
+
+router.use('/announcements', announcementTargetRoutes);
+
+router.use('/announcement-files', announcementAttachmentRoutes);
+
+router.use('/announcement-publication', announcementPublicationRoutes);
 
 export default router;

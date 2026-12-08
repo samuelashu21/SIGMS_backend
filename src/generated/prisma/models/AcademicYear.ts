@@ -252,6 +252,8 @@ export type AcademicYearWhereInput = {
   timetables?: Prisma.TimetableListRelationFilter
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementListRelationFilter
   schoolHolidays?: Prisma.SchoolHolidayListRelationFilter
+  classAnnouncements?: Prisma.ClassAnnouncementListRelationFilter
+  teacherAnnouncements?: Prisma.TeacherAnnouncementListRelationFilter
 }
 
 export type AcademicYearOrderByWithRelationInput = {
@@ -302,6 +304,8 @@ export type AcademicYearOrderByWithRelationInput = {
   timetables?: Prisma.TimetableOrderByRelationAggregateInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementOrderByRelationAggregateInput
   schoolHolidays?: Prisma.SchoolHolidayOrderByRelationAggregateInput
+  classAnnouncements?: Prisma.ClassAnnouncementOrderByRelationAggregateInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementOrderByRelationAggregateInput
 }
 
 export type AcademicYearWhereUniqueInput = Prisma.AtLeast<{
@@ -357,6 +361,8 @@ export type AcademicYearWhereUniqueInput = Prisma.AtLeast<{
   timetables?: Prisma.TimetableListRelationFilter
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementListRelationFilter
   schoolHolidays?: Prisma.SchoolHolidayListRelationFilter
+  classAnnouncements?: Prisma.ClassAnnouncementListRelationFilter
+  teacherAnnouncements?: Prisma.TeacherAnnouncementListRelationFilter
 }, "id" | "id_schoolId" | "schoolId_name">
 
 export type AcademicYearOrderByWithAggregationInput = {
@@ -436,6 +442,8 @@ export type AcademicYearCreateInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateInput = {
@@ -485,6 +493,8 @@ export type AcademicYearUncheckedCreateInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUpdateInput = {
@@ -534,6 +544,8 @@ export type AcademicYearUpdateInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateInput = {
@@ -583,6 +595,8 @@ export type AcademicYearUncheckedUpdateInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateManyInput = {
@@ -1245,6 +1259,34 @@ export type AcademicYearUpdateOneRequiredWithoutSchoolHolidaysNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicYearUpdateToOneWithWhereWithoutSchoolHolidaysInput, Prisma.AcademicYearUpdateWithoutSchoolHolidaysInput>, Prisma.AcademicYearUncheckedUpdateWithoutSchoolHolidaysInput>
 }
 
+export type AcademicYearCreateNestedOneWithoutClassAnnouncementsInput = {
+  create?: Prisma.XOR<Prisma.AcademicYearCreateWithoutClassAnnouncementsInput, Prisma.AcademicYearUncheckedCreateWithoutClassAnnouncementsInput>
+  connectOrCreate?: Prisma.AcademicYearCreateOrConnectWithoutClassAnnouncementsInput
+  connect?: Prisma.AcademicYearWhereUniqueInput
+}
+
+export type AcademicYearUpdateOneRequiredWithoutClassAnnouncementsNestedInput = {
+  create?: Prisma.XOR<Prisma.AcademicYearCreateWithoutClassAnnouncementsInput, Prisma.AcademicYearUncheckedCreateWithoutClassAnnouncementsInput>
+  connectOrCreate?: Prisma.AcademicYearCreateOrConnectWithoutClassAnnouncementsInput
+  upsert?: Prisma.AcademicYearUpsertWithoutClassAnnouncementsInput
+  connect?: Prisma.AcademicYearWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicYearUpdateToOneWithWhereWithoutClassAnnouncementsInput, Prisma.AcademicYearUpdateWithoutClassAnnouncementsInput>, Prisma.AcademicYearUncheckedUpdateWithoutClassAnnouncementsInput>
+}
+
+export type AcademicYearCreateNestedOneWithoutTeacherAnnouncementsInput = {
+  create?: Prisma.XOR<Prisma.AcademicYearCreateWithoutTeacherAnnouncementsInput, Prisma.AcademicYearUncheckedCreateWithoutTeacherAnnouncementsInput>
+  connectOrCreate?: Prisma.AcademicYearCreateOrConnectWithoutTeacherAnnouncementsInput
+  connect?: Prisma.AcademicYearWhereUniqueInput
+}
+
+export type AcademicYearUpdateOneRequiredWithoutTeacherAnnouncementsNestedInput = {
+  create?: Prisma.XOR<Prisma.AcademicYearCreateWithoutTeacherAnnouncementsInput, Prisma.AcademicYearUncheckedCreateWithoutTeacherAnnouncementsInput>
+  connectOrCreate?: Prisma.AcademicYearCreateOrConnectWithoutTeacherAnnouncementsInput
+  upsert?: Prisma.AcademicYearUpsertWithoutTeacherAnnouncementsInput
+  connect?: Prisma.AcademicYearWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicYearUpdateToOneWithWhereWithoutTeacherAnnouncementsInput, Prisma.AcademicYearUpdateWithoutTeacherAnnouncementsInput>, Prisma.AcademicYearUncheckedUpdateWithoutTeacherAnnouncementsInput>
+}
+
 export type AcademicYearCreateWithoutSchoolInput = {
   id?: string
   name: string
@@ -1291,6 +1333,8 @@ export type AcademicYearCreateWithoutSchoolInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutSchoolInput = {
@@ -1339,6 +1383,8 @@ export type AcademicYearUncheckedCreateWithoutSchoolInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutSchoolInput = {
@@ -1428,6 +1474,8 @@ export type AcademicYearCreateWithoutSemestersInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutSemestersInput = {
@@ -1476,6 +1524,8 @@ export type AcademicYearUncheckedCreateWithoutSemestersInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutSemestersInput = {
@@ -1540,6 +1590,8 @@ export type AcademicYearUpdateWithoutSemestersInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutSemestersInput = {
@@ -1588,6 +1640,8 @@ export type AcademicYearUncheckedUpdateWithoutSemestersInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutSectionsInput = {
@@ -1636,6 +1690,8 @@ export type AcademicYearCreateWithoutSectionsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutSectionsInput = {
@@ -1684,6 +1740,8 @@ export type AcademicYearUncheckedCreateWithoutSectionsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutSectionsInput = {
@@ -1748,6 +1806,8 @@ export type AcademicYearUpdateWithoutSectionsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutSectionsInput = {
@@ -1796,6 +1856,8 @@ export type AcademicYearUncheckedUpdateWithoutSectionsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutCalendarEventsInput = {
@@ -1844,6 +1906,8 @@ export type AcademicYearCreateWithoutCalendarEventsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutCalendarEventsInput = {
@@ -1892,6 +1956,8 @@ export type AcademicYearUncheckedCreateWithoutCalendarEventsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutCalendarEventsInput = {
@@ -1956,6 +2022,8 @@ export type AcademicYearUpdateWithoutCalendarEventsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutCalendarEventsInput = {
@@ -2004,6 +2072,8 @@ export type AcademicYearUncheckedUpdateWithoutCalendarEventsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutAdmissionApplicationsInput = {
@@ -2052,6 +2122,8 @@ export type AcademicYearCreateWithoutAdmissionApplicationsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutAdmissionApplicationsInput = {
@@ -2100,6 +2172,8 @@ export type AcademicYearUncheckedCreateWithoutAdmissionApplicationsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutAdmissionApplicationsInput = {
@@ -2164,6 +2238,8 @@ export type AcademicYearUpdateWithoutAdmissionApplicationsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutAdmissionApplicationsInput = {
@@ -2212,6 +2288,8 @@ export type AcademicYearUncheckedUpdateWithoutAdmissionApplicationsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutStudentIdSequencesInput = {
@@ -2260,6 +2338,8 @@ export type AcademicYearCreateWithoutStudentIdSequencesInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutStudentIdSequencesInput = {
@@ -2308,6 +2388,8 @@ export type AcademicYearUncheckedCreateWithoutStudentIdSequencesInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutStudentIdSequencesInput = {
@@ -2372,6 +2454,8 @@ export type AcademicYearUpdateWithoutStudentIdSequencesInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutStudentIdSequencesInput = {
@@ -2420,6 +2504,8 @@ export type AcademicYearUncheckedUpdateWithoutStudentIdSequencesInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutEnrollmentsInput = {
@@ -2468,6 +2554,8 @@ export type AcademicYearCreateWithoutEnrollmentsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutEnrollmentsInput = {
@@ -2516,6 +2604,8 @@ export type AcademicYearUncheckedCreateWithoutEnrollmentsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutEnrollmentsInput = {
@@ -2580,6 +2670,8 @@ export type AcademicYearUpdateWithoutEnrollmentsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutEnrollmentsInput = {
@@ -2628,6 +2720,8 @@ export type AcademicYearUncheckedUpdateWithoutEnrollmentsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutTeacherAssignmentsInput = {
@@ -2676,6 +2770,8 @@ export type AcademicYearCreateWithoutTeacherAssignmentsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutTeacherAssignmentsInput = {
@@ -2724,6 +2820,8 @@ export type AcademicYearUncheckedCreateWithoutTeacherAssignmentsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutTeacherAssignmentsInput = {
@@ -2788,6 +2886,8 @@ export type AcademicYearUpdateWithoutTeacherAssignmentsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutTeacherAssignmentsInput = {
@@ -2836,6 +2936,8 @@ export type AcademicYearUncheckedUpdateWithoutTeacherAssignmentsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutTeacherClassAssignmentsInput = {
@@ -2884,6 +2986,8 @@ export type AcademicYearCreateWithoutTeacherClassAssignmentsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutTeacherClassAssignmentsInput = {
@@ -2932,6 +3036,8 @@ export type AcademicYearUncheckedCreateWithoutTeacherClassAssignmentsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutTeacherClassAssignmentsInput = {
@@ -2996,6 +3102,8 @@ export type AcademicYearUpdateWithoutTeacherClassAssignmentsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutTeacherClassAssignmentsInput = {
@@ -3044,6 +3152,8 @@ export type AcademicYearUncheckedUpdateWithoutTeacherClassAssignmentsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutHomeroomAssignmentsInput = {
@@ -3092,6 +3202,8 @@ export type AcademicYearCreateWithoutHomeroomAssignmentsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutHomeroomAssignmentsInput = {
@@ -3140,6 +3252,8 @@ export type AcademicYearUncheckedCreateWithoutHomeroomAssignmentsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutHomeroomAssignmentsInput = {
@@ -3204,6 +3318,8 @@ export type AcademicYearUpdateWithoutHomeroomAssignmentsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutHomeroomAssignmentsInput = {
@@ -3252,6 +3368,8 @@ export type AcademicYearUncheckedUpdateWithoutHomeroomAssignmentsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutTeacherWorkloadRecordsInput = {
@@ -3300,6 +3418,8 @@ export type AcademicYearCreateWithoutTeacherWorkloadRecordsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutTeacherWorkloadRecordsInput = {
@@ -3348,6 +3468,8 @@ export type AcademicYearUncheckedCreateWithoutTeacherWorkloadRecordsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutTeacherWorkloadRecordsInput = {
@@ -3412,6 +3534,8 @@ export type AcademicYearUpdateWithoutTeacherWorkloadRecordsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutTeacherWorkloadRecordsInput = {
@@ -3460,6 +3584,8 @@ export type AcademicYearUncheckedUpdateWithoutTeacherWorkloadRecordsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutClassAttendanceInput = {
@@ -3508,6 +3634,8 @@ export type AcademicYearCreateWithoutClassAttendanceInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutClassAttendanceInput = {
@@ -3556,6 +3684,8 @@ export type AcademicYearUncheckedCreateWithoutClassAttendanceInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutClassAttendanceInput = {
@@ -3620,6 +3750,8 @@ export type AcademicYearUpdateWithoutClassAttendanceInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutClassAttendanceInput = {
@@ -3668,6 +3800,8 @@ export type AcademicYearUncheckedUpdateWithoutClassAttendanceInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutExaminationsInput = {
@@ -3716,6 +3850,8 @@ export type AcademicYearCreateWithoutExaminationsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutExaminationsInput = {
@@ -3764,6 +3900,8 @@ export type AcademicYearUncheckedCreateWithoutExaminationsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutExaminationsInput = {
@@ -3828,6 +3966,8 @@ export type AcademicYearUpdateWithoutExaminationsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutExaminationsInput = {
@@ -3876,6 +4016,8 @@ export type AcademicYearUncheckedUpdateWithoutExaminationsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutAcademicGradingConfigurationsInput = {
@@ -3924,6 +4066,8 @@ export type AcademicYearCreateWithoutAcademicGradingConfigurationsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutAcademicGradingConfigurationsInput = {
@@ -3972,6 +4116,8 @@ export type AcademicYearUncheckedCreateWithoutAcademicGradingConfigurationsInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutAcademicGradingConfigurationsInput = {
@@ -4036,6 +4182,8 @@ export type AcademicYearUpdateWithoutAcademicGradingConfigurationsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutAcademicGradingConfigurationsInput = {
@@ -4084,6 +4232,8 @@ export type AcademicYearUncheckedUpdateWithoutAcademicGradingConfigurationsInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutSubjectGradeResultsInput = {
@@ -4132,6 +4282,8 @@ export type AcademicYearCreateWithoutSubjectGradeResultsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutSubjectGradeResultsInput = {
@@ -4180,6 +4332,8 @@ export type AcademicYearUncheckedCreateWithoutSubjectGradeResultsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutSubjectGradeResultsInput = {
@@ -4244,6 +4398,8 @@ export type AcademicYearUpdateWithoutSubjectGradeResultsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutSubjectGradeResultsInput = {
@@ -4292,6 +4448,8 @@ export type AcademicYearUncheckedUpdateWithoutSubjectGradeResultsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutSemesterAcademicAveragesInput = {
@@ -4340,6 +4498,8 @@ export type AcademicYearCreateWithoutSemesterAcademicAveragesInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutSemesterAcademicAveragesInput = {
@@ -4388,6 +4548,8 @@ export type AcademicYearUncheckedCreateWithoutSemesterAcademicAveragesInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutSemesterAcademicAveragesInput = {
@@ -4452,6 +4614,8 @@ export type AcademicYearUpdateWithoutSemesterAcademicAveragesInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutSemesterAcademicAveragesInput = {
@@ -4500,6 +4664,8 @@ export type AcademicYearUncheckedUpdateWithoutSemesterAcademicAveragesInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutAnnualAcademicAveragesInput = {
@@ -4548,6 +4714,8 @@ export type AcademicYearCreateWithoutAnnualAcademicAveragesInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutAnnualAcademicAveragesInput = {
@@ -4596,6 +4764,8 @@ export type AcademicYearUncheckedCreateWithoutAnnualAcademicAveragesInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutAnnualAcademicAveragesInput = {
@@ -4660,6 +4830,8 @@ export type AcademicYearUpdateWithoutAnnualAcademicAveragesInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutAnnualAcademicAveragesInput = {
@@ -4708,6 +4880,8 @@ export type AcademicYearUncheckedUpdateWithoutAnnualAcademicAveragesInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutAcademicSubjectWeightsInput = {
@@ -4756,6 +4930,8 @@ export type AcademicYearCreateWithoutAcademicSubjectWeightsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutAcademicSubjectWeightsInput = {
@@ -4804,6 +4980,8 @@ export type AcademicYearUncheckedCreateWithoutAcademicSubjectWeightsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutAcademicSubjectWeightsInput = {
@@ -4868,6 +5046,8 @@ export type AcademicYearUpdateWithoutAcademicSubjectWeightsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutAcademicSubjectWeightsInput = {
@@ -4916,6 +5096,8 @@ export type AcademicYearUncheckedUpdateWithoutAcademicSubjectWeightsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutAcademicSemesterWeightsInput = {
@@ -4964,6 +5146,8 @@ export type AcademicYearCreateWithoutAcademicSemesterWeightsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutAcademicSemesterWeightsInput = {
@@ -5012,6 +5196,8 @@ export type AcademicYearUncheckedCreateWithoutAcademicSemesterWeightsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutAcademicSemesterWeightsInput = {
@@ -5076,6 +5262,8 @@ export type AcademicYearUpdateWithoutAcademicSemesterWeightsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutAcademicSemesterWeightsInput = {
@@ -5124,6 +5312,8 @@ export type AcademicYearUncheckedUpdateWithoutAcademicSemesterWeightsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutAcademicPerformanceSummariesInput = {
@@ -5172,6 +5362,8 @@ export type AcademicYearCreateWithoutAcademicPerformanceSummariesInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutAcademicPerformanceSummariesInput = {
@@ -5220,6 +5412,8 @@ export type AcademicYearUncheckedCreateWithoutAcademicPerformanceSummariesInput 
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutAcademicPerformanceSummariesInput = {
@@ -5284,6 +5478,8 @@ export type AcademicYearUpdateWithoutAcademicPerformanceSummariesInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutAcademicPerformanceSummariesInput = {
@@ -5332,6 +5528,8 @@ export type AcademicYearUncheckedUpdateWithoutAcademicPerformanceSummariesInput 
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutAcademicRankingConfigurationsInput = {
@@ -5380,6 +5578,8 @@ export type AcademicYearCreateWithoutAcademicRankingConfigurationsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutAcademicRankingConfigurationsInput = {
@@ -5428,6 +5628,8 @@ export type AcademicYearUncheckedCreateWithoutAcademicRankingConfigurationsInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutAcademicRankingConfigurationsInput = {
@@ -5492,6 +5694,8 @@ export type AcademicYearUpdateWithoutAcademicRankingConfigurationsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutAcademicRankingConfigurationsInput = {
@@ -5540,6 +5744,8 @@ export type AcademicYearUncheckedUpdateWithoutAcademicRankingConfigurationsInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutAcademicStudentRankingsInput = {
@@ -5588,6 +5794,8 @@ export type AcademicYearCreateWithoutAcademicStudentRankingsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutAcademicStudentRankingsInput = {
@@ -5636,6 +5844,8 @@ export type AcademicYearUncheckedCreateWithoutAcademicStudentRankingsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutAcademicStudentRankingsInput = {
@@ -5700,6 +5910,8 @@ export type AcademicYearUpdateWithoutAcademicStudentRankingsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutAcademicStudentRankingsInput = {
@@ -5748,6 +5960,8 @@ export type AcademicYearUncheckedUpdateWithoutAcademicStudentRankingsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutAcademicPerformanceHistoryInput = {
@@ -5796,6 +6010,8 @@ export type AcademicYearCreateWithoutAcademicPerformanceHistoryInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutAcademicPerformanceHistoryInput = {
@@ -5844,6 +6060,8 @@ export type AcademicYearUncheckedCreateWithoutAcademicPerformanceHistoryInput = 
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutAcademicPerformanceHistoryInput = {
@@ -5908,6 +6126,8 @@ export type AcademicYearUpdateWithoutAcademicPerformanceHistoryInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutAcademicPerformanceHistoryInput = {
@@ -5956,6 +6176,8 @@ export type AcademicYearUncheckedUpdateWithoutAcademicPerformanceHistoryInput = 
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutReportCardsInput = {
@@ -6004,6 +6226,8 @@ export type AcademicYearCreateWithoutReportCardsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutReportCardsInput = {
@@ -6052,6 +6276,8 @@ export type AcademicYearUncheckedCreateWithoutReportCardsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutReportCardsInput = {
@@ -6116,6 +6342,8 @@ export type AcademicYearUpdateWithoutReportCardsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutReportCardsInput = {
@@ -6164,6 +6392,8 @@ export type AcademicYearUncheckedUpdateWithoutReportCardsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutAcademicTranscriptEntriesInput = {
@@ -6212,6 +6442,8 @@ export type AcademicYearCreateWithoutAcademicTranscriptEntriesInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutAcademicTranscriptEntriesInput = {
@@ -6260,6 +6492,8 @@ export type AcademicYearUncheckedCreateWithoutAcademicTranscriptEntriesInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutAcademicTranscriptEntriesInput = {
@@ -6324,6 +6558,8 @@ export type AcademicYearUpdateWithoutAcademicTranscriptEntriesInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutAcademicTranscriptEntriesInput = {
@@ -6372,6 +6608,8 @@ export type AcademicYearUncheckedUpdateWithoutAcademicTranscriptEntriesInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutAttendanceReportsInput = {
@@ -6420,6 +6658,8 @@ export type AcademicYearCreateWithoutAttendanceReportsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutAttendanceReportsInput = {
@@ -6468,6 +6708,8 @@ export type AcademicYearUncheckedCreateWithoutAttendanceReportsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutAttendanceReportsInput = {
@@ -6532,6 +6774,8 @@ export type AcademicYearUpdateWithoutAttendanceReportsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutAttendanceReportsInput = {
@@ -6580,6 +6824,8 @@ export type AcademicYearUncheckedUpdateWithoutAttendanceReportsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutPromotionConfigurationsInput = {
@@ -6628,6 +6874,8 @@ export type AcademicYearCreateWithoutPromotionConfigurationsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutPromotionConfigurationsInput = {
@@ -6676,6 +6924,8 @@ export type AcademicYearUncheckedCreateWithoutPromotionConfigurationsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutPromotionConfigurationsInput = {
@@ -6740,6 +6990,8 @@ export type AcademicYearUpdateWithoutPromotionConfigurationsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutPromotionConfigurationsInput = {
@@ -6788,6 +7040,8 @@ export type AcademicYearUncheckedUpdateWithoutPromotionConfigurationsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutPromotionEligibilityAssessmentsInput = {
@@ -6836,6 +7090,8 @@ export type AcademicYearCreateWithoutPromotionEligibilityAssessmentsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutPromotionEligibilityAssessmentsInput = {
@@ -6884,6 +7140,8 @@ export type AcademicYearUncheckedCreateWithoutPromotionEligibilityAssessmentsInp
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutPromotionEligibilityAssessmentsInput = {
@@ -6948,6 +7206,8 @@ export type AcademicYearUpdateWithoutPromotionEligibilityAssessmentsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutPromotionEligibilityAssessmentsInput = {
@@ -6996,6 +7256,8 @@ export type AcademicYearUncheckedUpdateWithoutPromotionEligibilityAssessmentsInp
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutPromotionDecisionsInput = {
@@ -7044,6 +7306,8 @@ export type AcademicYearCreateWithoutPromotionDecisionsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutPromotionDecisionsInput = {
@@ -7092,6 +7356,8 @@ export type AcademicYearUncheckedCreateWithoutPromotionDecisionsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutPromotionDecisionsInput = {
@@ -7156,6 +7422,8 @@ export type AcademicYearUpdateWithoutPromotionDecisionsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutPromotionDecisionsInput = {
@@ -7204,6 +7472,8 @@ export type AcademicYearUncheckedUpdateWithoutPromotionDecisionsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutGradeProgressionRulesInput = {
@@ -7252,6 +7522,8 @@ export type AcademicYearCreateWithoutGradeProgressionRulesInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutGradeProgressionRulesInput = {
@@ -7300,6 +7572,8 @@ export type AcademicYearUncheckedCreateWithoutGradeProgressionRulesInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutGradeProgressionRulesInput = {
@@ -7364,6 +7638,8 @@ export type AcademicYearUpdateWithoutGradeProgressionRulesInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutGradeProgressionRulesInput = {
@@ -7412,6 +7688,8 @@ export type AcademicYearUncheckedUpdateWithoutGradeProgressionRulesInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutGraduationConfigurationsInput = {
@@ -7460,6 +7738,8 @@ export type AcademicYearCreateWithoutGraduationConfigurationsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutGraduationConfigurationsInput = {
@@ -7508,6 +7788,8 @@ export type AcademicYearUncheckedCreateWithoutGraduationConfigurationsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutGraduationConfigurationsInput = {
@@ -7572,6 +7854,8 @@ export type AcademicYearUpdateWithoutGraduationConfigurationsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutGraduationConfigurationsInput = {
@@ -7620,6 +7904,8 @@ export type AcademicYearUncheckedUpdateWithoutGraduationConfigurationsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutGraduationCandidatesInput = {
@@ -7668,6 +7954,8 @@ export type AcademicYearCreateWithoutGraduationCandidatesInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutGraduationCandidatesInput = {
@@ -7716,6 +8004,8 @@ export type AcademicYearUncheckedCreateWithoutGraduationCandidatesInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutGraduationCandidatesInput = {
@@ -7780,6 +8070,8 @@ export type AcademicYearUpdateWithoutGraduationCandidatesInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutGraduationCandidatesInput = {
@@ -7828,6 +8120,8 @@ export type AcademicYearUncheckedUpdateWithoutGraduationCandidatesInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutGraduationRecordsInput = {
@@ -7876,6 +8170,8 @@ export type AcademicYearCreateWithoutGraduationRecordsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutGraduationRecordsInput = {
@@ -7924,6 +8220,8 @@ export type AcademicYearUncheckedCreateWithoutGraduationRecordsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutGraduationRecordsInput = {
@@ -7988,6 +8286,8 @@ export type AcademicYearUpdateWithoutGraduationRecordsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutGraduationRecordsInput = {
@@ -8036,6 +8336,8 @@ export type AcademicYearUncheckedUpdateWithoutGraduationRecordsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutAcademicProgressionHistoryInput = {
@@ -8084,6 +8386,8 @@ export type AcademicYearCreateWithoutAcademicProgressionHistoryInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutAcademicProgressionHistoryInput = {
@@ -8132,6 +8436,8 @@ export type AcademicYearUncheckedCreateWithoutAcademicProgressionHistoryInput = 
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutAcademicProgressionHistoryInput = {
@@ -8196,6 +8502,8 @@ export type AcademicYearUpdateWithoutAcademicProgressionHistoryInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutAcademicProgressionHistoryInput = {
@@ -8244,6 +8552,8 @@ export type AcademicYearUncheckedUpdateWithoutAcademicProgressionHistoryInput = 
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutTimetableConfigurationsInput = {
@@ -8292,6 +8602,8 @@ export type AcademicYearCreateWithoutTimetableConfigurationsInput = {
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutTimetableConfigurationsInput = {
@@ -8340,6 +8652,8 @@ export type AcademicYearUncheckedCreateWithoutTimetableConfigurationsInput = {
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutTimetableConfigurationsInput = {
@@ -8404,6 +8718,8 @@ export type AcademicYearUpdateWithoutTimetableConfigurationsInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutTimetableConfigurationsInput = {
@@ -8452,6 +8768,8 @@ export type AcademicYearUncheckedUpdateWithoutTimetableConfigurationsInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutTimetablesInput = {
@@ -8500,6 +8818,8 @@ export type AcademicYearCreateWithoutTimetablesInput = {
   timetableConfigurations?: Prisma.SchoolTimetableConfigurationCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutTimetablesInput = {
@@ -8548,6 +8868,8 @@ export type AcademicYearUncheckedCreateWithoutTimetablesInput = {
   timetableConfigurations?: Prisma.SchoolTimetableConfigurationUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutTimetablesInput = {
@@ -8612,6 +8934,8 @@ export type AcademicYearUpdateWithoutTimetablesInput = {
   timetableConfigurations?: Prisma.SchoolTimetableConfigurationUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutTimetablesInput = {
@@ -8660,6 +8984,8 @@ export type AcademicYearUncheckedUpdateWithoutTimetablesInput = {
   timetableConfigurations?: Prisma.SchoolTimetableConfigurationUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutSubjectSchedulingRequirementsInput = {
@@ -8708,6 +9034,8 @@ export type AcademicYearCreateWithoutSubjectSchedulingRequirementsInput = {
   timetableConfigurations?: Prisma.SchoolTimetableConfigurationCreateNestedManyWithoutAcademicYearInput
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutSubjectSchedulingRequirementsInput = {
@@ -8756,6 +9084,8 @@ export type AcademicYearUncheckedCreateWithoutSubjectSchedulingRequirementsInput
   timetableConfigurations?: Prisma.SchoolTimetableConfigurationUncheckedCreateNestedManyWithoutAcademicYearInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutSubjectSchedulingRequirementsInput = {
@@ -8820,6 +9150,8 @@ export type AcademicYearUpdateWithoutSubjectSchedulingRequirementsInput = {
   timetableConfigurations?: Prisma.SchoolTimetableConfigurationUpdateManyWithoutAcademicYearNestedInput
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutSubjectSchedulingRequirementsInput = {
@@ -8868,6 +9200,8 @@ export type AcademicYearUncheckedUpdateWithoutSubjectSchedulingRequirementsInput
   timetableConfigurations?: Prisma.SchoolTimetableConfigurationUncheckedUpdateManyWithoutAcademicYearNestedInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateWithoutSchoolHolidaysInput = {
@@ -8916,6 +9250,8 @@ export type AcademicYearCreateWithoutSchoolHolidaysInput = {
   timetableConfigurations?: Prisma.SchoolTimetableConfigurationCreateNestedManyWithoutAcademicYearInput
   timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearUncheckedCreateWithoutSchoolHolidaysInput = {
@@ -8964,6 +9300,8 @@ export type AcademicYearUncheckedCreateWithoutSchoolHolidaysInput = {
   timetableConfigurations?: Prisma.SchoolTimetableConfigurationUncheckedCreateNestedManyWithoutAcademicYearInput
   timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
 }
 
 export type AcademicYearCreateOrConnectWithoutSchoolHolidaysInput = {
@@ -9028,6 +9366,8 @@ export type AcademicYearUpdateWithoutSchoolHolidaysInput = {
   timetableConfigurations?: Prisma.SchoolTimetableConfigurationUpdateManyWithoutAcademicYearNestedInput
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutSchoolHolidaysInput = {
@@ -9076,6 +9416,440 @@ export type AcademicYearUncheckedUpdateWithoutSchoolHolidaysInput = {
   timetableConfigurations?: Prisma.SchoolTimetableConfigurationUncheckedUpdateManyWithoutAcademicYearNestedInput
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+}
+
+export type AcademicYearCreateWithoutClassAnnouncementsInput = {
+  id?: string
+  name: string
+  startDate: Date | string
+  endDate: Date | string
+  status?: $Enums.AcademicYearStatus
+  isCurrent?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutAcademicYearsInput
+  semesters?: Prisma.SemesterCreateNestedManyWithoutAcademicYearInput
+  sections?: Prisma.SectionCreateNestedManyWithoutAcademicYearInput
+  calendarEvents?: Prisma.AcademicCalendarEventCreateNestedManyWithoutAcademicYearInput
+  admissionApplications?: Prisma.AdmissionApplicationCreateNestedManyWithoutAcademicYearInput
+  studentIdSequences?: Prisma.StudentIdSequenceCreateNestedManyWithoutAcademicYearInput
+  enrollments?: Prisma.AcademicEnrollmentCreateNestedManyWithoutAcademicYearInput
+  teacherAssignments?: Prisma.TeacherSubjectAssignmentCreateNestedManyWithoutAcademicYearInput
+  teacherClassAssignments?: Prisma.TeacherClassAssignmentCreateNestedManyWithoutAcademicYearInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentCreateNestedManyWithoutAcademicYearInput
+  teacherWorkloadRecords?: Prisma.TeacherWorkloadRecordCreateNestedManyWithoutAcademicYearInput
+  classAttendance?: Prisma.ClassAttendanceCreateNestedManyWithoutAcademicYearInput
+  examinations?: Prisma.ExaminationCreateNestedManyWithoutAcademicYearInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationCreateNestedManyWithoutAcademicYearInput
+  subjectGradeResults?: Prisma.SubjectGradeResultCreateNestedManyWithoutAcademicYearInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageCreateNestedManyWithoutAcademicYearInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageCreateNestedManyWithoutAcademicYearInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightCreateNestedManyWithoutAcademicYearInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightCreateNestedManyWithoutAcademicYearInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryCreateNestedManyWithoutAcademicYearInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationCreateNestedManyWithoutAcademicYearInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingCreateNestedManyWithoutAcademicYearInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryCreateNestedManyWithoutAcademicYearInput
+  reportCards?: Prisma.ReportCardCreateNestedManyWithoutAcademicYearInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryCreateNestedManyWithoutAcademicYearInput
+  attendanceReports?: Prisma.AttendanceReportCreateNestedManyWithoutAcademicYearInput
+  promotionConfigurations?: Prisma.PromotionConfigurationCreateNestedManyWithoutAcademicYearInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentCreateNestedManyWithoutAcademicYearInput
+  promotionDecisions?: Prisma.PromotionDecisionCreateNestedManyWithoutNextAcademicYearInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleCreateNestedManyWithoutAcademicYearInput
+  graduationConfigurations?: Prisma.GraduationConfigurationCreateNestedManyWithoutAcademicYearInput
+  graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutAcademicYearInput
+  graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutAcademicYearInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutAcademicYearInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationCreateNestedManyWithoutAcademicYearInput
+  timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
+  schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutAcademicYearInput
+}
+
+export type AcademicYearUncheckedCreateWithoutClassAnnouncementsInput = {
+  id?: string
+  schoolId: string
+  name: string
+  startDate: Date | string
+  endDate: Date | string
+  status?: $Enums.AcademicYearStatus
+  isCurrent?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  semesters?: Prisma.SemesterUncheckedCreateNestedManyWithoutAcademicYearInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutAcademicYearInput
+  calendarEvents?: Prisma.AcademicCalendarEventUncheckedCreateNestedManyWithoutAcademicYearInput
+  admissionApplications?: Prisma.AdmissionApplicationUncheckedCreateNestedManyWithoutAcademicYearInput
+  studentIdSequences?: Prisma.StudentIdSequenceUncheckedCreateNestedManyWithoutAcademicYearInput
+  enrollments?: Prisma.AcademicEnrollmentUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAssignments?: Prisma.TeacherSubjectAssignmentUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherClassAssignments?: Prisma.TeacherClassAssignmentUncheckedCreateNestedManyWithoutAcademicYearInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherWorkloadRecords?: Prisma.TeacherWorkloadRecordUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAttendance?: Prisma.ClassAttendanceUncheckedCreateNestedManyWithoutAcademicYearInput
+  examinations?: Prisma.ExaminationUncheckedCreateNestedManyWithoutAcademicYearInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationUncheckedCreateNestedManyWithoutAcademicYearInput
+  subjectGradeResults?: Prisma.SubjectGradeResultUncheckedCreateNestedManyWithoutAcademicYearInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageUncheckedCreateNestedManyWithoutAcademicYearInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageUncheckedCreateNestedManyWithoutAcademicYearInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightUncheckedCreateNestedManyWithoutAcademicYearInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightUncheckedCreateNestedManyWithoutAcademicYearInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryUncheckedCreateNestedManyWithoutAcademicYearInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationUncheckedCreateNestedManyWithoutAcademicYearInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUncheckedCreateNestedManyWithoutAcademicYearInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryUncheckedCreateNestedManyWithoutAcademicYearInput
+  reportCards?: Prisma.ReportCardUncheckedCreateNestedManyWithoutAcademicYearInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryUncheckedCreateNestedManyWithoutAcademicYearInput
+  attendanceReports?: Prisma.AttendanceReportUncheckedCreateNestedManyWithoutAcademicYearInput
+  promotionConfigurations?: Prisma.PromotionConfigurationUncheckedCreateNestedManyWithoutAcademicYearInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentUncheckedCreateNestedManyWithoutAcademicYearInput
+  promotionDecisions?: Prisma.PromotionDecisionUncheckedCreateNestedManyWithoutNextAcademicYearInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleUncheckedCreateNestedManyWithoutAcademicYearInput
+  graduationConfigurations?: Prisma.GraduationConfigurationUncheckedCreateNestedManyWithoutAcademicYearInput
+  graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutAcademicYearInput
+  graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutAcademicYearInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutAcademicYearInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationUncheckedCreateNestedManyWithoutAcademicYearInput
+  timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
+  schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+}
+
+export type AcademicYearCreateOrConnectWithoutClassAnnouncementsInput = {
+  where: Prisma.AcademicYearWhereUniqueInput
+  create: Prisma.XOR<Prisma.AcademicYearCreateWithoutClassAnnouncementsInput, Prisma.AcademicYearUncheckedCreateWithoutClassAnnouncementsInput>
+}
+
+export type AcademicYearUpsertWithoutClassAnnouncementsInput = {
+  update: Prisma.XOR<Prisma.AcademicYearUpdateWithoutClassAnnouncementsInput, Prisma.AcademicYearUncheckedUpdateWithoutClassAnnouncementsInput>
+  create: Prisma.XOR<Prisma.AcademicYearCreateWithoutClassAnnouncementsInput, Prisma.AcademicYearUncheckedCreateWithoutClassAnnouncementsInput>
+  where?: Prisma.AcademicYearWhereInput
+}
+
+export type AcademicYearUpdateToOneWithWhereWithoutClassAnnouncementsInput = {
+  where?: Prisma.AcademicYearWhereInput
+  data: Prisma.XOR<Prisma.AcademicYearUpdateWithoutClassAnnouncementsInput, Prisma.AcademicYearUncheckedUpdateWithoutClassAnnouncementsInput>
+}
+
+export type AcademicYearUpdateWithoutClassAnnouncementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumAcademicYearStatusFieldUpdateOperationsInput | $Enums.AcademicYearStatus
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutAcademicYearsNestedInput
+  semesters?: Prisma.SemesterUpdateManyWithoutAcademicYearNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutAcademicYearNestedInput
+  calendarEvents?: Prisma.AcademicCalendarEventUpdateManyWithoutAcademicYearNestedInput
+  admissionApplications?: Prisma.AdmissionApplicationUpdateManyWithoutAcademicYearNestedInput
+  studentIdSequences?: Prisma.StudentIdSequenceUpdateManyWithoutAcademicYearNestedInput
+  enrollments?: Prisma.AcademicEnrollmentUpdateManyWithoutAcademicYearNestedInput
+  teacherAssignments?: Prisma.TeacherSubjectAssignmentUpdateManyWithoutAcademicYearNestedInput
+  teacherClassAssignments?: Prisma.TeacherClassAssignmentUpdateManyWithoutAcademicYearNestedInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUpdateManyWithoutAcademicYearNestedInput
+  teacherWorkloadRecords?: Prisma.TeacherWorkloadRecordUpdateManyWithoutAcademicYearNestedInput
+  classAttendance?: Prisma.ClassAttendanceUpdateManyWithoutAcademicYearNestedInput
+  examinations?: Prisma.ExaminationUpdateManyWithoutAcademicYearNestedInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationUpdateManyWithoutAcademicYearNestedInput
+  subjectGradeResults?: Prisma.SubjectGradeResultUpdateManyWithoutAcademicYearNestedInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageUpdateManyWithoutAcademicYearNestedInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageUpdateManyWithoutAcademicYearNestedInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightUpdateManyWithoutAcademicYearNestedInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightUpdateManyWithoutAcademicYearNestedInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryUpdateManyWithoutAcademicYearNestedInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationUpdateManyWithoutAcademicYearNestedInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUpdateManyWithoutAcademicYearNestedInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryUpdateManyWithoutAcademicYearNestedInput
+  reportCards?: Prisma.ReportCardUpdateManyWithoutAcademicYearNestedInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryUpdateManyWithoutAcademicYearNestedInput
+  attendanceReports?: Prisma.AttendanceReportUpdateManyWithoutAcademicYearNestedInput
+  promotionConfigurations?: Prisma.PromotionConfigurationUpdateManyWithoutAcademicYearNestedInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentUpdateManyWithoutAcademicYearNestedInput
+  promotionDecisions?: Prisma.PromotionDecisionUpdateManyWithoutNextAcademicYearNestedInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleUpdateManyWithoutAcademicYearNestedInput
+  graduationConfigurations?: Prisma.GraduationConfigurationUpdateManyWithoutAcademicYearNestedInput
+  graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutAcademicYearNestedInput
+  graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutAcademicYearNestedInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutAcademicYearNestedInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationUpdateManyWithoutAcademicYearNestedInput
+  timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
+  schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
+}
+
+export type AcademicYearUncheckedUpdateWithoutClassAnnouncementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumAcademicYearStatusFieldUpdateOperationsInput | $Enums.AcademicYearStatus
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  semesters?: Prisma.SemesterUncheckedUpdateManyWithoutAcademicYearNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutAcademicYearNestedInput
+  calendarEvents?: Prisma.AcademicCalendarEventUncheckedUpdateManyWithoutAcademicYearNestedInput
+  admissionApplications?: Prisma.AdmissionApplicationUncheckedUpdateManyWithoutAcademicYearNestedInput
+  studentIdSequences?: Prisma.StudentIdSequenceUncheckedUpdateManyWithoutAcademicYearNestedInput
+  enrollments?: Prisma.AcademicEnrollmentUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAssignments?: Prisma.TeacherSubjectAssignmentUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherClassAssignments?: Prisma.TeacherClassAssignmentUncheckedUpdateManyWithoutAcademicYearNestedInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherWorkloadRecords?: Prisma.TeacherWorkloadRecordUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAttendance?: Prisma.ClassAttendanceUncheckedUpdateManyWithoutAcademicYearNestedInput
+  examinations?: Prisma.ExaminationUncheckedUpdateManyWithoutAcademicYearNestedInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationUncheckedUpdateManyWithoutAcademicYearNestedInput
+  subjectGradeResults?: Prisma.SubjectGradeResultUncheckedUpdateManyWithoutAcademicYearNestedInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageUncheckedUpdateManyWithoutAcademicYearNestedInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageUncheckedUpdateManyWithoutAcademicYearNestedInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightUncheckedUpdateManyWithoutAcademicYearNestedInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightUncheckedUpdateManyWithoutAcademicYearNestedInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryUncheckedUpdateManyWithoutAcademicYearNestedInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationUncheckedUpdateManyWithoutAcademicYearNestedInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUncheckedUpdateManyWithoutAcademicYearNestedInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryUncheckedUpdateManyWithoutAcademicYearNestedInput
+  reportCards?: Prisma.ReportCardUncheckedUpdateManyWithoutAcademicYearNestedInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryUncheckedUpdateManyWithoutAcademicYearNestedInput
+  attendanceReports?: Prisma.AttendanceReportUncheckedUpdateManyWithoutAcademicYearNestedInput
+  promotionConfigurations?: Prisma.PromotionConfigurationUncheckedUpdateManyWithoutAcademicYearNestedInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentUncheckedUpdateManyWithoutAcademicYearNestedInput
+  promotionDecisions?: Prisma.PromotionDecisionUncheckedUpdateManyWithoutNextAcademicYearNestedInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleUncheckedUpdateManyWithoutAcademicYearNestedInput
+  graduationConfigurations?: Prisma.GraduationConfigurationUncheckedUpdateManyWithoutAcademicYearNestedInput
+  graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutAcademicYearNestedInput
+  graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutAcademicYearNestedInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutAcademicYearNestedInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationUncheckedUpdateManyWithoutAcademicYearNestedInput
+  timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+}
+
+export type AcademicYearCreateWithoutTeacherAnnouncementsInput = {
+  id?: string
+  name: string
+  startDate: Date | string
+  endDate: Date | string
+  status?: $Enums.AcademicYearStatus
+  isCurrent?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutAcademicYearsInput
+  semesters?: Prisma.SemesterCreateNestedManyWithoutAcademicYearInput
+  sections?: Prisma.SectionCreateNestedManyWithoutAcademicYearInput
+  calendarEvents?: Prisma.AcademicCalendarEventCreateNestedManyWithoutAcademicYearInput
+  admissionApplications?: Prisma.AdmissionApplicationCreateNestedManyWithoutAcademicYearInput
+  studentIdSequences?: Prisma.StudentIdSequenceCreateNestedManyWithoutAcademicYearInput
+  enrollments?: Prisma.AcademicEnrollmentCreateNestedManyWithoutAcademicYearInput
+  teacherAssignments?: Prisma.TeacherSubjectAssignmentCreateNestedManyWithoutAcademicYearInput
+  teacherClassAssignments?: Prisma.TeacherClassAssignmentCreateNestedManyWithoutAcademicYearInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentCreateNestedManyWithoutAcademicYearInput
+  teacherWorkloadRecords?: Prisma.TeacherWorkloadRecordCreateNestedManyWithoutAcademicYearInput
+  classAttendance?: Prisma.ClassAttendanceCreateNestedManyWithoutAcademicYearInput
+  examinations?: Prisma.ExaminationCreateNestedManyWithoutAcademicYearInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationCreateNestedManyWithoutAcademicYearInput
+  subjectGradeResults?: Prisma.SubjectGradeResultCreateNestedManyWithoutAcademicYearInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageCreateNestedManyWithoutAcademicYearInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageCreateNestedManyWithoutAcademicYearInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightCreateNestedManyWithoutAcademicYearInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightCreateNestedManyWithoutAcademicYearInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryCreateNestedManyWithoutAcademicYearInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationCreateNestedManyWithoutAcademicYearInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingCreateNestedManyWithoutAcademicYearInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryCreateNestedManyWithoutAcademicYearInput
+  reportCards?: Prisma.ReportCardCreateNestedManyWithoutAcademicYearInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryCreateNestedManyWithoutAcademicYearInput
+  attendanceReports?: Prisma.AttendanceReportCreateNestedManyWithoutAcademicYearInput
+  promotionConfigurations?: Prisma.PromotionConfigurationCreateNestedManyWithoutAcademicYearInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentCreateNestedManyWithoutAcademicYearInput
+  promotionDecisions?: Prisma.PromotionDecisionCreateNestedManyWithoutNextAcademicYearInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleCreateNestedManyWithoutAcademicYearInput
+  graduationConfigurations?: Prisma.GraduationConfigurationCreateNestedManyWithoutAcademicYearInput
+  graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutAcademicYearInput
+  graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutAcademicYearInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutAcademicYearInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationCreateNestedManyWithoutAcademicYearInput
+  timetables?: Prisma.TimetableCreateNestedManyWithoutAcademicYearInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutAcademicYearInput
+  schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutAcademicYearInput
+}
+
+export type AcademicYearUncheckedCreateWithoutTeacherAnnouncementsInput = {
+  id?: string
+  schoolId: string
+  name: string
+  startDate: Date | string
+  endDate: Date | string
+  status?: $Enums.AcademicYearStatus
+  isCurrent?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  semesters?: Prisma.SemesterUncheckedCreateNestedManyWithoutAcademicYearInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutAcademicYearInput
+  calendarEvents?: Prisma.AcademicCalendarEventUncheckedCreateNestedManyWithoutAcademicYearInput
+  admissionApplications?: Prisma.AdmissionApplicationUncheckedCreateNestedManyWithoutAcademicYearInput
+  studentIdSequences?: Prisma.StudentIdSequenceUncheckedCreateNestedManyWithoutAcademicYearInput
+  enrollments?: Prisma.AcademicEnrollmentUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherAssignments?: Prisma.TeacherSubjectAssignmentUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherClassAssignments?: Prisma.TeacherClassAssignmentUncheckedCreateNestedManyWithoutAcademicYearInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedCreateNestedManyWithoutAcademicYearInput
+  teacherWorkloadRecords?: Prisma.TeacherWorkloadRecordUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAttendance?: Prisma.ClassAttendanceUncheckedCreateNestedManyWithoutAcademicYearInput
+  examinations?: Prisma.ExaminationUncheckedCreateNestedManyWithoutAcademicYearInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationUncheckedCreateNestedManyWithoutAcademicYearInput
+  subjectGradeResults?: Prisma.SubjectGradeResultUncheckedCreateNestedManyWithoutAcademicYearInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageUncheckedCreateNestedManyWithoutAcademicYearInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageUncheckedCreateNestedManyWithoutAcademicYearInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightUncheckedCreateNestedManyWithoutAcademicYearInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightUncheckedCreateNestedManyWithoutAcademicYearInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryUncheckedCreateNestedManyWithoutAcademicYearInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationUncheckedCreateNestedManyWithoutAcademicYearInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUncheckedCreateNestedManyWithoutAcademicYearInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryUncheckedCreateNestedManyWithoutAcademicYearInput
+  reportCards?: Prisma.ReportCardUncheckedCreateNestedManyWithoutAcademicYearInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryUncheckedCreateNestedManyWithoutAcademicYearInput
+  attendanceReports?: Prisma.AttendanceReportUncheckedCreateNestedManyWithoutAcademicYearInput
+  promotionConfigurations?: Prisma.PromotionConfigurationUncheckedCreateNestedManyWithoutAcademicYearInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentUncheckedCreateNestedManyWithoutAcademicYearInput
+  promotionDecisions?: Prisma.PromotionDecisionUncheckedCreateNestedManyWithoutNextAcademicYearInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleUncheckedCreateNestedManyWithoutAcademicYearInput
+  graduationConfigurations?: Prisma.GraduationConfigurationUncheckedCreateNestedManyWithoutAcademicYearInput
+  graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutAcademicYearInput
+  graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutAcademicYearInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutAcademicYearInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationUncheckedCreateNestedManyWithoutAcademicYearInput
+  timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutAcademicYearInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutAcademicYearInput
+  schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutAcademicYearInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutAcademicYearInput
+}
+
+export type AcademicYearCreateOrConnectWithoutTeacherAnnouncementsInput = {
+  where: Prisma.AcademicYearWhereUniqueInput
+  create: Prisma.XOR<Prisma.AcademicYearCreateWithoutTeacherAnnouncementsInput, Prisma.AcademicYearUncheckedCreateWithoutTeacherAnnouncementsInput>
+}
+
+export type AcademicYearUpsertWithoutTeacherAnnouncementsInput = {
+  update: Prisma.XOR<Prisma.AcademicYearUpdateWithoutTeacherAnnouncementsInput, Prisma.AcademicYearUncheckedUpdateWithoutTeacherAnnouncementsInput>
+  create: Prisma.XOR<Prisma.AcademicYearCreateWithoutTeacherAnnouncementsInput, Prisma.AcademicYearUncheckedCreateWithoutTeacherAnnouncementsInput>
+  where?: Prisma.AcademicYearWhereInput
+}
+
+export type AcademicYearUpdateToOneWithWhereWithoutTeacherAnnouncementsInput = {
+  where?: Prisma.AcademicYearWhereInput
+  data: Prisma.XOR<Prisma.AcademicYearUpdateWithoutTeacherAnnouncementsInput, Prisma.AcademicYearUncheckedUpdateWithoutTeacherAnnouncementsInput>
+}
+
+export type AcademicYearUpdateWithoutTeacherAnnouncementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumAcademicYearStatusFieldUpdateOperationsInput | $Enums.AcademicYearStatus
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutAcademicYearsNestedInput
+  semesters?: Prisma.SemesterUpdateManyWithoutAcademicYearNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutAcademicYearNestedInput
+  calendarEvents?: Prisma.AcademicCalendarEventUpdateManyWithoutAcademicYearNestedInput
+  admissionApplications?: Prisma.AdmissionApplicationUpdateManyWithoutAcademicYearNestedInput
+  studentIdSequences?: Prisma.StudentIdSequenceUpdateManyWithoutAcademicYearNestedInput
+  enrollments?: Prisma.AcademicEnrollmentUpdateManyWithoutAcademicYearNestedInput
+  teacherAssignments?: Prisma.TeacherSubjectAssignmentUpdateManyWithoutAcademicYearNestedInput
+  teacherClassAssignments?: Prisma.TeacherClassAssignmentUpdateManyWithoutAcademicYearNestedInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUpdateManyWithoutAcademicYearNestedInput
+  teacherWorkloadRecords?: Prisma.TeacherWorkloadRecordUpdateManyWithoutAcademicYearNestedInput
+  classAttendance?: Prisma.ClassAttendanceUpdateManyWithoutAcademicYearNestedInput
+  examinations?: Prisma.ExaminationUpdateManyWithoutAcademicYearNestedInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationUpdateManyWithoutAcademicYearNestedInput
+  subjectGradeResults?: Prisma.SubjectGradeResultUpdateManyWithoutAcademicYearNestedInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageUpdateManyWithoutAcademicYearNestedInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageUpdateManyWithoutAcademicYearNestedInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightUpdateManyWithoutAcademicYearNestedInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightUpdateManyWithoutAcademicYearNestedInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryUpdateManyWithoutAcademicYearNestedInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationUpdateManyWithoutAcademicYearNestedInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUpdateManyWithoutAcademicYearNestedInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryUpdateManyWithoutAcademicYearNestedInput
+  reportCards?: Prisma.ReportCardUpdateManyWithoutAcademicYearNestedInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryUpdateManyWithoutAcademicYearNestedInput
+  attendanceReports?: Prisma.AttendanceReportUpdateManyWithoutAcademicYearNestedInput
+  promotionConfigurations?: Prisma.PromotionConfigurationUpdateManyWithoutAcademicYearNestedInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentUpdateManyWithoutAcademicYearNestedInput
+  promotionDecisions?: Prisma.PromotionDecisionUpdateManyWithoutNextAcademicYearNestedInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleUpdateManyWithoutAcademicYearNestedInput
+  graduationConfigurations?: Prisma.GraduationConfigurationUpdateManyWithoutAcademicYearNestedInput
+  graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutAcademicYearNestedInput
+  graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutAcademicYearNestedInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutAcademicYearNestedInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationUpdateManyWithoutAcademicYearNestedInput
+  timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
+  schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+}
+
+export type AcademicYearUncheckedUpdateWithoutTeacherAnnouncementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumAcademicYearStatusFieldUpdateOperationsInput | $Enums.AcademicYearStatus
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  semesters?: Prisma.SemesterUncheckedUpdateManyWithoutAcademicYearNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutAcademicYearNestedInput
+  calendarEvents?: Prisma.AcademicCalendarEventUncheckedUpdateManyWithoutAcademicYearNestedInput
+  admissionApplications?: Prisma.AdmissionApplicationUncheckedUpdateManyWithoutAcademicYearNestedInput
+  studentIdSequences?: Prisma.StudentIdSequenceUncheckedUpdateManyWithoutAcademicYearNestedInput
+  enrollments?: Prisma.AcademicEnrollmentUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAssignments?: Prisma.TeacherSubjectAssignmentUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherClassAssignments?: Prisma.TeacherClassAssignmentUncheckedUpdateManyWithoutAcademicYearNestedInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherWorkloadRecords?: Prisma.TeacherWorkloadRecordUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAttendance?: Prisma.ClassAttendanceUncheckedUpdateManyWithoutAcademicYearNestedInput
+  examinations?: Prisma.ExaminationUncheckedUpdateManyWithoutAcademicYearNestedInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationUncheckedUpdateManyWithoutAcademicYearNestedInput
+  subjectGradeResults?: Prisma.SubjectGradeResultUncheckedUpdateManyWithoutAcademicYearNestedInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageUncheckedUpdateManyWithoutAcademicYearNestedInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageUncheckedUpdateManyWithoutAcademicYearNestedInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightUncheckedUpdateManyWithoutAcademicYearNestedInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightUncheckedUpdateManyWithoutAcademicYearNestedInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryUncheckedUpdateManyWithoutAcademicYearNestedInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationUncheckedUpdateManyWithoutAcademicYearNestedInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUncheckedUpdateManyWithoutAcademicYearNestedInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryUncheckedUpdateManyWithoutAcademicYearNestedInput
+  reportCards?: Prisma.ReportCardUncheckedUpdateManyWithoutAcademicYearNestedInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryUncheckedUpdateManyWithoutAcademicYearNestedInput
+  attendanceReports?: Prisma.AttendanceReportUncheckedUpdateManyWithoutAcademicYearNestedInput
+  promotionConfigurations?: Prisma.PromotionConfigurationUncheckedUpdateManyWithoutAcademicYearNestedInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentUncheckedUpdateManyWithoutAcademicYearNestedInput
+  promotionDecisions?: Prisma.PromotionDecisionUncheckedUpdateManyWithoutNextAcademicYearNestedInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleUncheckedUpdateManyWithoutAcademicYearNestedInput
+  graduationConfigurations?: Prisma.GraduationConfigurationUncheckedUpdateManyWithoutAcademicYearNestedInput
+  graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutAcademicYearNestedInput
+  graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutAcademicYearNestedInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutAcademicYearNestedInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationUncheckedUpdateManyWithoutAcademicYearNestedInput
+  timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearCreateManySchoolInput = {
@@ -9135,6 +9909,8 @@ export type AcademicYearUpdateWithoutSchoolInput = {
   timetables?: Prisma.TimetableUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateWithoutSchoolInput = {
@@ -9183,6 +9959,8 @@ export type AcademicYearUncheckedUpdateWithoutSchoolInput = {
   timetables?: Prisma.TimetableUncheckedUpdateManyWithoutAcademicYearNestedInput
   subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutAcademicYearNestedInput
   schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutAcademicYearNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutAcademicYearNestedInput
 }
 
 export type AcademicYearUncheckedUpdateManyWithoutSchoolInput = {
@@ -9239,6 +10017,8 @@ export type AcademicYearCountOutputType = {
   timetables: number
   subjectSchedulingRequirements: number
   schoolHolidays: number
+  classAnnouncements: number
+  teacherAnnouncements: number
 }
 
 export type AcademicYearCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -9279,6 +10059,8 @@ export type AcademicYearCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   timetables?: boolean | AcademicYearCountOutputTypeCountTimetablesArgs
   subjectSchedulingRequirements?: boolean | AcademicYearCountOutputTypeCountSubjectSchedulingRequirementsArgs
   schoolHolidays?: boolean | AcademicYearCountOutputTypeCountSchoolHolidaysArgs
+  classAnnouncements?: boolean | AcademicYearCountOutputTypeCountClassAnnouncementsArgs
+  teacherAnnouncements?: boolean | AcademicYearCountOutputTypeCountTeacherAnnouncementsArgs
 }
 
 /**
@@ -9550,6 +10332,20 @@ export type AcademicYearCountOutputTypeCountSchoolHolidaysArgs<ExtArgs extends r
   where?: Prisma.SchoolHolidayWhereInput
 }
 
+/**
+ * AcademicYearCountOutputType without action
+ */
+export type AcademicYearCountOutputTypeCountClassAnnouncementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassAnnouncementWhereInput
+}
+
+/**
+ * AcademicYearCountOutputType without action
+ */
+export type AcademicYearCountOutputTypeCountTeacherAnnouncementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeacherAnnouncementWhereInput
+}
+
 
 export type AcademicYearSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -9599,6 +10395,8 @@ export type AcademicYearSelect<ExtArgs extends runtime.Types.Extensions.Internal
   timetables?: boolean | Prisma.AcademicYear$timetablesArgs<ExtArgs>
   subjectSchedulingRequirements?: boolean | Prisma.AcademicYear$subjectSchedulingRequirementsArgs<ExtArgs>
   schoolHolidays?: boolean | Prisma.AcademicYear$schoolHolidaysArgs<ExtArgs>
+  classAnnouncements?: boolean | Prisma.AcademicYear$classAnnouncementsArgs<ExtArgs>
+  teacherAnnouncements?: boolean | Prisma.AcademicYear$teacherAnnouncementsArgs<ExtArgs>
   _count?: boolean | Prisma.AcademicYearCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["academicYear"]>
 
@@ -9680,6 +10478,8 @@ export type AcademicYearInclude<ExtArgs extends runtime.Types.Extensions.Interna
   timetables?: boolean | Prisma.AcademicYear$timetablesArgs<ExtArgs>
   subjectSchedulingRequirements?: boolean | Prisma.AcademicYear$subjectSchedulingRequirementsArgs<ExtArgs>
   schoolHolidays?: boolean | Prisma.AcademicYear$schoolHolidaysArgs<ExtArgs>
+  classAnnouncements?: boolean | Prisma.AcademicYear$classAnnouncementsArgs<ExtArgs>
+  teacherAnnouncements?: boolean | Prisma.AcademicYear$teacherAnnouncementsArgs<ExtArgs>
   _count?: boolean | Prisma.AcademicYearCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AcademicYearIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -9730,6 +10530,8 @@ export type $AcademicYearPayload<ExtArgs extends runtime.Types.Extensions.Intern
     timetables: Prisma.$TimetablePayload<ExtArgs>[]
     subjectSchedulingRequirements: Prisma.$SubjectSchedulingRequirementPayload<ExtArgs>[]
     schoolHolidays: Prisma.$SchoolHolidayPayload<ExtArgs>[]
+    classAnnouncements: Prisma.$ClassAnnouncementPayload<ExtArgs>[]
+    teacherAnnouncements: Prisma.$TeacherAnnouncementPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -10173,6 +10975,8 @@ export interface Prisma__AcademicYearClient<T, Null = never, ExtArgs extends run
   timetables<T extends Prisma.AcademicYear$timetablesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicYear$timetablesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimetablePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   subjectSchedulingRequirements<T extends Prisma.AcademicYear$subjectSchedulingRequirementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicYear$subjectSchedulingRequirementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubjectSchedulingRequirementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   schoolHolidays<T extends Prisma.AcademicYear$schoolHolidaysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicYear$schoolHolidaysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SchoolHolidayPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  classAnnouncements<T extends Prisma.AcademicYear$classAnnouncementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicYear$classAnnouncementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassAnnouncementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  teacherAnnouncements<T extends Prisma.AcademicYear$teacherAnnouncementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicYear$teacherAnnouncementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherAnnouncementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11497,6 +12301,54 @@ export type AcademicYear$schoolHolidaysArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.SchoolHolidayScalarFieldEnum | Prisma.SchoolHolidayScalarFieldEnum[]
+}
+
+/**
+ * AcademicYear.classAnnouncements
+ */
+export type AcademicYear$classAnnouncementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClassAnnouncement
+   */
+  select?: Prisma.ClassAnnouncementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClassAnnouncement
+   */
+  omit?: Prisma.ClassAnnouncementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassAnnouncementInclude<ExtArgs> | null
+  where?: Prisma.ClassAnnouncementWhereInput
+  orderBy?: Prisma.ClassAnnouncementOrderByWithRelationInput | Prisma.ClassAnnouncementOrderByWithRelationInput[]
+  cursor?: Prisma.ClassAnnouncementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassAnnouncementScalarFieldEnum | Prisma.ClassAnnouncementScalarFieldEnum[]
+}
+
+/**
+ * AcademicYear.teacherAnnouncements
+ */
+export type AcademicYear$teacherAnnouncementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeacherAnnouncement
+   */
+  select?: Prisma.TeacherAnnouncementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeacherAnnouncement
+   */
+  omit?: Prisma.TeacherAnnouncementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeacherAnnouncementInclude<ExtArgs> | null
+  where?: Prisma.TeacherAnnouncementWhereInput
+  orderBy?: Prisma.TeacherAnnouncementOrderByWithRelationInput | Prisma.TeacherAnnouncementOrderByWithRelationInput[]
+  cursor?: Prisma.TeacherAnnouncementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeacherAnnouncementScalarFieldEnum | Prisma.TeacherAnnouncementScalarFieldEnum[]
 }
 
 /**

@@ -491,3 +491,33 @@ export type NotificationPreference = Prisma.NotificationPreferenceModel
  * 
  */
 export type NotificationDelivery = Prisma.NotificationDeliveryModel
+/**
+ * Model SchoolAnnouncement
+ * 
+ */
+export type SchoolAnnouncement = Prisma.SchoolAnnouncementModel
+/**
+ * Model ClassAnnouncement
+ * 
+ */
+export type ClassAnnouncement = Prisma.ClassAnnouncementModel
+/**
+ * Model TeacherAnnouncement
+ * 
+ */
+export type TeacherAnnouncement = Prisma.TeacherAnnouncementModel
+/**
+ * Model AnnouncementTarget
+ * 
+ */
+export type AnnouncementTarget = Prisma.AnnouncementTargetModel
+/**
+ * Model AnnouncementAttachment
+ * 
+ */
+export type AnnouncementAttachment = Prisma.AnnouncementAttachmentModel
+/**
+ * Model AnnouncementPublicationHistory
+ * 
+ */
+export type AnnouncementPublicationHistory = Prisma.AnnouncementPublicationHistoryModel

@@ -709,3 +709,73 @@ export const NotificationDeliveryStatus = {
 } as const
 
 export type NotificationDeliveryStatus = (typeof NotificationDeliveryStatus)[keyof typeof NotificationDeliveryStatus]
+
+
+export const AnnouncementStatus = {
+  DRAFT: 'DRAFT',
+  SCHEDULED: 'SCHEDULED',
+  PUBLISHED: 'PUBLISHED',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type AnnouncementStatus = (typeof AnnouncementStatus)[keyof typeof AnnouncementStatus]
+
+
+export const AnnouncementPriority = {
+  LOW: 'LOW',
+  NORMAL: 'NORMAL',
+  HIGH: 'HIGH',
+  URGENT: 'URGENT'
+} as const
+
+export type AnnouncementPriority = (typeof AnnouncementPriority)[keyof typeof AnnouncementPriority]
+
+
+export const AnnouncementAudience = {
+  WHOLE_SCHOOL: 'WHOLE_SCHOOL',
+  STAFF: 'STAFF',
+  TEACHERS: 'TEACHERS',
+  STUDENTS: 'STUDENTS',
+  PARENTS: 'PARENTS'
+} as const
+
+export type AnnouncementAudience = (typeof AnnouncementAudience)[keyof typeof AnnouncementAudience]
+
+
+export const AnnouncementTargetType = {
+  SCHOOL_ROLE: 'SCHOOL_ROLE',
+  GRADE: 'GRADE',
+  SECTION: 'SECTION',
+  STUDENT: 'STUDENT',
+  GUARDIAN: 'GUARDIAN'
+} as const
+
+export type AnnouncementTargetType = (typeof AnnouncementTargetType)[keyof typeof AnnouncementTargetType]
+
+
+export const AnnouncementSourceType = {
+  SCHOOL: 'SCHOOL',
+  CLASS: 'CLASS',
+  TEACHER: 'TEACHER'
+} as const
+
+export type AnnouncementSourceType = (typeof AnnouncementSourceType)[keyof typeof AnnouncementSourceType]
+
+
+export const AnnouncementAttachmentSource = {
+  SCHOOL: 'SCHOOL',
+  CLASS: 'CLASS',
+  TEACHER: 'TEACHER'
+} as const
+
+export type AnnouncementAttachmentSource = (typeof AnnouncementAttachmentSource)[keyof typeof AnnouncementAttachmentSource]
+
+
+export const AnnouncementPublicationAction = {
+  SCHEDULED: 'SCHEDULED',
+  PUBLISHED: 'PUBLISHED',
+  SCHEDULE_CANCELLED: 'SCHEDULE_CANCELLED',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type AnnouncementPublicationAction = (typeof AnnouncementPublicationAction)[keyof typeof AnnouncementPublicationAction]

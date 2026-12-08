@@ -287,6 +287,7 @@ export type TeacherProfileWhereInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentListRelationFilter
   workloadRecords?: Prisma.TeacherWorkloadRecordListRelationFilter
   timetableEntries?: Prisma.TimetableEntryListRelationFilter
+  announcements?: Prisma.TeacherAnnouncementListRelationFilter
 }
 
 export type TeacherProfileOrderByWithRelationInput = {
@@ -316,6 +317,7 @@ export type TeacherProfileOrderByWithRelationInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentOrderByRelationAggregateInput
   workloadRecords?: Prisma.TeacherWorkloadRecordOrderByRelationAggregateInput
   timetableEntries?: Prisma.TimetableEntryOrderByRelationAggregateInput
+  announcements?: Prisma.TeacherAnnouncementOrderByRelationAggregateInput
 }
 
 export type TeacherProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -350,6 +352,7 @@ export type TeacherProfileWhereUniqueInput = Prisma.AtLeast<{
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentListRelationFilter
   workloadRecords?: Prisma.TeacherWorkloadRecordListRelationFilter
   timetableEntries?: Prisma.TimetableEntryListRelationFilter
+  announcements?: Prisma.TeacherAnnouncementListRelationFilter
 }, "id" | "schoolId_userId" | "id_schoolId">
 
 export type TeacherProfileOrderByWithAggregationInput = {
@@ -423,6 +426,7 @@ export type TeacherProfileCreateInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentCreateNestedManyWithoutTeacherInput
   workloadRecords?: Prisma.TeacherWorkloadRecordCreateNestedManyWithoutTeacherInput
   timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutTeacherProfileInput
+  announcements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileUncheckedCreateInput = {
@@ -450,6 +454,7 @@ export type TeacherProfileUncheckedCreateInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedCreateNestedManyWithoutTeacherInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedCreateNestedManyWithoutTeacherInput
   timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutTeacherProfileInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileUpdateInput = {
@@ -477,6 +482,7 @@ export type TeacherProfileUpdateInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUpdateManyWithoutTeacherNestedInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUpdateManyWithoutTeacherNestedInput
   timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutTeacherProfileNestedInput
+  announcements?: Prisma.TeacherAnnouncementUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileUncheckedUpdateInput = {
@@ -504,6 +510,7 @@ export type TeacherProfileUncheckedUpdateInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedUpdateManyWithoutTeacherNestedInput
   timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutTeacherProfileNestedInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileCreateManyInput = {
@@ -835,6 +842,20 @@ export type TeacherProfileUpdateOneRequiredWithoutTimetableEntriesNestedInput = 
   update?: Prisma.XOR<Prisma.XOR<Prisma.TeacherProfileUpdateToOneWithWhereWithoutTimetableEntriesInput, Prisma.TeacherProfileUpdateWithoutTimetableEntriesInput>, Prisma.TeacherProfileUncheckedUpdateWithoutTimetableEntriesInput>
 }
 
+export type TeacherProfileCreateNestedOneWithoutAnnouncementsInput = {
+  create?: Prisma.XOR<Prisma.TeacherProfileCreateWithoutAnnouncementsInput, Prisma.TeacherProfileUncheckedCreateWithoutAnnouncementsInput>
+  connectOrCreate?: Prisma.TeacherProfileCreateOrConnectWithoutAnnouncementsInput
+  connect?: Prisma.TeacherProfileWhereUniqueInput
+}
+
+export type TeacherProfileUpdateOneRequiredWithoutAnnouncementsNestedInput = {
+  create?: Prisma.XOR<Prisma.TeacherProfileCreateWithoutAnnouncementsInput, Prisma.TeacherProfileUncheckedCreateWithoutAnnouncementsInput>
+  connectOrCreate?: Prisma.TeacherProfileCreateOrConnectWithoutAnnouncementsInput
+  upsert?: Prisma.TeacherProfileUpsertWithoutAnnouncementsInput
+  connect?: Prisma.TeacherProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TeacherProfileUpdateToOneWithWhereWithoutAnnouncementsInput, Prisma.TeacherProfileUpdateWithoutAnnouncementsInput>, Prisma.TeacherProfileUncheckedUpdateWithoutAnnouncementsInput>
+}
+
 export type TeacherProfileCreateWithoutSchoolInput = {
   id?: string
   firstName: string
@@ -859,6 +880,7 @@ export type TeacherProfileCreateWithoutSchoolInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentCreateNestedManyWithoutTeacherInput
   workloadRecords?: Prisma.TeacherWorkloadRecordCreateNestedManyWithoutTeacherInput
   timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutTeacherProfileInput
+  announcements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileUncheckedCreateWithoutSchoolInput = {
@@ -885,6 +907,7 @@ export type TeacherProfileUncheckedCreateWithoutSchoolInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedCreateNestedManyWithoutTeacherInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedCreateNestedManyWithoutTeacherInput
   timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutTeacherProfileInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileCreateOrConnectWithoutSchoolInput = {
@@ -960,6 +983,7 @@ export type TeacherProfileCreateWithoutUserInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentCreateNestedManyWithoutTeacherInput
   workloadRecords?: Prisma.TeacherWorkloadRecordCreateNestedManyWithoutTeacherInput
   timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutTeacherProfileInput
+  announcements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileUncheckedCreateWithoutUserInput = {
@@ -986,6 +1010,7 @@ export type TeacherProfileUncheckedCreateWithoutUserInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedCreateNestedManyWithoutTeacherInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedCreateNestedManyWithoutTeacherInput
   timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutTeacherProfileInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileCreateOrConnectWithoutUserInput = {
@@ -1038,6 +1063,7 @@ export type TeacherProfileCreateWithoutEmploymentRecordsInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentCreateNestedManyWithoutTeacherInput
   workloadRecords?: Prisma.TeacherWorkloadRecordCreateNestedManyWithoutTeacherInput
   timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutTeacherProfileInput
+  announcements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileUncheckedCreateWithoutEmploymentRecordsInput = {
@@ -1064,6 +1090,7 @@ export type TeacherProfileUncheckedCreateWithoutEmploymentRecordsInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedCreateNestedManyWithoutTeacherInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedCreateNestedManyWithoutTeacherInput
   timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutTeacherProfileInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileCreateOrConnectWithoutEmploymentRecordsInput = {
@@ -1106,6 +1133,7 @@ export type TeacherProfileUpdateWithoutEmploymentRecordsInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUpdateManyWithoutTeacherNestedInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUpdateManyWithoutTeacherNestedInput
   timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutTeacherProfileNestedInput
+  announcements?: Prisma.TeacherAnnouncementUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileUncheckedUpdateWithoutEmploymentRecordsInput = {
@@ -1132,6 +1160,7 @@ export type TeacherProfileUncheckedUpdateWithoutEmploymentRecordsInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedUpdateManyWithoutTeacherNestedInput
   timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutTeacherProfileNestedInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileCreateWithoutQualificationsInput = {
@@ -1158,6 +1187,7 @@ export type TeacherProfileCreateWithoutQualificationsInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentCreateNestedManyWithoutTeacherInput
   workloadRecords?: Prisma.TeacherWorkloadRecordCreateNestedManyWithoutTeacherInput
   timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutTeacherProfileInput
+  announcements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileUncheckedCreateWithoutQualificationsInput = {
@@ -1184,6 +1214,7 @@ export type TeacherProfileUncheckedCreateWithoutQualificationsInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedCreateNestedManyWithoutTeacherInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedCreateNestedManyWithoutTeacherInput
   timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutTeacherProfileInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileCreateOrConnectWithoutQualificationsInput = {
@@ -1226,6 +1257,7 @@ export type TeacherProfileUpdateWithoutQualificationsInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUpdateManyWithoutTeacherNestedInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUpdateManyWithoutTeacherNestedInput
   timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutTeacherProfileNestedInput
+  announcements?: Prisma.TeacherAnnouncementUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileUncheckedUpdateWithoutQualificationsInput = {
@@ -1252,6 +1284,7 @@ export type TeacherProfileUncheckedUpdateWithoutQualificationsInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedUpdateManyWithoutTeacherNestedInput
   timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutTeacherProfileNestedInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileCreateWithoutSubjectAssignmentsInput = {
@@ -1278,6 +1311,7 @@ export type TeacherProfileCreateWithoutSubjectAssignmentsInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentCreateNestedManyWithoutTeacherInput
   workloadRecords?: Prisma.TeacherWorkloadRecordCreateNestedManyWithoutTeacherInput
   timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutTeacherProfileInput
+  announcements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileUncheckedCreateWithoutSubjectAssignmentsInput = {
@@ -1304,6 +1338,7 @@ export type TeacherProfileUncheckedCreateWithoutSubjectAssignmentsInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedCreateNestedManyWithoutTeacherInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedCreateNestedManyWithoutTeacherInput
   timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutTeacherProfileInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileCreateOrConnectWithoutSubjectAssignmentsInput = {
@@ -1346,6 +1381,7 @@ export type TeacherProfileUpdateWithoutSubjectAssignmentsInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUpdateManyWithoutTeacherNestedInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUpdateManyWithoutTeacherNestedInput
   timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutTeacherProfileNestedInput
+  announcements?: Prisma.TeacherAnnouncementUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileUncheckedUpdateWithoutSubjectAssignmentsInput = {
@@ -1372,6 +1408,7 @@ export type TeacherProfileUncheckedUpdateWithoutSubjectAssignmentsInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedUpdateManyWithoutTeacherNestedInput
   timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutTeacherProfileNestedInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileCreateWithoutClassAssignmentsInput = {
@@ -1398,6 +1435,7 @@ export type TeacherProfileCreateWithoutClassAssignmentsInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentCreateNestedManyWithoutTeacherInput
   workloadRecords?: Prisma.TeacherWorkloadRecordCreateNestedManyWithoutTeacherInput
   timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutTeacherProfileInput
+  announcements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileUncheckedCreateWithoutClassAssignmentsInput = {
@@ -1424,6 +1462,7 @@ export type TeacherProfileUncheckedCreateWithoutClassAssignmentsInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedCreateNestedManyWithoutTeacherInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedCreateNestedManyWithoutTeacherInput
   timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutTeacherProfileInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileCreateOrConnectWithoutClassAssignmentsInput = {
@@ -1466,6 +1505,7 @@ export type TeacherProfileUpdateWithoutClassAssignmentsInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUpdateManyWithoutTeacherNestedInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUpdateManyWithoutTeacherNestedInput
   timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutTeacherProfileNestedInput
+  announcements?: Prisma.TeacherAnnouncementUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileUncheckedUpdateWithoutClassAssignmentsInput = {
@@ -1492,6 +1532,7 @@ export type TeacherProfileUncheckedUpdateWithoutClassAssignmentsInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedUpdateManyWithoutTeacherNestedInput
   timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutTeacherProfileNestedInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileCreateWithoutHomeroomAssignmentsInput = {
@@ -1518,6 +1559,7 @@ export type TeacherProfileCreateWithoutHomeroomAssignmentsInput = {
   classAssignments?: Prisma.TeacherClassAssignmentCreateNestedManyWithoutTeacherInput
   workloadRecords?: Prisma.TeacherWorkloadRecordCreateNestedManyWithoutTeacherInput
   timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutTeacherProfileInput
+  announcements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileUncheckedCreateWithoutHomeroomAssignmentsInput = {
@@ -1544,6 +1586,7 @@ export type TeacherProfileUncheckedCreateWithoutHomeroomAssignmentsInput = {
   classAssignments?: Prisma.TeacherClassAssignmentUncheckedCreateNestedManyWithoutTeacherInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedCreateNestedManyWithoutTeacherInput
   timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutTeacherProfileInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileCreateOrConnectWithoutHomeroomAssignmentsInput = {
@@ -1586,6 +1629,7 @@ export type TeacherProfileUpdateWithoutHomeroomAssignmentsInput = {
   classAssignments?: Prisma.TeacherClassAssignmentUpdateManyWithoutTeacherNestedInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUpdateManyWithoutTeacherNestedInput
   timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutTeacherProfileNestedInput
+  announcements?: Prisma.TeacherAnnouncementUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileUncheckedUpdateWithoutHomeroomAssignmentsInput = {
@@ -1612,6 +1656,7 @@ export type TeacherProfileUncheckedUpdateWithoutHomeroomAssignmentsInput = {
   classAssignments?: Prisma.TeacherClassAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedUpdateManyWithoutTeacherNestedInput
   timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutTeacherProfileNestedInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileCreateWithoutWorkloadRecordsInput = {
@@ -1638,6 +1683,7 @@ export type TeacherProfileCreateWithoutWorkloadRecordsInput = {
   classAssignments?: Prisma.TeacherClassAssignmentCreateNestedManyWithoutTeacherInput
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentCreateNestedManyWithoutTeacherInput
   timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutTeacherProfileInput
+  announcements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileUncheckedCreateWithoutWorkloadRecordsInput = {
@@ -1664,6 +1710,7 @@ export type TeacherProfileUncheckedCreateWithoutWorkloadRecordsInput = {
   classAssignments?: Prisma.TeacherClassAssignmentUncheckedCreateNestedManyWithoutTeacherInput
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedCreateNestedManyWithoutTeacherInput
   timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutTeacherProfileInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileCreateOrConnectWithoutWorkloadRecordsInput = {
@@ -1706,6 +1753,7 @@ export type TeacherProfileUpdateWithoutWorkloadRecordsInput = {
   classAssignments?: Prisma.TeacherClassAssignmentUpdateManyWithoutTeacherNestedInput
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUpdateManyWithoutTeacherNestedInput
   timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutTeacherProfileNestedInput
+  announcements?: Prisma.TeacherAnnouncementUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileUncheckedUpdateWithoutWorkloadRecordsInput = {
@@ -1732,6 +1780,7 @@ export type TeacherProfileUncheckedUpdateWithoutWorkloadRecordsInput = {
   classAssignments?: Prisma.TeacherClassAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
   timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutTeacherProfileNestedInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileCreateWithoutTimetableEntriesInput = {
@@ -1758,6 +1807,7 @@ export type TeacherProfileCreateWithoutTimetableEntriesInput = {
   classAssignments?: Prisma.TeacherClassAssignmentCreateNestedManyWithoutTeacherInput
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentCreateNestedManyWithoutTeacherInput
   workloadRecords?: Prisma.TeacherWorkloadRecordCreateNestedManyWithoutTeacherInput
+  announcements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileUncheckedCreateWithoutTimetableEntriesInput = {
@@ -1784,6 +1834,7 @@ export type TeacherProfileUncheckedCreateWithoutTimetableEntriesInput = {
   classAssignments?: Prisma.TeacherClassAssignmentUncheckedCreateNestedManyWithoutTeacherInput
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedCreateNestedManyWithoutTeacherInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedCreateNestedManyWithoutTeacherInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutTeacherInput
 }
 
 export type TeacherProfileCreateOrConnectWithoutTimetableEntriesInput = {
@@ -1826,6 +1877,7 @@ export type TeacherProfileUpdateWithoutTimetableEntriesInput = {
   classAssignments?: Prisma.TeacherClassAssignmentUpdateManyWithoutTeacherNestedInput
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUpdateManyWithoutTeacherNestedInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUpdateManyWithoutTeacherNestedInput
+  announcements?: Prisma.TeacherAnnouncementUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileUncheckedUpdateWithoutTimetableEntriesInput = {
@@ -1852,6 +1904,131 @@ export type TeacherProfileUncheckedUpdateWithoutTimetableEntriesInput = {
   classAssignments?: Prisma.TeacherClassAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedUpdateManyWithoutTeacherNestedInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutTeacherNestedInput
+}
+
+export type TeacherProfileCreateWithoutAnnouncementsInput = {
+  id?: string
+  firstName: string
+  middleName?: string | null
+  lastName: string
+  gender?: $Enums.TeacherGender | null
+  dateOfBirth?: Date | string | null
+  phoneNumber?: string | null
+  email?: string | null
+  address?: string | null
+  city?: string | null
+  region?: string | null
+  photograph?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutTeacherProfilesInput
+  user: Prisma.UserCreateNestedOneWithoutTeacherProfilesInput
+  employmentRecords?: Prisma.TeacherEmploymentCreateNestedManyWithoutTeacherInput
+  qualifications?: Prisma.TeacherQualificationCreateNestedManyWithoutTeacherInput
+  subjectAssignments?: Prisma.TeacherSubjectAssignmentCreateNestedManyWithoutTeacherInput
+  classAssignments?: Prisma.TeacherClassAssignmentCreateNestedManyWithoutTeacherInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentCreateNestedManyWithoutTeacherInput
+  workloadRecords?: Prisma.TeacherWorkloadRecordCreateNestedManyWithoutTeacherInput
+  timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutTeacherProfileInput
+}
+
+export type TeacherProfileUncheckedCreateWithoutAnnouncementsInput = {
+  id?: string
+  schoolId: string
+  userId: string
+  firstName: string
+  middleName?: string | null
+  lastName: string
+  gender?: $Enums.TeacherGender | null
+  dateOfBirth?: Date | string | null
+  phoneNumber?: string | null
+  email?: string | null
+  address?: string | null
+  city?: string | null
+  region?: string | null
+  photograph?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  employmentRecords?: Prisma.TeacherEmploymentUncheckedCreateNestedManyWithoutTeacherInput
+  qualifications?: Prisma.TeacherQualificationUncheckedCreateNestedManyWithoutTeacherInput
+  subjectAssignments?: Prisma.TeacherSubjectAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  classAssignments?: Prisma.TeacherClassAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+  workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedCreateNestedManyWithoutTeacherInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutTeacherProfileInput
+}
+
+export type TeacherProfileCreateOrConnectWithoutAnnouncementsInput = {
+  where: Prisma.TeacherProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.TeacherProfileCreateWithoutAnnouncementsInput, Prisma.TeacherProfileUncheckedCreateWithoutAnnouncementsInput>
+}
+
+export type TeacherProfileUpsertWithoutAnnouncementsInput = {
+  update: Prisma.XOR<Prisma.TeacherProfileUpdateWithoutAnnouncementsInput, Prisma.TeacherProfileUncheckedUpdateWithoutAnnouncementsInput>
+  create: Prisma.XOR<Prisma.TeacherProfileCreateWithoutAnnouncementsInput, Prisma.TeacherProfileUncheckedCreateWithoutAnnouncementsInput>
+  where?: Prisma.TeacherProfileWhereInput
+}
+
+export type TeacherProfileUpdateToOneWithWhereWithoutAnnouncementsInput = {
+  where?: Prisma.TeacherProfileWhereInput
+  data: Prisma.XOR<Prisma.TeacherProfileUpdateWithoutAnnouncementsInput, Prisma.TeacherProfileUncheckedUpdateWithoutAnnouncementsInput>
+}
+
+export type TeacherProfileUpdateWithoutAnnouncementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  gender?: Prisma.NullableEnumTeacherGenderFieldUpdateOperationsInput | $Enums.TeacherGender | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photograph?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutTeacherProfilesNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutTeacherProfilesNestedInput
+  employmentRecords?: Prisma.TeacherEmploymentUpdateManyWithoutTeacherNestedInput
+  qualifications?: Prisma.TeacherQualificationUpdateManyWithoutTeacherNestedInput
+  subjectAssignments?: Prisma.TeacherSubjectAssignmentUpdateManyWithoutTeacherNestedInput
+  classAssignments?: Prisma.TeacherClassAssignmentUpdateManyWithoutTeacherNestedInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUpdateManyWithoutTeacherNestedInput
+  workloadRecords?: Prisma.TeacherWorkloadRecordUpdateManyWithoutTeacherNestedInput
+  timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutTeacherProfileNestedInput
+}
+
+export type TeacherProfileUncheckedUpdateWithoutAnnouncementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  gender?: Prisma.NullableEnumTeacherGenderFieldUpdateOperationsInput | $Enums.TeacherGender | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photograph?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employmentRecords?: Prisma.TeacherEmploymentUncheckedUpdateManyWithoutTeacherNestedInput
+  qualifications?: Prisma.TeacherQualificationUncheckedUpdateManyWithoutTeacherNestedInput
+  subjectAssignments?: Prisma.TeacherSubjectAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  classAssignments?: Prisma.TeacherClassAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+  workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutTeacherProfileNestedInput
 }
 
 export type TeacherProfileCreateManySchoolInput = {
@@ -1897,6 +2074,7 @@ export type TeacherProfileUpdateWithoutSchoolInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUpdateManyWithoutTeacherNestedInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUpdateManyWithoutTeacherNestedInput
   timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutTeacherProfileNestedInput
+  announcements?: Prisma.TeacherAnnouncementUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileUncheckedUpdateWithoutSchoolInput = {
@@ -1923,6 +2101,7 @@ export type TeacherProfileUncheckedUpdateWithoutSchoolInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedUpdateManyWithoutTeacherNestedInput
   timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutTeacherProfileNestedInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileUncheckedUpdateManyWithoutSchoolInput = {
@@ -1987,6 +2166,7 @@ export type TeacherProfileUpdateWithoutUserInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUpdateManyWithoutTeacherNestedInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUpdateManyWithoutTeacherNestedInput
   timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutTeacherProfileNestedInput
+  announcements?: Prisma.TeacherAnnouncementUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileUncheckedUpdateWithoutUserInput = {
@@ -2013,6 +2193,7 @@ export type TeacherProfileUncheckedUpdateWithoutUserInput = {
   homeroomAssignments?: Prisma.HomeroomTeacherAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
   workloadRecords?: Prisma.TeacherWorkloadRecordUncheckedUpdateManyWithoutTeacherNestedInput
   timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutTeacherProfileNestedInput
+  announcements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutTeacherNestedInput
 }
 
 export type TeacherProfileUncheckedUpdateManyWithoutUserInput = {
@@ -2047,6 +2228,7 @@ export type TeacherProfileCountOutputType = {
   homeroomAssignments: number
   workloadRecords: number
   timetableEntries: number
+  announcements: number
 }
 
 export type TeacherProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2057,6 +2239,7 @@ export type TeacherProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Ex
   homeroomAssignments?: boolean | TeacherProfileCountOutputTypeCountHomeroomAssignmentsArgs
   workloadRecords?: boolean | TeacherProfileCountOutputTypeCountWorkloadRecordsArgs
   timetableEntries?: boolean | TeacherProfileCountOutputTypeCountTimetableEntriesArgs
+  announcements?: boolean | TeacherProfileCountOutputTypeCountAnnouncementsArgs
 }
 
 /**
@@ -2118,6 +2301,13 @@ export type TeacherProfileCountOutputTypeCountTimetableEntriesArgs<ExtArgs exten
   where?: Prisma.TimetableEntryWhereInput
 }
 
+/**
+ * TeacherProfileCountOutputType without action
+ */
+export type TeacherProfileCountOutputTypeCountAnnouncementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeacherAnnouncementWhereInput
+}
+
 
 export type TeacherProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2146,6 +2336,7 @@ export type TeacherProfileSelect<ExtArgs extends runtime.Types.Extensions.Intern
   homeroomAssignments?: boolean | Prisma.TeacherProfile$homeroomAssignmentsArgs<ExtArgs>
   workloadRecords?: boolean | Prisma.TeacherProfile$workloadRecordsArgs<ExtArgs>
   timetableEntries?: boolean | Prisma.TeacherProfile$timetableEntriesArgs<ExtArgs>
+  announcements?: boolean | Prisma.TeacherProfile$announcementsArgs<ExtArgs>
   _count?: boolean | Prisma.TeacherProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["teacherProfile"]>
 
@@ -2224,6 +2415,7 @@ export type TeacherProfileInclude<ExtArgs extends runtime.Types.Extensions.Inter
   homeroomAssignments?: boolean | Prisma.TeacherProfile$homeroomAssignmentsArgs<ExtArgs>
   workloadRecords?: boolean | Prisma.TeacherProfile$workloadRecordsArgs<ExtArgs>
   timetableEntries?: boolean | Prisma.TeacherProfile$timetableEntriesArgs<ExtArgs>
+  announcements?: boolean | Prisma.TeacherProfile$announcementsArgs<ExtArgs>
   _count?: boolean | Prisma.TeacherProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TeacherProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2247,6 +2439,7 @@ export type $TeacherProfilePayload<ExtArgs extends runtime.Types.Extensions.Inte
     homeroomAssignments: Prisma.$HomeroomTeacherAssignmentPayload<ExtArgs>[]
     workloadRecords: Prisma.$TeacherWorkloadRecordPayload<ExtArgs>[]
     timetableEntries: Prisma.$TimetableEntryPayload<ExtArgs>[]
+    announcements: Prisma.$TeacherAnnouncementPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2669,6 +2862,7 @@ export interface Prisma__TeacherProfileClient<T, Null = never, ExtArgs extends r
   homeroomAssignments<T extends Prisma.TeacherProfile$homeroomAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeacherProfile$homeroomAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HomeroomTeacherAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   workloadRecords<T extends Prisma.TeacherProfile$workloadRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeacherProfile$workloadRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherWorkloadRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   timetableEntries<T extends Prisma.TeacherProfile$timetableEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeacherProfile$timetableEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimetableEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  announcements<T extends Prisma.TeacherProfile$announcementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TeacherProfile$announcementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherAnnouncementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3281,6 +3475,30 @@ export type TeacherProfile$timetableEntriesArgs<ExtArgs extends runtime.Types.Ex
   take?: number
   skip?: number
   distinct?: Prisma.TimetableEntryScalarFieldEnum | Prisma.TimetableEntryScalarFieldEnum[]
+}
+
+/**
+ * TeacherProfile.announcements
+ */
+export type TeacherProfile$announcementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeacherAnnouncement
+   */
+  select?: Prisma.TeacherAnnouncementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeacherAnnouncement
+   */
+  omit?: Prisma.TeacherAnnouncementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeacherAnnouncementInclude<ExtArgs> | null
+  where?: Prisma.TeacherAnnouncementWhereInput
+  orderBy?: Prisma.TeacherAnnouncementOrderByWithRelationInput | Prisma.TeacherAnnouncementOrderByWithRelationInput[]
+  cursor?: Prisma.TeacherAnnouncementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeacherAnnouncementScalarFieldEnum | Prisma.TeacherAnnouncementScalarFieldEnum[]
 }
 
 /**

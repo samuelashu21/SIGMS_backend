@@ -140,7 +140,13 @@ export const ModelName = {
   SchoolHoliday: 'SchoolHoliday',
   Notification: 'Notification',
   NotificationPreference: 'NotificationPreference',
-  NotificationDelivery: 'NotificationDelivery'
+  NotificationDelivery: 'NotificationDelivery',
+  SchoolAnnouncement: 'SchoolAnnouncement',
+  ClassAnnouncement: 'ClassAnnouncement',
+  TeacherAnnouncement: 'TeacherAnnouncement',
+  AnnouncementTarget: 'AnnouncementTarget',
+  AnnouncementAttachment: 'AnnouncementAttachment',
+  AnnouncementPublicationHistory: 'AnnouncementPublicationHistory'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1870,6 +1876,122 @@ export const NotificationDeliveryScalarFieldEnum = {
 } as const
 
 export type NotificationDeliveryScalarFieldEnum = (typeof NotificationDeliveryScalarFieldEnum)[keyof typeof NotificationDeliveryScalarFieldEnum]
+
+
+export const SchoolAnnouncementScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  title: 'title',
+  content: 'content',
+  priority: 'priority',
+  audience: 'audience',
+  status: 'status',
+  publishedAt: 'publishedAt',
+  expiresAt: 'expiresAt',
+  createdById: 'createdById',
+  publishedById: 'publishedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  scheduledAt: 'scheduledAt',
+  archivedAt: 'archivedAt',
+  archivedById: 'archivedById'
+} as const
+
+export type SchoolAnnouncementScalarFieldEnum = (typeof SchoolAnnouncementScalarFieldEnum)[keyof typeof SchoolAnnouncementScalarFieldEnum]
+
+
+export const ClassAnnouncementScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  sectionId: 'sectionId',
+  academicYearId: 'academicYearId',
+  title: 'title',
+  content: 'content',
+  priority: 'priority',
+  status: 'status',
+  createdById: 'createdById',
+  publishedAt: 'publishedAt',
+  publishedById: 'publishedById',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  scheduledAt: 'scheduledAt',
+  archivedAt: 'archivedAt',
+  archivedById: 'archivedById'
+} as const
+
+export type ClassAnnouncementScalarFieldEnum = (typeof ClassAnnouncementScalarFieldEnum)[keyof typeof ClassAnnouncementScalarFieldEnum]
+
+
+export const TeacherAnnouncementScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  teacherId: 'teacherId',
+  sectionId: 'sectionId',
+  academicYearId: 'academicYearId',
+  title: 'title',
+  content: 'content',
+  priority: 'priority',
+  status: 'status',
+  createdById: 'createdById',
+  publishedAt: 'publishedAt',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  scheduledAt: 'scheduledAt',
+  archivedAt: 'archivedAt',
+  archivedById: 'archivedById',
+  publishedById: 'publishedById'
+} as const
+
+export type TeacherAnnouncementScalarFieldEnum = (typeof TeacherAnnouncementScalarFieldEnum)[keyof typeof TeacherAnnouncementScalarFieldEnum]
+
+
+export const AnnouncementTargetScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  announcementId: 'announcementId',
+  sourceType: 'sourceType',
+  targetType: 'targetType',
+  targetId: 'targetId',
+  createdAt: 'createdAt'
+} as const
+
+export type AnnouncementTargetScalarFieldEnum = (typeof AnnouncementTargetScalarFieldEnum)[keyof typeof AnnouncementTargetScalarFieldEnum]
+
+
+export const AnnouncementAttachmentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  announcementId: 'announcementId',
+  sourceType: 'sourceType',
+  originalName: 'originalName',
+  storedName: 'storedName',
+  mimeType: 'mimeType',
+  size: 'size',
+  storagePath: 'storagePath',
+  uploadedById: 'uploadedById',
+  createdAt: 'createdAt'
+} as const
+
+export type AnnouncementAttachmentScalarFieldEnum = (typeof AnnouncementAttachmentScalarFieldEnum)[keyof typeof AnnouncementAttachmentScalarFieldEnum]
+
+
+export const AnnouncementPublicationHistoryScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  announcementId: 'announcementId',
+  sourceType: 'sourceType',
+  action: 'action',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  performedById: 'performedById',
+  scheduledAt: 'scheduledAt',
+  performedAt: 'performedAt',
+  remarks: 'remarks'
+} as const
+
+export type AnnouncementPublicationHistoryScalarFieldEnum = (typeof AnnouncementPublicationHistoryScalarFieldEnum)[keyof typeof AnnouncementPublicationHistoryScalarFieldEnum]
 
 
 export const SortOrder = {

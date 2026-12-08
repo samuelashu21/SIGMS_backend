@@ -119,6 +119,13 @@ model School {
   notificationPreferences NotificationPreference[]
   notificationDeliveries NotificationDelivery[]
 
+  schoolAnnouncements SchoolAnnouncement[]
+  classAnnouncements ClassAnnouncement[]
+  teacherAnnouncements TeacherAnnouncement[]
+  announcementTargets AnnouncementTarget[]
+  announcementAttachments AnnouncementAttachment[]
+  announcementPublicationHistory AnnouncementPublicationHistory[]
+
   @@index([schoolType], map: "schools_school_type_idx")
   @@index([region, zone], map: "schools_region_zone_idx")
   @@index([isActive], map: "schools_is_active_idx")
@@ -312,9 +319,23 @@ model User {
   receivedNotifications Notification[] @relation("NotificationRecipient")
   createdNotifications Notification[] @relation("NotificationActor")
   notificationPreferences NotificationPreference[]
+  createdTeacherAnnouncements TeacherAnnouncement[] @relation("TeacherAnnouncementCreator")
+  uploadedAnnouncementAttachments AnnouncementAttachment[] @relation("AnnouncementAttachmentUploader")
+
+  createdClassAnnouncements ClassAnnouncement[] @relation("ClassAnnouncementCreator")
+  publishedClassAnnouncements ClassAnnouncement[] @relation("ClassAnnouncementPublisher")
  
   createdPromotionConfigurations PromotionConfiguration[] @relation("PromotionConfigurationCreator")
   updatedPromotionConfigurations PromotionConfiguration[] @relation("PromotionConfigurationUpdater")
+
+  createdSchoolAnnouncements SchoolAnnouncement[] @relation("SchoolAnnouncementCreator")
+  publishedSchoolAnnouncements SchoolAnnouncement[] @relation("SchoolAnnouncementPublisher")
+
+  publishedTeacherAnnouncements TeacherAnnouncement[]@relation("TeacherAnnouncementPublisher")
+  archivedSchoolAnnouncements SchoolAnnouncement[]@relation("SchoolAnnouncementArchiver")
+  archivedClassAnnouncements ClassAnnouncement[] @relation("ClassAnnouncementArchiver")
+  archivedTeacherAnnouncements TeacherAnnouncement[] @relation("TeacherAnnouncementArchiver")
+  announcementPublicationActions AnnouncementPublicationHistory[]@relation("AnnouncementPublicationActor")
 
   @@map("users")
 }
@@ -414,25 +435,18 @@ model SchoolConfiguration {
   calendarType        SchoolCalendarType @default(GREGORIAN) @map("calendar_type")
   timezone            String             @default("Africa/Addis_Ababa")
   academicYearLabel   String             @default("GREGORIAN") @map("academic_year_label")
-
   attendanceEnabled   Boolean            @default(true) @map("attendance_enabled")
   notificationsEnabled Boolean          @default(true) @map("notifications_enabled")
   parentAccessEnabled Boolean            @default(true) @map("parent_access_enabled")
-
-
   academicYearStartMonth       Int     @default(9) @map("academic_year_start_month")
   weekStartsOn                 Int     @default(1) @map("week_starts_on")
   attendanceCutoffTime         String  @default("08:30") @map("attendance_cutoff_time")
   requireMarksApproval         Boolean @default(true) @map("require_marks_approval")
   allowStudentResultAccess     Boolean @default(true) @map("allow_student_result_access")
   allowParentResultAccess      Boolean @default(true) @map("allow_parent_result_access")
-
-
   createdAt           DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt           DateTime           @updatedAt @map("updated_at") @db.Timestamptz(3)
-
   school School @relation( fields: [schoolId],references: [id], onDelete: Cascade)
-
   @@map("school_configurations")
 }
 
@@ -454,10 +468,8 @@ model AcademicYear {
   endDate   DateTime          @map("end_date") @db.Date
   status    AcademicYearStatus @default(PLANNED)
   isCurrent Boolean           @default(false) @map("is_current")
-
   createdAt DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
-
   school    School            @relation(fields: [schoolId], references: [id], onDelete: Restrict)
   semesters Semester[]
   sections Section[]
@@ -475,45 +487,30 @@ model AcademicYear {
   subjectGradeResults SubjectGradeResult[]
   semesterAcademicAverages SemesterAcademicAverage[]
   annualAcademicAverages AnnualAcademicAverage[]
-
   academicSubjectWeights AcademicSubjectWeight[]
   academicSemesterWeights AcademicSemesterWeight[]
-
   academicPerformanceSummaries AcademicPerformanceSummary[]
-
   academicRankingConfigurations AcademicRankingConfiguration[]
   academicStudentRankings AcademicStudentRanking[]
   academicPerformanceHistory AcademicPerformanceHistory[]
-
   reportCards ReportCard[]
-
   academicTranscriptEntries AcademicTranscriptEntry[]
-
   attendanceReports AttendanceReport[]
-
   promotionConfigurations PromotionConfiguration[]
-
   promotionEligibilityAssessments PromotionEligibilityAssessment[]
-
   promotionDecisions PromotionDecision[]
-
   gradeProgressionRules GradeProgressionRule[]
-
   graduationConfigurations GraduationConfiguration[]
   graduationCandidates GraduationCandidate[]
-
   graduationRecords GraduationRecord[]
-
   academicProgressionHistory AcademicProgressionHistory[]
-
   timetableConfigurations SchoolTimetableConfiguration[]
   timetables Timetable[]
-
   subjectSchedulingRequirements SubjectSchedulingRequirement[]
   schoolHolidays SchoolHoliday[]
-
+  classAnnouncements ClassAnnouncement[]
+  teacherAnnouncements TeacherAnnouncement[]
   @@unique([id, schoolId], map: "academic_years_id_school_key")
-
   @@unique([schoolId, name], map: "academic_years_school_name_key")
   @@index([schoolId, status], map: "academic_years_school_status_idx")
   @@index([schoolId, isCurrent], map: "academic_years_school_current_idx")
@@ -674,6 +671,8 @@ model Section {
   progressionHistoryAsNew AcademicProgressionHistory[] @relation("ProgressionNewSection")
 
   timetables Timetable[]
+  classAnnouncements ClassAnnouncement[]
+  teacherAnnouncements TeacherAnnouncement[]
 
   @@unique([academicYearId, gradeId, name], map: "sections_year_grade_name_key")
   @@index([schoolId, academicYearId], map: "sections_school_year_idx")
@@ -1361,6 +1360,7 @@ model TeacherProfile {
   workloadRecords TeacherWorkloadRecord[]
 
   timetableEntries TimetableEntry[]
+  announcements TeacherAnnouncement[]
 
   @@unique([schoolId, userId], map: "teacher_profiles_school_user_key")
   @@unique([id, schoolId], map: "teacher_profiles_id_school_key")
@@ -4060,4 +4060,292 @@ model NotificationDelivery {
   @@index([schoolId, status, createdAt])
   @@index([notificationId])
   @@map("notification_deliveries")
+}
+
+
+
+
+
+
+enum AnnouncementStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+
+  @@map("announcement_statuses")
+}
+
+
+enum AnnouncementPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+
+  @@map("announcement_priorities")
+}
+
+enum AnnouncementAudience {
+  WHOLE_SCHOOL
+  STAFF
+  TEACHERS
+  STUDENTS
+  PARENTS
+
+  @@map("announcement_audiences")
+}
+
+model SchoolAnnouncement {
+  id        String @id @default(uuid()) @db.Uuid
+  schoolId  String @map("school_id") @db.Uuid
+
+  title     String @db.VarChar(200)
+  content   String @db.Text
+
+  priority  AnnouncementPriority @default(NORMAL)
+  audience  AnnouncementAudience @default(WHOLE_SCHOOL)
+  status    AnnouncementStatus @default(DRAFT)
+
+  publishedAt DateTime? @map("published_at") @db.Timestamptz(3)
+  expiresAt   DateTime? @map("expires_at") @db.Timestamptz(3)
+
+  createdById   String  @map("created_by_id") @db.Uuid
+  publishedById String? @map("published_by_id") @db.Uuid
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  // Relationships
+  school School @relation(fields: [schoolId],references: [id],onDelete: Restrict)
+
+  createdBy User @relation("SchoolAnnouncementCreator",fields: [createdById],references: [id],onDelete: Restrict)
+
+  publishedBy User? @relation("SchoolAnnouncementPublisher",fields: [publishedById],references: [id],onDelete: Restrict)
+
+  scheduledAt  DateTime? @map("scheduled_at") @db.Timestamptz(3)
+  archivedAt   DateTime? @map("archived_at") @db.Timestamptz(3)
+  archivedById String?   @map("archived_by_id") @db.Uuid
+
+  archivedBy User? @relation("SchoolAnnouncementArchiver",fields: [archivedById],references: [id],onDelete: Restrict)
+
+  // Constraints and indexes
+  @@unique([id, schoolId])
+
+  @@index([schoolId, status, publishedAt])
+  @@index([schoolId, audience, status])
+  @@index([schoolId, expiresAt])
+  @@index([createdById])
+  @@index([publishedById])
+
+  @@map("school_announcements")
+}
+
+
+
+model ClassAnnouncement {
+  id            String   @id @default(uuid()) @db.Uuid
+  schoolId      String   @map("school_id") @db.Uuid
+  sectionId     String   @map("section_id") @db.Uuid
+  academicYearId String  @map("academic_year_id") @db.Uuid
+
+  title         String   @db.VarChar(200)
+  content       String   @db.Text
+  priority      AnnouncementPriority @default(NORMAL)
+  status        AnnouncementStatus @default(DRAFT)
+
+  createdById   String   @map("created_by_id") @db.Uuid
+  publishedAt   DateTime? @map("published_at") @db.Timestamptz(3)
+  publishedById String?  @map("published_by_id") @db.Uuid
+  expiresAt     DateTime? @map("expires_at") @db.Timestamptz(3)
+
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  school School @relation(fields: [schoolId], references: [id],onDelete: Restrict)
+
+  section Section @relation(fields: [sectionId, schoolId],references: [id, schoolId],onDelete: Restrict)
+
+  academicYear AcademicYear @relation(fields: [academicYearId, schoolId],references: [id, schoolId],onDelete: Restrict)
+
+  createdBy User @relation("ClassAnnouncementCreator",fields: [createdById], references: [id], onDelete: Restrict)
+
+  publishedBy User? @relation("ClassAnnouncementPublisher",fields: [publishedById],references: [id],onDelete: Restrict )
+
+  scheduledAt  DateTime? @map("scheduled_at") @db.Timestamptz(3)
+  archivedAt   DateTime? @map("archived_at") @db.Timestamptz(3)
+  archivedById String?   @map("archived_by_id") @db.Uuid
+  archivedBy User? @relation("ClassAnnouncementArchiver", fields: [archivedById], references: [id], onDelete: Restrict)
+
+  @@unique([id, schoolId])
+  @@index([schoolId, sectionId, academicYearId, status])
+  @@index([schoolId, createdById, createdAt])
+  @@index([schoolId, expiresAt])
+
+  @@map("class_announcements")
+}
+
+
+
+model TeacherAnnouncement {
+  id             String   @id @default(uuid()) @db.Uuid
+  schoolId       String   @map("school_id") @db.Uuid
+  teacherId      String   @map("teacher_id") @db.Uuid
+  sectionId      String   @map("section_id") @db.Uuid
+  academicYearId String   @map("academic_year_id") @db.Uuid
+
+  title          String   @db.VarChar(200)
+  content        String   @db.Text
+  priority       AnnouncementPriority @default(NORMAL)
+  status         AnnouncementStatus @default(DRAFT)
+
+  createdById    String   @map("created_by_id") @db.Uuid
+  publishedAt    DateTime? @map("published_at") @db.Timestamptz(3)
+  expiresAt      DateTime? @map("expires_at") @db.Timestamptz(3)
+
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  school School @relation(fields: [schoolId],references: [id],onDelete: Restrict )
+
+  teacher TeacherProfile @relation(fields: [teacherId, schoolId],references: [id, schoolId],onDelete: Restrict )
+
+  section Section @relation(fields: [sectionId, schoolId], references: [id, schoolId],onDelete: Restrict)
+
+  academicYear AcademicYear @relation(fields: [academicYearId, schoolId],references: [id, schoolId],onDelete: Restrict)
+
+  createdBy User @relation( "TeacherAnnouncementCreator",fields: [createdById],references: [id],onDelete: Restrict)
+
+  scheduledAt  DateTime? @map("scheduled_at") @db.Timestamptz(3)
+  archivedAt   DateTime? @map("archived_at") @db.Timestamptz(3)
+  archivedById String?   @map("archived_by_id") @db.Uuid
+  archivedBy User? @relation("TeacherAnnouncementArchiver", fields: [archivedById], references: [id], onDelete: Restrict)
+   
+  publishedById String? @map("published_by_id") @db.Uuid
+
+  publishedBy User? @relation( "TeacherAnnouncementPublisher",fields: [publishedById], references: [id],onDelete: Restrict)
+
+  @@unique([id, schoolId])
+  @@index([schoolId, teacherId, createdAt])
+  @@index([schoolId, sectionId, academicYearId, status])
+  @@index([schoolId, expiresAt])
+
+  @@map("teacher_announcements")
+}
+
+
+
+enum AnnouncementTargetType {
+  SCHOOL_ROLE
+  GRADE
+  SECTION
+  STUDENT
+  GUARDIAN
+
+  @@map("announcement_target_types")
+}
+
+enum AnnouncementSourceType {
+  SCHOOL
+  CLASS
+  TEACHER
+
+  @@map("announcement_source_types")
+}
+
+model AnnouncementTarget {
+  id             String @id @default(uuid()) @db.Uuid
+  schoolId       String @map("school_id") @db.Uuid
+
+  announcementId String @map("announcement_id") @db.Uuid
+  sourceType     AnnouncementSourceType @map("source_type")
+
+  targetType     AnnouncementTargetType @map("target_type")
+  targetId String @map("target_id") @db.VarChar(100)
+
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+
+  @@unique([schoolId, announcementId, sourceType, targetType, targetId])
+  @@index([schoolId, sourceType, announcementId])
+  @@index([schoolId, targetType, targetId])
+
+  @@map("announcement_targets")
+}
+
+
+
+
+enum AnnouncementAttachmentSource {
+  SCHOOL
+  CLASS
+  TEACHER
+
+  @@map("announcement_attachment_sources")
+}
+
+model AnnouncementAttachment {
+  id             String @id @default(uuid()) @db.Uuid
+  schoolId       String @map("school_id") @db.Uuid
+
+  announcementId String @map("announcement_id") @db.Uuid
+  sourceType     AnnouncementAttachmentSource @map("source_type")
+
+  originalName   String @map("original_name") @db.VarChar(255)
+  storedName     String @map("stored_name") @db.VarChar(255)
+  mimeType       String @map("mime_type") @db.VarChar(150)
+  size           Int
+  storagePath    String @map("storage_path") @db.Text
+
+  uploadedById   String @map("uploaded_by_id") @db.Uuid
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  school School @relation(fields: [schoolId],references: [id],onDelete: Restrict)
+
+  uploadedBy User @relation("AnnouncementAttachmentUploader",fields: [uploadedById],references: [id],onDelete: Restrict)
+
+  @@unique([id, schoolId])
+  @@index([schoolId, announcementId, sourceType])
+  @@index([schoolId, uploadedById])
+
+  @@map("announcement_attachments")
+}
+
+
+
+enum AnnouncementPublicationAction {
+  SCHEDULED
+  PUBLISHED
+  SCHEDULE_CANCELLED
+  ARCHIVED
+
+  @@map("announcement_publication_actions")
+}
+
+
+model AnnouncementPublicationHistory {
+  id             String @id @default(uuid()) @db.Uuid
+  schoolId       String @map("school_id") @db.Uuid
+  announcementId String @map("announcement_id") @db.Uuid
+  sourceType     AnnouncementSourceType @map("source_type")
+
+  action         AnnouncementPublicationAction
+  previousStatus AnnouncementStatus? @map("previous_status")
+  newStatus      AnnouncementStatus @map("new_status")
+
+  performedById  String @map("performed_by_id") @db.Uuid
+  scheduledAt    DateTime? @map("scheduled_at") @db.Timestamptz(3)
+  performedAt    DateTime @default(now()) @map("performed_at") @db.Timestamptz(3)
+  remarks        String? @db.Text
+
+  school School @relation(fields: [schoolId],references: [id],onDelete: Restrict)
+
+  performedBy User @relation("AnnouncementPublicationActor",fields: [performedById],references: [id],onDelete: Restrict)
+
+  @@unique([id, schoolId])
+  @@index([schoolId, announcementId, sourceType, performedAt])
+  @@index([schoolId, action, performedAt])
+
+  @@map("announcement_publication_history")
 }
