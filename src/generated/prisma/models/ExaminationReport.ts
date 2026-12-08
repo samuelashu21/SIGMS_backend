@@ -403,6 +403,7 @@ export type ExaminationReportWhereInput = {
   subject?: Prisma.XOR<Prisma.SubjectNullableScalarRelationFilter, Prisma.SubjectWhereInput> | null
   generatedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   publishedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  documents?: Prisma.ReportDocumentListRelationFilter
 }
 
 export type ExaminationReportOrderByWithRelationInput = {
@@ -437,6 +438,7 @@ export type ExaminationReportOrderByWithRelationInput = {
   subject?: Prisma.SubjectOrderByWithRelationInput
   generatedBy?: Prisma.UserOrderByWithRelationInput
   publishedBy?: Prisma.UserOrderByWithRelationInput
+  documents?: Prisma.ReportDocumentOrderByRelationAggregateInput
 }
 
 export type ExaminationReportWhereUniqueInput = Prisma.AtLeast<{
@@ -476,6 +478,7 @@ export type ExaminationReportWhereUniqueInput = Prisma.AtLeast<{
   subject?: Prisma.XOR<Prisma.SubjectNullableScalarRelationFilter, Prisma.SubjectWhereInput> | null
   generatedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   publishedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  documents?: Prisma.ReportDocumentListRelationFilter
 }, "id" | "id_schoolId" | "schoolId_reportNumber">
 
 export type ExaminationReportOrderByWithAggregationInput = {
@@ -565,6 +568,7 @@ export type ExaminationReportCreateInput = {
   subject?: Prisma.SubjectCreateNestedOneWithoutExaminationReportsInput
   generatedBy: Prisma.UserCreateNestedOneWithoutGeneratedExaminationReportsInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedExaminationReportsInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutExaminationReportInput
 }
 
 export type ExaminationReportUncheckedCreateInput = {
@@ -592,6 +596,7 @@ export type ExaminationReportUncheckedCreateInput = {
   status?: $Enums.ReportPublicationStatus
   publishedAt?: Date | string | null
   publishedById?: string | null
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutExaminationReportInput
 }
 
 export type ExaminationReportUpdateInput = {
@@ -619,6 +624,7 @@ export type ExaminationReportUpdateInput = {
   subject?: Prisma.SubjectUpdateOneWithoutExaminationReportsNestedInput
   generatedBy?: Prisma.UserUpdateOneRequiredWithoutGeneratedExaminationReportsNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedExaminationReportsNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutExaminationReportNestedInput
 }
 
 export type ExaminationReportUncheckedUpdateInput = {
@@ -646,6 +652,7 @@ export type ExaminationReportUncheckedUpdateInput = {
   status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutExaminationReportNestedInput
 }
 
 export type ExaminationReportCreateManyInput = {
@@ -843,6 +850,11 @@ export type ExaminationReportSumOrderByAggregateInput = {
   passCount?: Prisma.SortOrder
   failCount?: Prisma.SortOrder
   passPercentage?: Prisma.SortOrder
+}
+
+export type ExaminationReportNullableScalarRelationFilter = {
+  is?: Prisma.ExaminationReportWhereInput | null
+  isNot?: Prisma.ExaminationReportWhereInput | null
 }
 
 export type ExaminationReportCreateNestedManyWithoutSchoolInput = {
@@ -1143,6 +1155,22 @@ export type EnumExaminationReportScopeFieldUpdateOperationsInput = {
   set?: $Enums.ExaminationReportScope
 }
 
+export type ExaminationReportCreateNestedOneWithoutDocumentsInput = {
+  create?: Prisma.XOR<Prisma.ExaminationReportCreateWithoutDocumentsInput, Prisma.ExaminationReportUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.ExaminationReportCreateOrConnectWithoutDocumentsInput
+  connect?: Prisma.ExaminationReportWhereUniqueInput
+}
+
+export type ExaminationReportUpdateOneWithoutDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.ExaminationReportCreateWithoutDocumentsInput, Prisma.ExaminationReportUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.ExaminationReportCreateOrConnectWithoutDocumentsInput
+  upsert?: Prisma.ExaminationReportUpsertWithoutDocumentsInput
+  disconnect?: Prisma.ExaminationReportWhereInput | boolean
+  delete?: Prisma.ExaminationReportWhereInput | boolean
+  connect?: Prisma.ExaminationReportWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ExaminationReportUpdateToOneWithWhereWithoutDocumentsInput, Prisma.ExaminationReportUpdateWithoutDocumentsInput>, Prisma.ExaminationReportUncheckedUpdateWithoutDocumentsInput>
+}
+
 export type ExaminationReportCreateWithoutSchoolInput = {
   id?: string
   reportNumber: string
@@ -1167,6 +1195,7 @@ export type ExaminationReportCreateWithoutSchoolInput = {
   subject?: Prisma.SubjectCreateNestedOneWithoutExaminationReportsInput
   generatedBy: Prisma.UserCreateNestedOneWithoutGeneratedExaminationReportsInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedExaminationReportsInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutExaminationReportInput
 }
 
 export type ExaminationReportUncheckedCreateWithoutSchoolInput = {
@@ -1193,6 +1222,7 @@ export type ExaminationReportUncheckedCreateWithoutSchoolInput = {
   status?: $Enums.ReportPublicationStatus
   publishedAt?: Date | string | null
   publishedById?: string | null
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutExaminationReportInput
 }
 
 export type ExaminationReportCreateOrConnectWithoutSchoolInput = {
@@ -1275,6 +1305,7 @@ export type ExaminationReportCreateWithoutStudentInput = {
   subject?: Prisma.SubjectCreateNestedOneWithoutExaminationReportsInput
   generatedBy: Prisma.UserCreateNestedOneWithoutGeneratedExaminationReportsInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedExaminationReportsInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutExaminationReportInput
 }
 
 export type ExaminationReportUncheckedCreateWithoutStudentInput = {
@@ -1300,6 +1331,7 @@ export type ExaminationReportUncheckedCreateWithoutStudentInput = {
   status?: $Enums.ReportPublicationStatus
   publishedAt?: Date | string | null
   publishedById?: string | null
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutExaminationReportInput
 }
 
 export type ExaminationReportCreateOrConnectWithoutStudentInput = {
@@ -1352,6 +1384,7 @@ export type ExaminationReportCreateWithoutGeneratedByInput = {
   section?: Prisma.SectionCreateNestedOneWithoutExaminationReportsInput
   subject?: Prisma.SubjectCreateNestedOneWithoutExaminationReportsInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedExaminationReportsInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutExaminationReportInput
 }
 
 export type ExaminationReportUncheckedCreateWithoutGeneratedByInput = {
@@ -1378,6 +1411,7 @@ export type ExaminationReportUncheckedCreateWithoutGeneratedByInput = {
   status?: $Enums.ReportPublicationStatus
   publishedAt?: Date | string | null
   publishedById?: string | null
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutExaminationReportInput
 }
 
 export type ExaminationReportCreateOrConnectWithoutGeneratedByInput = {
@@ -1414,6 +1448,7 @@ export type ExaminationReportCreateWithoutPublishedByInput = {
   section?: Prisma.SectionCreateNestedOneWithoutExaminationReportsInput
   subject?: Prisma.SubjectCreateNestedOneWithoutExaminationReportsInput
   generatedBy: Prisma.UserCreateNestedOneWithoutGeneratedExaminationReportsInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutExaminationReportInput
 }
 
 export type ExaminationReportUncheckedCreateWithoutPublishedByInput = {
@@ -1440,6 +1475,7 @@ export type ExaminationReportUncheckedCreateWithoutPublishedByInput = {
   createdAt?: Date | string
   status?: $Enums.ReportPublicationStatus
   publishedAt?: Date | string | null
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutExaminationReportInput
 }
 
 export type ExaminationReportCreateOrConnectWithoutPublishedByInput = {
@@ -1508,6 +1544,7 @@ export type ExaminationReportCreateWithoutSectionInput = {
   subject?: Prisma.SubjectCreateNestedOneWithoutExaminationReportsInput
   generatedBy: Prisma.UserCreateNestedOneWithoutGeneratedExaminationReportsInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedExaminationReportsInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutExaminationReportInput
 }
 
 export type ExaminationReportUncheckedCreateWithoutSectionInput = {
@@ -1533,6 +1570,7 @@ export type ExaminationReportUncheckedCreateWithoutSectionInput = {
   status?: $Enums.ReportPublicationStatus
   publishedAt?: Date | string | null
   publishedById?: string | null
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutExaminationReportInput
 }
 
 export type ExaminationReportCreateOrConnectWithoutSectionInput = {
@@ -1585,6 +1623,7 @@ export type ExaminationReportCreateWithoutSubjectInput = {
   section?: Prisma.SectionCreateNestedOneWithoutExaminationReportsInput
   generatedBy: Prisma.UserCreateNestedOneWithoutGeneratedExaminationReportsInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedExaminationReportsInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutExaminationReportInput
 }
 
 export type ExaminationReportUncheckedCreateWithoutSubjectInput = {
@@ -1610,6 +1649,7 @@ export type ExaminationReportUncheckedCreateWithoutSubjectInput = {
   status?: $Enums.ReportPublicationStatus
   publishedAt?: Date | string | null
   publishedById?: string | null
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutExaminationReportInput
 }
 
 export type ExaminationReportCreateOrConnectWithoutSubjectInput = {
@@ -1662,6 +1702,7 @@ export type ExaminationReportCreateWithoutExaminationInput = {
   subject?: Prisma.SubjectCreateNestedOneWithoutExaminationReportsInput
   generatedBy: Prisma.UserCreateNestedOneWithoutGeneratedExaminationReportsInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedExaminationReportsInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutExaminationReportInput
 }
 
 export type ExaminationReportUncheckedCreateWithoutExaminationInput = {
@@ -1687,6 +1728,7 @@ export type ExaminationReportUncheckedCreateWithoutExaminationInput = {
   status?: $Enums.ReportPublicationStatus
   publishedAt?: Date | string | null
   publishedById?: string | null
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutExaminationReportInput
 }
 
 export type ExaminationReportCreateOrConnectWithoutExaminationInput = {
@@ -1713,6 +1755,130 @@ export type ExaminationReportUpdateWithWhereUniqueWithoutExaminationInput = {
 export type ExaminationReportUpdateManyWithWhereWithoutExaminationInput = {
   where: Prisma.ExaminationReportScalarWhereInput
   data: Prisma.XOR<Prisma.ExaminationReportUpdateManyMutationInput, Prisma.ExaminationReportUncheckedUpdateManyWithoutExaminationInput>
+}
+
+export type ExaminationReportCreateWithoutDocumentsInput = {
+  id?: string
+  reportNumber: string
+  scope: $Enums.ExaminationReportScope
+  totalStudents?: number
+  submittedMarks?: number
+  approvedMarks?: number
+  averageMarks?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highestMarks?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lowestMarks?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  passCount?: number
+  failCount?: number
+  passPercentage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reportDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  generatedAt?: Date | string
+  createdAt?: Date | string
+  status?: $Enums.ReportPublicationStatus
+  publishedAt?: Date | string | null
+  school: Prisma.SchoolCreateNestedOneWithoutExaminationReportsInput
+  examination: Prisma.ExaminationCreateNestedOneWithoutReportsInput
+  student?: Prisma.StudentCreateNestedOneWithoutExaminationReportsInput
+  section?: Prisma.SectionCreateNestedOneWithoutExaminationReportsInput
+  subject?: Prisma.SubjectCreateNestedOneWithoutExaminationReportsInput
+  generatedBy: Prisma.UserCreateNestedOneWithoutGeneratedExaminationReportsInput
+  publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedExaminationReportsInput
+}
+
+export type ExaminationReportUncheckedCreateWithoutDocumentsInput = {
+  id?: string
+  schoolId: string
+  examinationId: string
+  studentId?: string | null
+  sectionId?: string | null
+  subjectId?: string | null
+  reportNumber: string
+  scope: $Enums.ExaminationReportScope
+  totalStudents?: number
+  submittedMarks?: number
+  approvedMarks?: number
+  averageMarks?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highestMarks?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lowestMarks?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  passCount?: number
+  failCount?: number
+  passPercentage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reportDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  generatedById: string
+  generatedAt?: Date | string
+  createdAt?: Date | string
+  status?: $Enums.ReportPublicationStatus
+  publishedAt?: Date | string | null
+  publishedById?: string | null
+}
+
+export type ExaminationReportCreateOrConnectWithoutDocumentsInput = {
+  where: Prisma.ExaminationReportWhereUniqueInput
+  create: Prisma.XOR<Prisma.ExaminationReportCreateWithoutDocumentsInput, Prisma.ExaminationReportUncheckedCreateWithoutDocumentsInput>
+}
+
+export type ExaminationReportUpsertWithoutDocumentsInput = {
+  update: Prisma.XOR<Prisma.ExaminationReportUpdateWithoutDocumentsInput, Prisma.ExaminationReportUncheckedUpdateWithoutDocumentsInput>
+  create: Prisma.XOR<Prisma.ExaminationReportCreateWithoutDocumentsInput, Prisma.ExaminationReportUncheckedCreateWithoutDocumentsInput>
+  where?: Prisma.ExaminationReportWhereInput
+}
+
+export type ExaminationReportUpdateToOneWithWhereWithoutDocumentsInput = {
+  where?: Prisma.ExaminationReportWhereInput
+  data: Prisma.XOR<Prisma.ExaminationReportUpdateWithoutDocumentsInput, Prisma.ExaminationReportUncheckedUpdateWithoutDocumentsInput>
+}
+
+export type ExaminationReportUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reportNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  scope?: Prisma.EnumExaminationReportScopeFieldUpdateOperationsInput | $Enums.ExaminationReportScope
+  totalStudents?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedMarks?: Prisma.IntFieldUpdateOperationsInput | number
+  approvedMarks?: Prisma.IntFieldUpdateOperationsInput | number
+  averageMarks?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highestMarks?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lowestMarks?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  passCount?: Prisma.IntFieldUpdateOperationsInput | number
+  failCount?: Prisma.IntFieldUpdateOperationsInput | number
+  passPercentage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reportDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  generatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  school?: Prisma.SchoolUpdateOneRequiredWithoutExaminationReportsNestedInput
+  examination?: Prisma.ExaminationUpdateOneRequiredWithoutReportsNestedInput
+  student?: Prisma.StudentUpdateOneWithoutExaminationReportsNestedInput
+  section?: Prisma.SectionUpdateOneWithoutExaminationReportsNestedInput
+  subject?: Prisma.SubjectUpdateOneWithoutExaminationReportsNestedInput
+  generatedBy?: Prisma.UserUpdateOneRequiredWithoutGeneratedExaminationReportsNestedInput
+  publishedBy?: Prisma.UserUpdateOneWithoutPublishedExaminationReportsNestedInput
+}
+
+export type ExaminationReportUncheckedUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  examinationId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subjectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reportNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  scope?: Prisma.EnumExaminationReportScopeFieldUpdateOperationsInput | $Enums.ExaminationReportScope
+  totalStudents?: Prisma.IntFieldUpdateOperationsInput | number
+  submittedMarks?: Prisma.IntFieldUpdateOperationsInput | number
+  approvedMarks?: Prisma.IntFieldUpdateOperationsInput | number
+  averageMarks?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  highestMarks?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lowestMarks?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  passCount?: Prisma.IntFieldUpdateOperationsInput | number
+  failCount?: Prisma.IntFieldUpdateOperationsInput | number
+  passPercentage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reportDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  generatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ExaminationReportCreateManySchoolInput = {
@@ -1765,6 +1931,7 @@ export type ExaminationReportUpdateWithoutSchoolInput = {
   subject?: Prisma.SubjectUpdateOneWithoutExaminationReportsNestedInput
   generatedBy?: Prisma.UserUpdateOneRequiredWithoutGeneratedExaminationReportsNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedExaminationReportsNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutExaminationReportNestedInput
 }
 
 export type ExaminationReportUncheckedUpdateWithoutSchoolInput = {
@@ -1791,6 +1958,7 @@ export type ExaminationReportUncheckedUpdateWithoutSchoolInput = {
   status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutExaminationReportNestedInput
 }
 
 export type ExaminationReportUncheckedUpdateManyWithoutSchoolInput = {
@@ -1868,6 +2036,7 @@ export type ExaminationReportUpdateWithoutStudentInput = {
   subject?: Prisma.SubjectUpdateOneWithoutExaminationReportsNestedInput
   generatedBy?: Prisma.UserUpdateOneRequiredWithoutGeneratedExaminationReportsNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedExaminationReportsNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutExaminationReportNestedInput
 }
 
 export type ExaminationReportUncheckedUpdateWithoutStudentInput = {
@@ -1893,6 +2062,7 @@ export type ExaminationReportUncheckedUpdateWithoutStudentInput = {
   status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutExaminationReportNestedInput
 }
 
 export type ExaminationReportUncheckedUpdateManyWithoutStudentInput = {
@@ -1996,6 +2166,7 @@ export type ExaminationReportUpdateWithoutGeneratedByInput = {
   section?: Prisma.SectionUpdateOneWithoutExaminationReportsNestedInput
   subject?: Prisma.SubjectUpdateOneWithoutExaminationReportsNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedExaminationReportsNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutExaminationReportNestedInput
 }
 
 export type ExaminationReportUncheckedUpdateWithoutGeneratedByInput = {
@@ -2022,6 +2193,7 @@ export type ExaminationReportUncheckedUpdateWithoutGeneratedByInput = {
   status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutExaminationReportNestedInput
 }
 
 export type ExaminationReportUncheckedUpdateManyWithoutGeneratedByInput = {
@@ -2074,6 +2246,7 @@ export type ExaminationReportUpdateWithoutPublishedByInput = {
   section?: Prisma.SectionUpdateOneWithoutExaminationReportsNestedInput
   subject?: Prisma.SubjectUpdateOneWithoutExaminationReportsNestedInput
   generatedBy?: Prisma.UserUpdateOneRequiredWithoutGeneratedExaminationReportsNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutExaminationReportNestedInput
 }
 
 export type ExaminationReportUncheckedUpdateWithoutPublishedByInput = {
@@ -2100,6 +2273,7 @@ export type ExaminationReportUncheckedUpdateWithoutPublishedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutExaminationReportNestedInput
 }
 
 export type ExaminationReportUncheckedUpdateManyWithoutPublishedByInput = {
@@ -2177,6 +2351,7 @@ export type ExaminationReportUpdateWithoutSectionInput = {
   subject?: Prisma.SubjectUpdateOneWithoutExaminationReportsNestedInput
   generatedBy?: Prisma.UserUpdateOneRequiredWithoutGeneratedExaminationReportsNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedExaminationReportsNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutExaminationReportNestedInput
 }
 
 export type ExaminationReportUncheckedUpdateWithoutSectionInput = {
@@ -2202,6 +2377,7 @@ export type ExaminationReportUncheckedUpdateWithoutSectionInput = {
   status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutExaminationReportNestedInput
 }
 
 export type ExaminationReportUncheckedUpdateManyWithoutSectionInput = {
@@ -2278,6 +2454,7 @@ export type ExaminationReportUpdateWithoutSubjectInput = {
   section?: Prisma.SectionUpdateOneWithoutExaminationReportsNestedInput
   generatedBy?: Prisma.UserUpdateOneRequiredWithoutGeneratedExaminationReportsNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedExaminationReportsNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutExaminationReportNestedInput
 }
 
 export type ExaminationReportUncheckedUpdateWithoutSubjectInput = {
@@ -2303,6 +2480,7 @@ export type ExaminationReportUncheckedUpdateWithoutSubjectInput = {
   status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutExaminationReportNestedInput
 }
 
 export type ExaminationReportUncheckedUpdateManyWithoutSubjectInput = {
@@ -2379,6 +2557,7 @@ export type ExaminationReportUpdateWithoutExaminationInput = {
   subject?: Prisma.SubjectUpdateOneWithoutExaminationReportsNestedInput
   generatedBy?: Prisma.UserUpdateOneRequiredWithoutGeneratedExaminationReportsNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedExaminationReportsNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutExaminationReportNestedInput
 }
 
 export type ExaminationReportUncheckedUpdateWithoutExaminationInput = {
@@ -2404,6 +2583,7 @@ export type ExaminationReportUncheckedUpdateWithoutExaminationInput = {
   status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutExaminationReportNestedInput
 }
 
 export type ExaminationReportUncheckedUpdateManyWithoutExaminationInput = {
@@ -2431,6 +2611,35 @@ export type ExaminationReportUncheckedUpdateManyWithoutExaminationInput = {
   publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
+
+/**
+ * Count Type ExaminationReportCountOutputType
+ */
+
+export type ExaminationReportCountOutputType = {
+  documents: number
+}
+
+export type ExaminationReportCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  documents?: boolean | ExaminationReportCountOutputTypeCountDocumentsArgs
+}
+
+/**
+ * ExaminationReportCountOutputType without action
+ */
+export type ExaminationReportCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExaminationReportCountOutputType
+   */
+  select?: Prisma.ExaminationReportCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ExaminationReportCountOutputType without action
+ */
+export type ExaminationReportCountOutputTypeCountDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReportDocumentWhereInput
+}
 
 
 export type ExaminationReportSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2465,6 +2674,8 @@ export type ExaminationReportSelect<ExtArgs extends runtime.Types.Extensions.Int
   subject?: boolean | Prisma.ExaminationReport$subjectArgs<ExtArgs>
   generatedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   publishedBy?: boolean | Prisma.ExaminationReport$publishedByArgs<ExtArgs>
+  documents?: boolean | Prisma.ExaminationReport$documentsArgs<ExtArgs>
+  _count?: boolean | Prisma.ExaminationReportCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["examinationReport"]>
 
 export type ExaminationReportSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2571,6 +2782,8 @@ export type ExaminationReportInclude<ExtArgs extends runtime.Types.Extensions.In
   subject?: boolean | Prisma.ExaminationReport$subjectArgs<ExtArgs>
   generatedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   publishedBy?: boolean | Prisma.ExaminationReport$publishedByArgs<ExtArgs>
+  documents?: boolean | Prisma.ExaminationReport$documentsArgs<ExtArgs>
+  _count?: boolean | Prisma.ExaminationReportCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ExaminationReportIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
@@ -2601,6 +2814,7 @@ export type $ExaminationReportPayload<ExtArgs extends runtime.Types.Extensions.I
     subject: Prisma.$SubjectPayload<ExtArgs> | null
     generatedBy: Prisma.$UserPayload<ExtArgs>
     publishedBy: Prisma.$UserPayload<ExtArgs> | null
+    documents: Prisma.$ReportDocumentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3028,6 +3242,7 @@ export interface Prisma__ExaminationReportClient<T, Null = never, ExtArgs extend
   subject<T extends Prisma.ExaminationReport$subjectArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExaminationReport$subjectArgs<ExtArgs>>): Prisma.Prisma__SubjectClient<runtime.Types.Result.GetResult<Prisma.$SubjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   generatedBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   publishedBy<T extends Prisma.ExaminationReport$publishedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExaminationReport$publishedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  documents<T extends Prisma.ExaminationReport$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExaminationReport$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3555,6 +3770,30 @@ export type ExaminationReport$publishedByArgs<ExtArgs extends runtime.Types.Exte
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
+}
+
+/**
+ * ExaminationReport.documents
+ */
+export type ExaminationReport$documentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReportDocument
+   */
+  select?: Prisma.ReportDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReportDocument
+   */
+  omit?: Prisma.ReportDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReportDocumentInclude<ExtArgs> | null
+  where?: Prisma.ReportDocumentWhereInput
+  orderBy?: Prisma.ReportDocumentOrderByWithRelationInput | Prisma.ReportDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.ReportDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReportDocumentScalarFieldEnum | Prisma.ReportDocumentScalarFieldEnum[]
 }
 
 /**

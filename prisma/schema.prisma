@@ -125,6 +125,9 @@ model School {
   announcementTargets AnnouncementTarget[]
   announcementAttachments AnnouncementAttachment[]
   announcementPublicationHistory AnnouncementPublicationHistory[]
+  studentDocuments StudentDocument[]
+  teacherDocuments TeacherDocument[]
+  reportDocuments ReportDocument[]
 
   @@index([schoolType], map: "schools_school_type_idx")
   @@index([region, zone], map: "schools_region_zone_idx")
@@ -187,6 +190,7 @@ model Student {
   graduationRecords GraduationRecord[]
 
   academicProgressionHistory AcademicProgressionHistory[]
+  documents StudentDocument[]
 
   @@unique([schoolId, studentNumber], map: "students_school_student_number_key")
   @@unique([id, schoolId], map: "students_id_school_key")
@@ -336,6 +340,11 @@ model User {
   archivedClassAnnouncements ClassAnnouncement[] @relation("ClassAnnouncementArchiver")
   archivedTeacherAnnouncements TeacherAnnouncement[] @relation("TeacherAnnouncementArchiver")
   announcementPublicationActions AnnouncementPublicationHistory[]@relation("AnnouncementPublicationActor")
+  uploadedStudentDocuments StudentDocument[] @relation("StudentDocumentUploader")
+  archivedStudentDocuments StudentDocument[] @relation("StudentDocumentArchiver")
+  uploadedTeacherDocuments TeacherDocument[] @relation("TeacherDocumentUploader")
+  archivedTeacherDocuments TeacherDocument[] @relation("TeacherDocumentArchiver")
+  uploadedReportDocuments ReportDocument[] @relation("ReportDocumentUploader")
 
   @@map("users")
 }
@@ -998,7 +1007,8 @@ model AdmissionDocument {
   storagePath      String   @map("storage_path")
   mimeType         String   @map("mime_type")
   sizeBytes        Int      @map("size_bytes")
-
+  metadata    Json?    @map("metadata")
+  version     Int      @default(1)
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
@@ -1234,9 +1244,6 @@ enum AcademicEnrollmentStatus {
   @@map("academic_enrollment_statuses")
 }
 
-
-
-
 enum EnrollmentHistoryAction {
   ENROLLED
   GRADE_ASSIGNED
@@ -1245,7 +1252,6 @@ enum EnrollmentHistoryAction {
 
   @@map("enrollment_history_actions")
 }
-
 
 model EnrollmentHistory {
   id           String @id @default(uuid()) @db.Uuid
@@ -1285,8 +1291,6 @@ enum StudentAcademicRecordType {
 
   @@map("student_academic_record_types")
 }
-
-
 
 model StudentAcademicRecord {
   id           String @id @default(uuid()) @db.Uuid
@@ -1361,6 +1365,7 @@ model TeacherProfile {
 
   timetableEntries TimetableEntry[]
   announcements TeacherAnnouncement[]
+  documents TeacherDocument[]
 
   @@unique([schoolId, userId], map: "teacher_profiles_school_user_key")
   @@unique([id, schoolId], map: "teacher_profiles_id_school_key")
@@ -1767,6 +1772,7 @@ model GuardianPermission {
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   relationship StudentGuardianRelationship @relation(fields: [relationshipId, schoolId],references: [id, schoolId],onDelete: Restrict)
+  canViewStudentDocuments Boolean @default(false) @map("can_view_student_documents")
 
   @@unique([relationshipId, schoolId], map: "guardian_permissions_relationship_school_key")
   @@unique([id, schoolId], map: "guardian_permissions_id_school_key")
@@ -2777,6 +2783,7 @@ model ReportCard {
   subjects ReportCardSubject[]
   attendance ReportCardAttendance?
   history ReportCardHistory[]
+  documents ReportDocument[]
 
   @@unique([schoolId, reportNumber])
   @@unique([id, schoolId])
@@ -2918,6 +2925,7 @@ model StudentAcademicTranscript {
 
   entries AcademicTranscriptEntry[]
   history AcademicTranscriptHistory[]
+  documents ReportDocument[]
 
   @@unique([schoolId, transcriptNumber])
   @@unique([id, schoolId])
@@ -3040,7 +3048,8 @@ model AttendanceReport {
   publishedById String?                 @map("published_by_id") @db.Uuid
 
   publishedBy User? @relation( "AttendanceReportPublisher",fields: [publishedById],references: [id],onDelete: SetNull)
-  
+  documents ReportDocument[]
+
   @@unique([id, schoolId])
   @@unique([schoolId, reportNumber])
   @@index([schoolId, studentId, academicYearId])
@@ -3101,8 +3110,8 @@ model ExaminationReport {
   status        ReportPublicationStatus @default(GENERATED)
   publishedAt   DateTime?               @map("published_at") @db.Timestamptz(3)
   publishedById String?                 @map("published_by_id") @db.Uuid
-
   publishedBy User? @relation("ExaminationReportPublisher", fields: [publishedById],references: [id],onDelete: SetNull)
+  documents ReportDocument[]
 
   @@unique([id, schoolId])
   @@unique([schoolId, reportNumber])
@@ -4348,4 +4357,179 @@ model AnnouncementPublicationHistory {
   @@index([schoolId, action, performedAt])
 
   @@map("announcement_publication_history")
+}
+
+
+
+enum StudentDocumentType {
+  BIRTH_CERTIFICATE
+  IDENTIFICATION
+  PREVIOUS_SCHOOL_RECORD
+  TRANSFER_CERTIFICATE
+  ACADEMIC_DOCUMENT
+  OTHER
+
+  @@map("student_document_types")
+}
+
+enum StudentDocumentStatus {
+  ACTIVE
+  ARCHIVED
+  DELETED
+
+  @@map("student_document_statuses")
+}
+
+model StudentDocument {
+  id            String   @id @default(uuid()) @db.Uuid
+  schoolId      String   @map("school_id") @db.Uuid
+  studentId     String   @map("student_id") @db.Uuid
+
+  documentType  StudentDocumentType @map("document_type")
+  title         String   @db.VarChar(200)
+  description   String?  @db.VarChar(1000)
+
+  originalName  String   @map("original_name") @db.VarChar(255)
+  storedName    String   @map("stored_name") @db.VarChar(255)
+  mimeType      String   @map("mime_type") @db.VarChar(150)
+  extension     String   @db.VarChar(15)
+  fileSize      Int      @map("file_size")
+  storagePath   String   @map("storage_path") @db.VarChar(1000)
+
+  status        StudentDocumentStatus @default(ACTIVE)
+
+  uploadedById  String   @map("uploaded_by_id") @db.Uuid
+  archivedAt   DateTime? @map("archived_at") @db.Timestamptz(3)
+  archivedById String?  @map("archived_by_id") @db.Uuid
+
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  school        School   @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  student       Student  @relation(fields: [studentId, schoolId], references: [id, schoolId], onDelete: Restrict)
+  metadata    Json?    @map("metadata")
+  version     Int      @default(1)
+  uploadedBy    User     @relation("StudentDocumentUploader", fields: [uploadedById], references: [id], onDelete: Restrict)
+  archivedBy    User?    @relation("StudentDocumentArchiver", fields: [archivedById], references: [id], onDelete: Restrict)
+
+  @@unique([id, schoolId], map: "student_documents_id_school_key")
+  @@index([schoolId, studentId, status], map: "student_documents_school_student_status_idx")
+  @@index([schoolId, documentType], map: "student_documents_school_type_idx")
+  @@index([uploadedById], map: "student_documents_uploaded_by_idx")
+  @@map("student_documents")
+}
+
+
+
+enum TeacherDocumentType {
+  ACADEMIC_CERTIFICATE
+  PROFESSIONAL_CERTIFICATE
+  CURRICULUM_VITAE
+  EMPLOYMENT_DOCUMENT
+  TRAINING_CERTIFICATE
+  PROFESSIONAL_LICENSE
+  OTHER
+
+  @@map("teacher_document_types")
+}
+
+enum TeacherDocumentStatus {
+  ACTIVE
+  ARCHIVED
+  DELETED
+
+  @@map("teacher_document_statuses")
+}
+
+
+model TeacherDocument {
+  id           String   @id @default(uuid()) @db.Uuid
+  schoolId     String   @map("school_id") @db.Uuid
+  teacherId    String   @map("teacher_id") @db.Uuid
+
+  documentType TeacherDocumentType @map("document_type")
+  title        String   @db.VarChar(200)
+  description  String?  @db.VarChar(1000)
+
+  originalName String   @map("original_name") @db.VarChar(255)
+  storedName   String   @map("stored_name") @db.VarChar(255)
+  mimeType     String   @map("mime_type") @db.VarChar(150)
+  extension    String   @db.VarChar(15)
+  fileSize     Int      @map("file_size")
+  storagePath  String   @map("storage_path") @db.VarChar(1000)
+
+  status       TeacherDocumentStatus @default(ACTIVE)
+
+  uploadedById String   @map("uploaded_by_id") @db.Uuid
+  archivedAt   DateTime? @map("archived_at") @db.Timestamptz(3)
+  archivedById String?  @map("archived_by_id") @db.Uuid
+
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  school       School        @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  teacher      TeacherProfile @relation(fields: [teacherId, schoolId], references: [id, schoolId], onDelete: Restrict)
+  metadata    Json?    @map("metadata")
+  version     Int      @default(1)
+  uploadedBy   User @relation("TeacherDocumentUploader", fields: [uploadedById], references: [id], onDelete: Restrict)
+  archivedBy   User? @relation("TeacherDocumentArchiver", fields: [archivedById], references: [id], onDelete: Restrict)
+
+  @@unique([id, schoolId], map: "teacher_documents_id_school_key")
+  @@index([schoolId, teacherId, status], map: "teacher_documents_school_teacher_status_idx")
+  @@index([schoolId, documentType], map: "teacher_documents_school_type_idx")
+  @@index([uploadedById], map: "teacher_documents_uploaded_by_idx")
+  @@map("teacher_documents")
+}
+
+
+
+enum ReportDocumentType {
+  REPORT_CARD
+  TRANSCRIPT
+  ATTENDANCE_REPORT
+  EXAMINATION_REPORT
+
+  @@map("report_document_types")
+}
+
+model ReportDocument {
+  id                 String   @id @default(uuid()) @db.Uuid
+  schoolId           String   @map("school_id") @db.Uuid
+
+  reportType         ReportDocumentType @map("report_type")
+  reportCardId       String?  @map("report_card_id") @db.Uuid
+  transcriptId       String?  @map("transcript_id") @db.Uuid
+  attendanceReportId String?  @map("attendance_report_id") @db.Uuid
+  examinationReportId String? @map("examination_report_id") @db.Uuid
+
+  originalName       String   @map("original_name") @db.VarChar(255)
+  storedName         String   @map("stored_name") @db.VarChar(255)
+  mimeType           String   @map("mime_type") @db.VarChar(150)
+  extension          String   @db.VarChar(15)
+  fileSize           Int      @map("file_size")
+  storagePath        String   @map("storage_path") @db.VarChar(1000)
+  title       String?  @db.VarChar(200)
+  description String?  @db.VarChar(1000)
+  metadata    Json?
+  version     Int      @default(1)
+  uploadedById       String   @map("uploaded_by_id") @db.Uuid
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  school             School @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+
+  reportCard         ReportCard? @relation(fields: [reportCardId, schoolId], references: [id, schoolId], onDelete: Restrict)
+  transcript         StudentAcademicTranscript? @relation(fields: [transcriptId, schoolId], references: [id, schoolId], onDelete: Restrict)
+  attendanceReport   AttendanceReport? @relation(fields: [attendanceReportId, schoolId], references: [id, schoolId], onDelete: Restrict)
+  examinationReport  ExaminationReport? @relation(fields: [examinationReportId, schoolId], references: [id, schoolId], onDelete: Restrict)
+
+  uploadedBy         User @relation("ReportDocumentUploader", fields: [uploadedById], references: [id], onDelete: Restrict)
+
+  @@unique([id, schoolId], map: "report_documents_id_school_key")
+  @@index([schoolId, reportType], map: "report_documents_school_type_idx")
+  @@index([schoolId, reportCardId], map: "report_documents_report_card_idx")
+  @@index([schoolId, transcriptId], map: "report_documents_transcript_idx")
+  @@index([schoolId, attendanceReportId], map: "report_documents_attendance_idx")
+  @@index([schoolId, examinationReportId], map: "report_documents_examination_idx")
+  @@map("report_documents")
 }

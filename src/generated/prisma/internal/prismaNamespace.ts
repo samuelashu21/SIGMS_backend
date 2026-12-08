@@ -492,7 +492,10 @@ export const ModelName = {
   TeacherAnnouncement: 'TeacherAnnouncement',
   AnnouncementTarget: 'AnnouncementTarget',
   AnnouncementAttachment: 'AnnouncementAttachment',
-  AnnouncementPublicationHistory: 'AnnouncementPublicationHistory'
+  AnnouncementPublicationHistory: 'AnnouncementPublicationHistory',
+  StudentDocument: 'StudentDocument',
+  TeacherDocument: 'TeacherDocument',
+  ReportDocument: 'ReportDocument'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -508,7 +511,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "school" | "student" | "authSession" | "user" | "passwordResetToken" | "userActivityLog" | "userSchoolMembership" | "schoolConfiguration" | "academicYear" | "semester" | "grade" | "section" | "subject" | "gradeSubject" | "academicConfiguration" | "gradingSystem" | "gradeScale" | "academicCalendarEvent" | "admissionApplication" | "applicantInformation" | "admissionDocument" | "admissionReview" | "admissionStatusHistory" | "studentProfile" | "studentIdSequence" | "academicEnrollment" | "studentTransfer" | "enrollmentHistory" | "studentAcademicRecord" | "teacherProfile" | "teacherEmployment" | "teacherQualification" | "teacherSubjectAssignment" | "teacherClassAssignment" | "homeroomTeacherAssignment" | "staffProfile" | "teacherWorkloadRecord" | "guardianProfile" | "studentGuardianRelationship" | "guardianPermission" | "guardianContact" | "classAttendance" | "attendanceRecord" | "attendanceCorrection" | "examination" | "examinationTypeConfiguration" | "quiz" | "assignment" | "examinationGradingConfiguration" | "examinationHistory" | "markRecord" | "markCorrection" | "academicGradingConfiguration" | "subjectGradeResult" | "semesterAcademicAverage" | "annualAcademicAverage" | "academicSubjectWeight" | "academicSemesterWeight" | "academicPerformanceSummary" | "academicRankingConfiguration" | "academicStudentRanking" | "academicPerformanceHistory" | "reportCard" | "reportCardSubject" | "reportCardAttendance" | "reportCardHistory" | "studentAcademicTranscript" | "academicTranscriptEntry" | "academicTranscriptHistory" | "attendanceReport" | "examinationReport" | "studentAccountLink" | "promotionConfiguration" | "promotionGradeRule" | "promotionEligibilityAssessment" | "promotionDecision" | "gradeProgressionRule" | "graduationConfiguration" | "graduationCandidate" | "graduationRecord" | "academicProgressionHistory" | "schoolTimetableConfiguration" | "timetablePeriod" | "timetable" | "timetableEntry" | "subjectSchedulingRequirement" | "schoolHoliday" | "notification" | "notificationPreference" | "notificationDelivery" | "schoolAnnouncement" | "classAnnouncement" | "teacherAnnouncement" | "announcementTarget" | "announcementAttachment" | "announcementPublicationHistory"
+    modelProps: "school" | "student" | "authSession" | "user" | "passwordResetToken" | "userActivityLog" | "userSchoolMembership" | "schoolConfiguration" | "academicYear" | "semester" | "grade" | "section" | "subject" | "gradeSubject" | "academicConfiguration" | "gradingSystem" | "gradeScale" | "academicCalendarEvent" | "admissionApplication" | "applicantInformation" | "admissionDocument" | "admissionReview" | "admissionStatusHistory" | "studentProfile" | "studentIdSequence" | "academicEnrollment" | "studentTransfer" | "enrollmentHistory" | "studentAcademicRecord" | "teacherProfile" | "teacherEmployment" | "teacherQualification" | "teacherSubjectAssignment" | "teacherClassAssignment" | "homeroomTeacherAssignment" | "staffProfile" | "teacherWorkloadRecord" | "guardianProfile" | "studentGuardianRelationship" | "guardianPermission" | "guardianContact" | "classAttendance" | "attendanceRecord" | "attendanceCorrection" | "examination" | "examinationTypeConfiguration" | "quiz" | "assignment" | "examinationGradingConfiguration" | "examinationHistory" | "markRecord" | "markCorrection" | "academicGradingConfiguration" | "subjectGradeResult" | "semesterAcademicAverage" | "annualAcademicAverage" | "academicSubjectWeight" | "academicSemesterWeight" | "academicPerformanceSummary" | "academicRankingConfiguration" | "academicStudentRanking" | "academicPerformanceHistory" | "reportCard" | "reportCardSubject" | "reportCardAttendance" | "reportCardHistory" | "studentAcademicTranscript" | "academicTranscriptEntry" | "academicTranscriptHistory" | "attendanceReport" | "examinationReport" | "studentAccountLink" | "promotionConfiguration" | "promotionGradeRule" | "promotionEligibilityAssessment" | "promotionDecision" | "gradeProgressionRule" | "graduationConfiguration" | "graduationCandidate" | "graduationRecord" | "academicProgressionHistory" | "schoolTimetableConfiguration" | "timetablePeriod" | "timetable" | "timetableEntry" | "subjectSchedulingRequirement" | "schoolHoliday" | "notification" | "notificationPreference" | "notificationDelivery" | "schoolAnnouncement" | "classAnnouncement" | "teacherAnnouncement" | "announcementTarget" | "announcementAttachment" | "announcementPublicationHistory" | "studentDocument" | "teacherDocument" | "reportDocument"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -7616,6 +7619,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    StudentDocument: {
+      payload: Prisma.$StudentDocumentPayload<ExtArgs>
+      fields: Prisma.StudentDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StudentDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StudentDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.StudentDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StudentDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.StudentDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.StudentDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.StudentDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StudentDocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentDocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.StudentDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentDocumentPayload>
+        }
+        update: {
+          args: Prisma.StudentDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.StudentDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StudentDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StudentDocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentDocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.StudentDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudentDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.StudentDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStudentDocument>
+        }
+        groupBy: {
+          args: Prisma.StudentDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StudentDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StudentDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StudentDocumentCountAggregateOutputType> | number
+        }
+      }
+    }
+    TeacherDocument: {
+      payload: Prisma.$TeacherDocumentPayload<ExtArgs>
+      fields: Prisma.TeacherDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TeacherDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TeacherDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.TeacherDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TeacherDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.TeacherDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.TeacherDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.TeacherDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TeacherDocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.TeacherDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload>
+        }
+        update: {
+          args: Prisma.TeacherDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.TeacherDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TeacherDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TeacherDocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.TeacherDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.TeacherDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTeacherDocument>
+        }
+        groupBy: {
+          args: Prisma.TeacherDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TeacherDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TeacherDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TeacherDocumentCountAggregateOutputType> | number
+        }
+      }
+    }
+    ReportDocument: {
+      payload: Prisma.$ReportDocumentPayload<ExtArgs>
+      fields: Prisma.ReportDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReportDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReportDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.ReportDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReportDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.ReportDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.ReportDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.ReportDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ReportDocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportDocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.ReportDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportDocumentPayload>
+        }
+        update: {
+          args: Prisma.ReportDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.ReportDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReportDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ReportDocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportDocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.ReportDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReportDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.ReportDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReportDocument>
+        }
+        groupBy: {
+          args: Prisma.ReportDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReportDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReportDocumentCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -7994,6 +8219,8 @@ export const AdmissionDocumentScalarFieldEnum = {
   storagePath: 'storagePath',
   mimeType: 'mimeType',
   sizeBytes: 'sizeBytes',
+  metadata: 'metadata',
+  version: 'version',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -8339,7 +8566,8 @@ export const GuardianPermissionScalarFieldEnum = {
   canViewAnnouncements: 'canViewAnnouncements',
   canReceiveNotifications: 'canReceiveNotifications',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  canViewStudentDocuments: 'canViewStudentDocuments'
 } as const
 
 export type GuardianPermissionScalarFieldEnum = (typeof GuardianPermissionScalarFieldEnum)[keyof typeof GuardianPermissionScalarFieldEnum]
@@ -9482,6 +9710,84 @@ export const AnnouncementPublicationHistoryScalarFieldEnum = {
 } as const
 
 export type AnnouncementPublicationHistoryScalarFieldEnum = (typeof AnnouncementPublicationHistoryScalarFieldEnum)[keyof typeof AnnouncementPublicationHistoryScalarFieldEnum]
+
+
+export const StudentDocumentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  studentId: 'studentId',
+  documentType: 'documentType',
+  title: 'title',
+  description: 'description',
+  originalName: 'originalName',
+  storedName: 'storedName',
+  mimeType: 'mimeType',
+  extension: 'extension',
+  fileSize: 'fileSize',
+  storagePath: 'storagePath',
+  status: 'status',
+  uploadedById: 'uploadedById',
+  archivedAt: 'archivedAt',
+  archivedById: 'archivedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  metadata: 'metadata',
+  version: 'version'
+} as const
+
+export type StudentDocumentScalarFieldEnum = (typeof StudentDocumentScalarFieldEnum)[keyof typeof StudentDocumentScalarFieldEnum]
+
+
+export const TeacherDocumentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  teacherId: 'teacherId',
+  documentType: 'documentType',
+  title: 'title',
+  description: 'description',
+  originalName: 'originalName',
+  storedName: 'storedName',
+  mimeType: 'mimeType',
+  extension: 'extension',
+  fileSize: 'fileSize',
+  storagePath: 'storagePath',
+  status: 'status',
+  uploadedById: 'uploadedById',
+  archivedAt: 'archivedAt',
+  archivedById: 'archivedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  metadata: 'metadata',
+  version: 'version'
+} as const
+
+export type TeacherDocumentScalarFieldEnum = (typeof TeacherDocumentScalarFieldEnum)[keyof typeof TeacherDocumentScalarFieldEnum]
+
+
+export const ReportDocumentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  reportType: 'reportType',
+  reportCardId: 'reportCardId',
+  transcriptId: 'transcriptId',
+  attendanceReportId: 'attendanceReportId',
+  examinationReportId: 'examinationReportId',
+  originalName: 'originalName',
+  storedName: 'storedName',
+  mimeType: 'mimeType',
+  extension: 'extension',
+  fileSize: 'fileSize',
+  storagePath: 'storagePath',
+  title: 'title',
+  description: 'description',
+  metadata: 'metadata',
+  version: 'version',
+  uploadedById: 'uploadedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ReportDocumentScalarFieldEnum = (typeof ReportDocumentScalarFieldEnum)[keyof typeof ReportDocumentScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -10666,6 +10972,76 @@ export type ListEnumAnnouncementPublicationActionFieldRefInput<$PrismaModel> = F
 
 
 /**
+ * Reference to a field of type 'StudentDocumentType'
+ */
+export type EnumStudentDocumentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StudentDocumentType'>
+    
+
+
+/**
+ * Reference to a field of type 'StudentDocumentType[]'
+ */
+export type ListEnumStudentDocumentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StudentDocumentType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'StudentDocumentStatus'
+ */
+export type EnumStudentDocumentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StudentDocumentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'StudentDocumentStatus[]'
+ */
+export type ListEnumStudentDocumentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StudentDocumentStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TeacherDocumentType'
+ */
+export type EnumTeacherDocumentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TeacherDocumentType'>
+    
+
+
+/**
+ * Reference to a field of type 'TeacherDocumentType[]'
+ */
+export type ListEnumTeacherDocumentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TeacherDocumentType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TeacherDocumentStatus'
+ */
+export type EnumTeacherDocumentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TeacherDocumentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'TeacherDocumentStatus[]'
+ */
+export type ListEnumTeacherDocumentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TeacherDocumentStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ReportDocumentType'
+ */
+export type EnumReportDocumentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportDocumentType'>
+    
+
+
+/**
+ * Reference to a field of type 'ReportDocumentType[]'
+ */
+export type ListEnumReportDocumentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportDocumentType[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -10925,6 +11301,9 @@ export type GlobalOmitConfig = {
   announcementTarget?: Prisma.AnnouncementTargetOmit
   announcementAttachment?: Prisma.AnnouncementAttachmentOmit
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryOmit
+  studentDocument?: Prisma.StudentDocumentOmit
+  teacherDocument?: Prisma.TeacherDocumentOmit
+  reportDocument?: Prisma.ReportDocumentOmit
 }
 
 /* Types for Logging */

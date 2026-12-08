@@ -28,10 +28,12 @@ export type AggregateAdmissionDocument = {
 
 export type AdmissionDocumentAvgAggregateOutputType = {
   sizeBytes: number | null
+  version: number | null
 }
 
 export type AdmissionDocumentSumAggregateOutputType = {
   sizeBytes: number | null
+  version: number | null
 }
 
 export type AdmissionDocumentMinAggregateOutputType = {
@@ -45,6 +47,7 @@ export type AdmissionDocumentMinAggregateOutputType = {
   storagePath: string | null
   mimeType: string | null
   sizeBytes: number | null
+  version: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -60,6 +63,7 @@ export type AdmissionDocumentMaxAggregateOutputType = {
   storagePath: string | null
   mimeType: string | null
   sizeBytes: number | null
+  version: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -75,6 +79,8 @@ export type AdmissionDocumentCountAggregateOutputType = {
   storagePath: number
   mimeType: number
   sizeBytes: number
+  metadata: number
+  version: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -83,10 +89,12 @@ export type AdmissionDocumentCountAggregateOutputType = {
 
 export type AdmissionDocumentAvgAggregateInputType = {
   sizeBytes?: true
+  version?: true
 }
 
 export type AdmissionDocumentSumAggregateInputType = {
   sizeBytes?: true
+  version?: true
 }
 
 export type AdmissionDocumentMinAggregateInputType = {
@@ -100,6 +108,7 @@ export type AdmissionDocumentMinAggregateInputType = {
   storagePath?: true
   mimeType?: true
   sizeBytes?: true
+  version?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -115,6 +124,7 @@ export type AdmissionDocumentMaxAggregateInputType = {
   storagePath?: true
   mimeType?: true
   sizeBytes?: true
+  version?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -130,6 +140,8 @@ export type AdmissionDocumentCountAggregateInputType = {
   storagePath?: true
   mimeType?: true
   sizeBytes?: true
+  metadata?: true
+  version?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -232,6 +244,8 @@ export type AdmissionDocumentGroupByOutputType = {
   storagePath: string
   mimeType: string
   sizeBytes: number
+  metadata: runtime.JsonValue | null
+  version: number
   createdAt: Date
   updatedAt: Date
   _count: AdmissionDocumentCountAggregateOutputType | null
@@ -270,6 +284,8 @@ export type AdmissionDocumentWhereInput = {
   storagePath?: Prisma.StringFilter<"AdmissionDocument"> | string
   mimeType?: Prisma.StringFilter<"AdmissionDocument"> | string
   sizeBytes?: Prisma.IntFilter<"AdmissionDocument"> | number
+  metadata?: Prisma.JsonNullableFilter<"AdmissionDocument">
+  version?: Prisma.IntFilter<"AdmissionDocument"> | number
   createdAt?: Prisma.DateTimeFilter<"AdmissionDocument"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AdmissionDocument"> | Date | string
   application?: Prisma.XOR<Prisma.AdmissionApplicationScalarRelationFilter, Prisma.AdmissionApplicationWhereInput>
@@ -287,6 +303,8 @@ export type AdmissionDocumentOrderByWithRelationInput = {
   storagePath?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
+  metadata?: Prisma.SortOrderInput | Prisma.SortOrder
+  version?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   application?: Prisma.AdmissionApplicationOrderByWithRelationInput
@@ -307,6 +325,8 @@ export type AdmissionDocumentWhereUniqueInput = Prisma.AtLeast<{
   storagePath?: Prisma.StringFilter<"AdmissionDocument"> | string
   mimeType?: Prisma.StringFilter<"AdmissionDocument"> | string
   sizeBytes?: Prisma.IntFilter<"AdmissionDocument"> | number
+  metadata?: Prisma.JsonNullableFilter<"AdmissionDocument">
+  version?: Prisma.IntFilter<"AdmissionDocument"> | number
   createdAt?: Prisma.DateTimeFilter<"AdmissionDocument"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AdmissionDocument"> | Date | string
   application?: Prisma.XOR<Prisma.AdmissionApplicationScalarRelationFilter, Prisma.AdmissionApplicationWhereInput>
@@ -324,6 +344,8 @@ export type AdmissionDocumentOrderByWithAggregationInput = {
   storagePath?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
+  metadata?: Prisma.SortOrderInput | Prisma.SortOrder
+  version?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.AdmissionDocumentCountOrderByAggregateInput
@@ -347,6 +369,8 @@ export type AdmissionDocumentScalarWhereWithAggregatesInput = {
   storagePath?: Prisma.StringWithAggregatesFilter<"AdmissionDocument"> | string
   mimeType?: Prisma.StringWithAggregatesFilter<"AdmissionDocument"> | string
   sizeBytes?: Prisma.IntWithAggregatesFilter<"AdmissionDocument"> | number
+  metadata?: Prisma.JsonNullableWithAggregatesFilter<"AdmissionDocument">
+  version?: Prisma.IntWithAggregatesFilter<"AdmissionDocument"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AdmissionDocument"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"AdmissionDocument"> | Date | string
 }
@@ -359,6 +383,8 @@ export type AdmissionDocumentCreateInput = {
   storagePath: string
   mimeType: string
   sizeBytes: number
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   application: Prisma.AdmissionApplicationCreateNestedOneWithoutDocumentsInput
@@ -376,6 +402,8 @@ export type AdmissionDocumentUncheckedCreateInput = {
   storagePath: string
   mimeType: string
   sizeBytes: number
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -388,6 +416,8 @@ export type AdmissionDocumentUpdateInput = {
   storagePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   application?: Prisma.AdmissionApplicationUpdateOneRequiredWithoutDocumentsNestedInput
@@ -405,6 +435,8 @@ export type AdmissionDocumentUncheckedUpdateInput = {
   storagePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -420,6 +452,8 @@ export type AdmissionDocumentCreateManyInput = {
   storagePath: string
   mimeType: string
   sizeBytes: number
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -432,6 +466,8 @@ export type AdmissionDocumentUpdateManyMutationInput = {
   storagePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -447,6 +483,8 @@ export type AdmissionDocumentUncheckedUpdateManyInput = {
   storagePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -472,12 +510,15 @@ export type AdmissionDocumentCountOrderByAggregateInput = {
   storagePath?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
+  metadata?: Prisma.SortOrder
+  version?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type AdmissionDocumentAvgOrderByAggregateInput = {
   sizeBytes?: Prisma.SortOrder
+  version?: Prisma.SortOrder
 }
 
 export type AdmissionDocumentMaxOrderByAggregateInput = {
@@ -491,6 +532,7 @@ export type AdmissionDocumentMaxOrderByAggregateInput = {
   storagePath?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
+  version?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -506,12 +548,14 @@ export type AdmissionDocumentMinOrderByAggregateInput = {
   storagePath?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
+  version?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type AdmissionDocumentSumOrderByAggregateInput = {
   sizeBytes?: Prisma.SortOrder
+  version?: Prisma.SortOrder
 }
 
 export type AdmissionDocumentCreateNestedManyWithoutUploadedByInput = {
@@ -610,6 +654,8 @@ export type AdmissionDocumentCreateWithoutUploadedByInput = {
   storagePath: string
   mimeType: string
   sizeBytes: number
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   application: Prisma.AdmissionApplicationCreateNestedOneWithoutDocumentsInput
@@ -625,6 +671,8 @@ export type AdmissionDocumentUncheckedCreateWithoutUploadedByInput = {
   storagePath: string
   mimeType: string
   sizeBytes: number
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -669,6 +717,8 @@ export type AdmissionDocumentScalarWhereInput = {
   storagePath?: Prisma.StringFilter<"AdmissionDocument"> | string
   mimeType?: Prisma.StringFilter<"AdmissionDocument"> | string
   sizeBytes?: Prisma.IntFilter<"AdmissionDocument"> | number
+  metadata?: Prisma.JsonNullableFilter<"AdmissionDocument">
+  version?: Prisma.IntFilter<"AdmissionDocument"> | number
   createdAt?: Prisma.DateTimeFilter<"AdmissionDocument"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AdmissionDocument"> | Date | string
 }
@@ -681,6 +731,8 @@ export type AdmissionDocumentCreateWithoutApplicationInput = {
   storagePath: string
   mimeType: string
   sizeBytes: number
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   uploadedBy: Prisma.UserCreateNestedOneWithoutUploadedAdmissionDocumentsInput
@@ -695,6 +747,8 @@ export type AdmissionDocumentUncheckedCreateWithoutApplicationInput = {
   storagePath: string
   mimeType: string
   sizeBytes: number
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -735,6 +789,8 @@ export type AdmissionDocumentCreateManyUploadedByInput = {
   storagePath: string
   mimeType: string
   sizeBytes: number
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -747,6 +803,8 @@ export type AdmissionDocumentUpdateWithoutUploadedByInput = {
   storagePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   application?: Prisma.AdmissionApplicationUpdateOneRequiredWithoutDocumentsNestedInput
@@ -762,6 +820,8 @@ export type AdmissionDocumentUncheckedUpdateWithoutUploadedByInput = {
   storagePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -776,6 +836,8 @@ export type AdmissionDocumentUncheckedUpdateManyWithoutUploadedByInput = {
   storagePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -789,6 +851,8 @@ export type AdmissionDocumentCreateManyApplicationInput = {
   storagePath: string
   mimeType: string
   sizeBytes: number
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -801,6 +865,8 @@ export type AdmissionDocumentUpdateWithoutApplicationInput = {
   storagePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uploadedBy?: Prisma.UserUpdateOneRequiredWithoutUploadedAdmissionDocumentsNestedInput
@@ -815,6 +881,8 @@ export type AdmissionDocumentUncheckedUpdateWithoutApplicationInput = {
   storagePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -828,6 +896,8 @@ export type AdmissionDocumentUncheckedUpdateManyWithoutApplicationInput = {
   storagePath?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -845,6 +915,8 @@ export type AdmissionDocumentSelect<ExtArgs extends runtime.Types.Extensions.Int
   storagePath?: boolean
   mimeType?: boolean
   sizeBytes?: boolean
+  metadata?: boolean
+  version?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   application?: boolean | Prisma.AdmissionApplicationDefaultArgs<ExtArgs>
@@ -862,6 +934,8 @@ export type AdmissionDocumentSelectCreateManyAndReturn<ExtArgs extends runtime.T
   storagePath?: boolean
   mimeType?: boolean
   sizeBytes?: boolean
+  metadata?: boolean
+  version?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   application?: boolean | Prisma.AdmissionApplicationDefaultArgs<ExtArgs>
@@ -879,6 +953,8 @@ export type AdmissionDocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   storagePath?: boolean
   mimeType?: boolean
   sizeBytes?: boolean
+  metadata?: boolean
+  version?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   application?: boolean | Prisma.AdmissionApplicationDefaultArgs<ExtArgs>
@@ -896,11 +972,13 @@ export type AdmissionDocumentSelectScalar = {
   storagePath?: boolean
   mimeType?: boolean
   sizeBytes?: boolean
+  metadata?: boolean
+  version?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AdmissionDocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "schoolId" | "applicationId" | "uploadedById" | "documentType" | "originalFilename" | "storedFilename" | "storagePath" | "mimeType" | "sizeBytes" | "createdAt" | "updatedAt", ExtArgs["result"]["admissionDocument"]>
+export type AdmissionDocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "schoolId" | "applicationId" | "uploadedById" | "documentType" | "originalFilename" | "storedFilename" | "storagePath" | "mimeType" | "sizeBytes" | "metadata" | "version" | "createdAt" | "updatedAt", ExtArgs["result"]["admissionDocument"]>
 export type AdmissionDocumentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   application?: boolean | Prisma.AdmissionApplicationDefaultArgs<ExtArgs>
   uploadedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -931,6 +1009,8 @@ export type $AdmissionDocumentPayload<ExtArgs extends runtime.Types.Extensions.I
     storagePath: string
     mimeType: string
     sizeBytes: number
+    metadata: runtime.JsonValue | null
+    version: number
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["admissionDocument"]>
@@ -1368,6 +1448,8 @@ export interface AdmissionDocumentFieldRefs {
   readonly storagePath: Prisma.FieldRef<"AdmissionDocument", 'String'>
   readonly mimeType: Prisma.FieldRef<"AdmissionDocument", 'String'>
   readonly sizeBytes: Prisma.FieldRef<"AdmissionDocument", 'Int'>
+  readonly metadata: Prisma.FieldRef<"AdmissionDocument", 'Json'>
+  readonly version: Prisma.FieldRef<"AdmissionDocument", 'Int'>
   readonly createdAt: Prisma.FieldRef<"AdmissionDocument", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"AdmissionDocument", 'DateTime'>
 }

@@ -246,7 +246,19 @@ import announcementAttachmentRoutes
   from '../../announcements/routes/announcement-attachment.routes.js';
 import announcementPublicationRoutes
   from '../../announcements/routes/announcement-publication.routes.js';
- 
+import studentDocumentRoutes from
+  '../../documents/routes/student-document.routes.js';
+import admissionDocumentRoutes from
+  '../../documents/routes/admission-document.routes.js';
+import teacherDocumentRoutes from
+  '../../documents/routes/teacher-document.routes.js';
+import reportDocumentRoutes from
+  '../../documents/routes/report-document.routes.js';
+import documentMetadataRoutes from
+  '../../documents/routes/document-metadata.routes.js';
+
+
+
 
 const router = Router();
 
@@ -1350,5 +1362,27 @@ router.use('/announcements', announcementTargetRoutes);
 router.use('/announcement-files', announcementAttachmentRoutes);
 
 router.use('/announcement-publication', announcementPublicationRoutes);
+router.use(
+  '/student-documents',
+  studentDocumentRoutes
+); 
+router.use(
+  '/admission-documents',
+  admissionDocumentRoutes
+);
+
+router.use(
+  '/teacher-documents',
+  teacherDocumentRoutes
+);
+router.use(
+  '/report-documents',
+  reportDocumentRoutes
+);
+
+router.use(
+  '/document-metadata',
+  documentMetadataRoutes
+);
 
 export default router;

@@ -314,6 +314,7 @@ export type StudentAcademicTranscriptWhereInput = {
   publishedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   entries?: Prisma.AcademicTranscriptEntryListRelationFilter
   history?: Prisma.AcademicTranscriptHistoryListRelationFilter
+  documents?: Prisma.ReportDocumentListRelationFilter
 }
 
 export type StudentAcademicTranscriptOrderByWithRelationInput = {
@@ -338,6 +339,7 @@ export type StudentAcademicTranscriptOrderByWithRelationInput = {
   publishedBy?: Prisma.UserOrderByWithRelationInput
   entries?: Prisma.AcademicTranscriptEntryOrderByRelationAggregateInput
   history?: Prisma.AcademicTranscriptHistoryOrderByRelationAggregateInput
+  documents?: Prisma.ReportDocumentOrderByRelationAggregateInput
 }
 
 export type StudentAcademicTranscriptWhereUniqueInput = Prisma.AtLeast<{
@@ -367,6 +369,7 @@ export type StudentAcademicTranscriptWhereUniqueInput = Prisma.AtLeast<{
   publishedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   entries?: Prisma.AcademicTranscriptEntryListRelationFilter
   history?: Prisma.AcademicTranscriptHistoryListRelationFilter
+  documents?: Prisma.ReportDocumentListRelationFilter
 }, "id" | "schoolId_transcriptNumber" | "id_schoolId">
 
 export type StudentAcademicTranscriptOrderByWithAggregationInput = {
@@ -431,6 +434,7 @@ export type StudentAcademicTranscriptCreateInput = {
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedTranscriptsInput
   entries?: Prisma.AcademicTranscriptEntryCreateNestedManyWithoutTranscriptInput
   history?: Prisma.AcademicTranscriptHistoryCreateNestedManyWithoutTranscriptInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutTranscriptInput
 }
 
 export type StudentAcademicTranscriptUncheckedCreateInput = {
@@ -451,6 +455,7 @@ export type StudentAcademicTranscriptUncheckedCreateInput = {
   updatedAt?: Date | string
   entries?: Prisma.AcademicTranscriptEntryUncheckedCreateNestedManyWithoutTranscriptInput
   history?: Prisma.AcademicTranscriptHistoryUncheckedCreateNestedManyWithoutTranscriptInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutTranscriptInput
 }
 
 export type StudentAcademicTranscriptUpdateInput = {
@@ -471,6 +476,7 @@ export type StudentAcademicTranscriptUpdateInput = {
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedTranscriptsNestedInput
   entries?: Prisma.AcademicTranscriptEntryUpdateManyWithoutTranscriptNestedInput
   history?: Prisma.AcademicTranscriptHistoryUpdateManyWithoutTranscriptNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutTranscriptNestedInput
 }
 
 export type StudentAcademicTranscriptUncheckedUpdateInput = {
@@ -491,6 +497,7 @@ export type StudentAcademicTranscriptUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entries?: Prisma.AcademicTranscriptEntryUncheckedUpdateManyWithoutTranscriptNestedInput
   history?: Prisma.AcademicTranscriptHistoryUncheckedUpdateManyWithoutTranscriptNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutTranscriptNestedInput
 }
 
 export type StudentAcademicTranscriptCreateManyInput = {
@@ -634,6 +641,11 @@ export type StudentAcademicTranscriptSumOrderByAggregateInput = {
 export type StudentAcademicTranscriptScalarRelationFilter = {
   is?: Prisma.StudentAcademicTranscriptWhereInput
   isNot?: Prisma.StudentAcademicTranscriptWhereInput
+}
+
+export type StudentAcademicTranscriptNullableScalarRelationFilter = {
+  is?: Prisma.StudentAcademicTranscriptWhereInput | null
+  isNot?: Prisma.StudentAcademicTranscriptWhereInput | null
 }
 
 export type StudentAcademicTranscriptCreateNestedManyWithoutSchoolInput = {
@@ -836,6 +848,22 @@ export type StudentAcademicTranscriptUpdateOneRequiredWithoutHistoryNestedInput 
   update?: Prisma.XOR<Prisma.XOR<Prisma.StudentAcademicTranscriptUpdateToOneWithWhereWithoutHistoryInput, Prisma.StudentAcademicTranscriptUpdateWithoutHistoryInput>, Prisma.StudentAcademicTranscriptUncheckedUpdateWithoutHistoryInput>
 }
 
+export type StudentAcademicTranscriptCreateNestedOneWithoutDocumentsInput = {
+  create?: Prisma.XOR<Prisma.StudentAcademicTranscriptCreateWithoutDocumentsInput, Prisma.StudentAcademicTranscriptUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.StudentAcademicTranscriptCreateOrConnectWithoutDocumentsInput
+  connect?: Prisma.StudentAcademicTranscriptWhereUniqueInput
+}
+
+export type StudentAcademicTranscriptUpdateOneWithoutDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.StudentAcademicTranscriptCreateWithoutDocumentsInput, Prisma.StudentAcademicTranscriptUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.StudentAcademicTranscriptCreateOrConnectWithoutDocumentsInput
+  upsert?: Prisma.StudentAcademicTranscriptUpsertWithoutDocumentsInput
+  disconnect?: Prisma.StudentAcademicTranscriptWhereInput | boolean
+  delete?: Prisma.StudentAcademicTranscriptWhereInput | boolean
+  connect?: Prisma.StudentAcademicTranscriptWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StudentAcademicTranscriptUpdateToOneWithWhereWithoutDocumentsInput, Prisma.StudentAcademicTranscriptUpdateWithoutDocumentsInput>, Prisma.StudentAcademicTranscriptUncheckedUpdateWithoutDocumentsInput>
+}
+
 export type StudentAcademicTranscriptCreateWithoutSchoolInput = {
   id?: string
   transcriptNumber: string
@@ -853,6 +881,7 @@ export type StudentAcademicTranscriptCreateWithoutSchoolInput = {
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedTranscriptsInput
   entries?: Prisma.AcademicTranscriptEntryCreateNestedManyWithoutTranscriptInput
   history?: Prisma.AcademicTranscriptHistoryCreateNestedManyWithoutTranscriptInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutTranscriptInput
 }
 
 export type StudentAcademicTranscriptUncheckedCreateWithoutSchoolInput = {
@@ -872,6 +901,7 @@ export type StudentAcademicTranscriptUncheckedCreateWithoutSchoolInput = {
   updatedAt?: Date | string
   entries?: Prisma.AcademicTranscriptEntryUncheckedCreateNestedManyWithoutTranscriptInput
   history?: Prisma.AcademicTranscriptHistoryUncheckedCreateNestedManyWithoutTranscriptInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutTranscriptInput
 }
 
 export type StudentAcademicTranscriptCreateOrConnectWithoutSchoolInput = {
@@ -938,6 +968,7 @@ export type StudentAcademicTranscriptCreateWithoutStudentInput = {
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedTranscriptsInput
   entries?: Prisma.AcademicTranscriptEntryCreateNestedManyWithoutTranscriptInput
   history?: Prisma.AcademicTranscriptHistoryCreateNestedManyWithoutTranscriptInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutTranscriptInput
 }
 
 export type StudentAcademicTranscriptUncheckedCreateWithoutStudentInput = {
@@ -956,6 +987,7 @@ export type StudentAcademicTranscriptUncheckedCreateWithoutStudentInput = {
   updatedAt?: Date | string
   entries?: Prisma.AcademicTranscriptEntryUncheckedCreateNestedManyWithoutTranscriptInput
   history?: Prisma.AcademicTranscriptHistoryUncheckedCreateNestedManyWithoutTranscriptInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutTranscriptInput
 }
 
 export type StudentAcademicTranscriptCreateOrConnectWithoutStudentInput = {
@@ -1001,6 +1033,7 @@ export type StudentAcademicTranscriptCreateWithoutCreatedByInput = {
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedTranscriptsInput
   entries?: Prisma.AcademicTranscriptEntryCreateNestedManyWithoutTranscriptInput
   history?: Prisma.AcademicTranscriptHistoryCreateNestedManyWithoutTranscriptInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutTranscriptInput
 }
 
 export type StudentAcademicTranscriptUncheckedCreateWithoutCreatedByInput = {
@@ -1020,6 +1053,7 @@ export type StudentAcademicTranscriptUncheckedCreateWithoutCreatedByInput = {
   updatedAt?: Date | string
   entries?: Prisma.AcademicTranscriptEntryUncheckedCreateNestedManyWithoutTranscriptInput
   history?: Prisma.AcademicTranscriptHistoryUncheckedCreateNestedManyWithoutTranscriptInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutTranscriptInput
 }
 
 export type StudentAcademicTranscriptCreateOrConnectWithoutCreatedByInput = {
@@ -1049,6 +1083,7 @@ export type StudentAcademicTranscriptCreateWithoutPublishedByInput = {
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedTranscriptsInput
   entries?: Prisma.AcademicTranscriptEntryCreateNestedManyWithoutTranscriptInput
   history?: Prisma.AcademicTranscriptHistoryCreateNestedManyWithoutTranscriptInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutTranscriptInput
 }
 
 export type StudentAcademicTranscriptUncheckedCreateWithoutPublishedByInput = {
@@ -1068,6 +1103,7 @@ export type StudentAcademicTranscriptUncheckedCreateWithoutPublishedByInput = {
   updatedAt?: Date | string
   entries?: Prisma.AcademicTranscriptEntryUncheckedCreateNestedManyWithoutTranscriptInput
   history?: Prisma.AcademicTranscriptHistoryUncheckedCreateNestedManyWithoutTranscriptInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutTranscriptInput
 }
 
 export type StudentAcademicTranscriptCreateOrConnectWithoutPublishedByInput = {
@@ -1129,6 +1165,7 @@ export type StudentAcademicTranscriptCreateWithoutEntriesInput = {
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedTranscriptsInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedTranscriptsInput
   history?: Prisma.AcademicTranscriptHistoryCreateNestedManyWithoutTranscriptInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutTranscriptInput
 }
 
 export type StudentAcademicTranscriptUncheckedCreateWithoutEntriesInput = {
@@ -1148,6 +1185,7 @@ export type StudentAcademicTranscriptUncheckedCreateWithoutEntriesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   history?: Prisma.AcademicTranscriptHistoryUncheckedCreateNestedManyWithoutTranscriptInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutTranscriptInput
 }
 
 export type StudentAcademicTranscriptCreateOrConnectWithoutEntriesInput = {
@@ -1183,6 +1221,7 @@ export type StudentAcademicTranscriptUpdateWithoutEntriesInput = {
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedTranscriptsNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedTranscriptsNestedInput
   history?: Prisma.AcademicTranscriptHistoryUpdateManyWithoutTranscriptNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutTranscriptNestedInput
 }
 
 export type StudentAcademicTranscriptUncheckedUpdateWithoutEntriesInput = {
@@ -1202,6 +1241,7 @@ export type StudentAcademicTranscriptUncheckedUpdateWithoutEntriesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   history?: Prisma.AcademicTranscriptHistoryUncheckedUpdateManyWithoutTranscriptNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutTranscriptNestedInput
 }
 
 export type StudentAcademicTranscriptCreateWithoutHistoryInput = {
@@ -1221,6 +1261,7 @@ export type StudentAcademicTranscriptCreateWithoutHistoryInput = {
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedTranscriptsInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedTranscriptsInput
   entries?: Prisma.AcademicTranscriptEntryCreateNestedManyWithoutTranscriptInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutTranscriptInput
 }
 
 export type StudentAcademicTranscriptUncheckedCreateWithoutHistoryInput = {
@@ -1240,6 +1281,7 @@ export type StudentAcademicTranscriptUncheckedCreateWithoutHistoryInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   entries?: Prisma.AcademicTranscriptEntryUncheckedCreateNestedManyWithoutTranscriptInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutTranscriptInput
 }
 
 export type StudentAcademicTranscriptCreateOrConnectWithoutHistoryInput = {
@@ -1275,6 +1317,7 @@ export type StudentAcademicTranscriptUpdateWithoutHistoryInput = {
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedTranscriptsNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedTranscriptsNestedInput
   entries?: Prisma.AcademicTranscriptEntryUpdateManyWithoutTranscriptNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutTranscriptNestedInput
 }
 
 export type StudentAcademicTranscriptUncheckedUpdateWithoutHistoryInput = {
@@ -1294,6 +1337,103 @@ export type StudentAcademicTranscriptUncheckedUpdateWithoutHistoryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entries?: Prisma.AcademicTranscriptEntryUncheckedUpdateManyWithoutTranscriptNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutTranscriptNestedInput
+}
+
+export type StudentAcademicTranscriptCreateWithoutDocumentsInput = {
+  id?: string
+  transcriptNumber: string
+  status?: $Enums.TranscriptStatus
+  totalAcademicYears?: number
+  totalSubjects?: number
+  cumulativeGradePoint?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cumulativePercentage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  generatedAt?: Date | string | null
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutStudentAcademicTranscriptsInput
+  student: Prisma.StudentCreateNestedOneWithoutAcademicTranscriptsInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedTranscriptsInput
+  publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedTranscriptsInput
+  entries?: Prisma.AcademicTranscriptEntryCreateNestedManyWithoutTranscriptInput
+  history?: Prisma.AcademicTranscriptHistoryCreateNestedManyWithoutTranscriptInput
+}
+
+export type StudentAcademicTranscriptUncheckedCreateWithoutDocumentsInput = {
+  id?: string
+  schoolId: string
+  studentId: string
+  transcriptNumber: string
+  status?: $Enums.TranscriptStatus
+  totalAcademicYears?: number
+  totalSubjects?: number
+  cumulativeGradePoint?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cumulativePercentage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  generatedAt?: Date | string | null
+  publishedAt?: Date | string | null
+  publishedById?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  entries?: Prisma.AcademicTranscriptEntryUncheckedCreateNestedManyWithoutTranscriptInput
+  history?: Prisma.AcademicTranscriptHistoryUncheckedCreateNestedManyWithoutTranscriptInput
+}
+
+export type StudentAcademicTranscriptCreateOrConnectWithoutDocumentsInput = {
+  where: Prisma.StudentAcademicTranscriptWhereUniqueInput
+  create: Prisma.XOR<Prisma.StudentAcademicTranscriptCreateWithoutDocumentsInput, Prisma.StudentAcademicTranscriptUncheckedCreateWithoutDocumentsInput>
+}
+
+export type StudentAcademicTranscriptUpsertWithoutDocumentsInput = {
+  update: Prisma.XOR<Prisma.StudentAcademicTranscriptUpdateWithoutDocumentsInput, Prisma.StudentAcademicTranscriptUncheckedUpdateWithoutDocumentsInput>
+  create: Prisma.XOR<Prisma.StudentAcademicTranscriptCreateWithoutDocumentsInput, Prisma.StudentAcademicTranscriptUncheckedCreateWithoutDocumentsInput>
+  where?: Prisma.StudentAcademicTranscriptWhereInput
+}
+
+export type StudentAcademicTranscriptUpdateToOneWithWhereWithoutDocumentsInput = {
+  where?: Prisma.StudentAcademicTranscriptWhereInput
+  data: Prisma.XOR<Prisma.StudentAcademicTranscriptUpdateWithoutDocumentsInput, Prisma.StudentAcademicTranscriptUncheckedUpdateWithoutDocumentsInput>
+}
+
+export type StudentAcademicTranscriptUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  transcriptNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTranscriptStatusFieldUpdateOperationsInput | $Enums.TranscriptStatus
+  totalAcademicYears?: Prisma.IntFieldUpdateOperationsInput | number
+  totalSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  cumulativeGradePoint?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cumulativePercentage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  generatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutStudentAcademicTranscriptsNestedInput
+  student?: Prisma.StudentUpdateOneRequiredWithoutAcademicTranscriptsNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedTranscriptsNestedInput
+  publishedBy?: Prisma.UserUpdateOneWithoutPublishedTranscriptsNestedInput
+  entries?: Prisma.AcademicTranscriptEntryUpdateManyWithoutTranscriptNestedInput
+  history?: Prisma.AcademicTranscriptHistoryUpdateManyWithoutTranscriptNestedInput
+}
+
+export type StudentAcademicTranscriptUncheckedUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  transcriptNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTranscriptStatusFieldUpdateOperationsInput | $Enums.TranscriptStatus
+  totalAcademicYears?: Prisma.IntFieldUpdateOperationsInput | number
+  totalSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  cumulativeGradePoint?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cumulativePercentage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  generatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entries?: Prisma.AcademicTranscriptEntryUncheckedUpdateManyWithoutTranscriptNestedInput
+  history?: Prisma.AcademicTranscriptHistoryUncheckedUpdateManyWithoutTranscriptNestedInput
 }
 
 export type StudentAcademicTranscriptCreateManySchoolInput = {
@@ -1330,6 +1470,7 @@ export type StudentAcademicTranscriptUpdateWithoutSchoolInput = {
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedTranscriptsNestedInput
   entries?: Prisma.AcademicTranscriptEntryUpdateManyWithoutTranscriptNestedInput
   history?: Prisma.AcademicTranscriptHistoryUpdateManyWithoutTranscriptNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutTranscriptNestedInput
 }
 
 export type StudentAcademicTranscriptUncheckedUpdateWithoutSchoolInput = {
@@ -1349,6 +1490,7 @@ export type StudentAcademicTranscriptUncheckedUpdateWithoutSchoolInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entries?: Prisma.AcademicTranscriptEntryUncheckedUpdateManyWithoutTranscriptNestedInput
   history?: Prisma.AcademicTranscriptHistoryUncheckedUpdateManyWithoutTranscriptNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutTranscriptNestedInput
 }
 
 export type StudentAcademicTranscriptUncheckedUpdateManyWithoutSchoolInput = {
@@ -1401,6 +1543,7 @@ export type StudentAcademicTranscriptUpdateWithoutStudentInput = {
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedTranscriptsNestedInput
   entries?: Prisma.AcademicTranscriptEntryUpdateManyWithoutTranscriptNestedInput
   history?: Prisma.AcademicTranscriptHistoryUpdateManyWithoutTranscriptNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutTranscriptNestedInput
 }
 
 export type StudentAcademicTranscriptUncheckedUpdateWithoutStudentInput = {
@@ -1419,6 +1562,7 @@ export type StudentAcademicTranscriptUncheckedUpdateWithoutStudentInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entries?: Prisma.AcademicTranscriptEntryUncheckedUpdateManyWithoutTranscriptNestedInput
   history?: Prisma.AcademicTranscriptHistoryUncheckedUpdateManyWithoutTranscriptNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutTranscriptNestedInput
 }
 
 export type StudentAcademicTranscriptUncheckedUpdateManyWithoutStudentInput = {
@@ -1488,6 +1632,7 @@ export type StudentAcademicTranscriptUpdateWithoutCreatedByInput = {
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedTranscriptsNestedInput
   entries?: Prisma.AcademicTranscriptEntryUpdateManyWithoutTranscriptNestedInput
   history?: Prisma.AcademicTranscriptHistoryUpdateManyWithoutTranscriptNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutTranscriptNestedInput
 }
 
 export type StudentAcademicTranscriptUncheckedUpdateWithoutCreatedByInput = {
@@ -1507,6 +1652,7 @@ export type StudentAcademicTranscriptUncheckedUpdateWithoutCreatedByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entries?: Prisma.AcademicTranscriptEntryUncheckedUpdateManyWithoutTranscriptNestedInput
   history?: Prisma.AcademicTranscriptHistoryUncheckedUpdateManyWithoutTranscriptNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutTranscriptNestedInput
 }
 
 export type StudentAcademicTranscriptUncheckedUpdateManyWithoutCreatedByInput = {
@@ -1543,6 +1689,7 @@ export type StudentAcademicTranscriptUpdateWithoutPublishedByInput = {
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedTranscriptsNestedInput
   entries?: Prisma.AcademicTranscriptEntryUpdateManyWithoutTranscriptNestedInput
   history?: Prisma.AcademicTranscriptHistoryUpdateManyWithoutTranscriptNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutTranscriptNestedInput
 }
 
 export type StudentAcademicTranscriptUncheckedUpdateWithoutPublishedByInput = {
@@ -1562,6 +1709,7 @@ export type StudentAcademicTranscriptUncheckedUpdateWithoutPublishedByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entries?: Prisma.AcademicTranscriptEntryUncheckedUpdateManyWithoutTranscriptNestedInput
   history?: Prisma.AcademicTranscriptHistoryUncheckedUpdateManyWithoutTranscriptNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutTranscriptNestedInput
 }
 
 export type StudentAcademicTranscriptUncheckedUpdateManyWithoutPublishedByInput = {
@@ -1589,11 +1737,13 @@ export type StudentAcademicTranscriptUncheckedUpdateManyWithoutPublishedByInput 
 export type StudentAcademicTranscriptCountOutputType = {
   entries: number
   history: number
+  documents: number
 }
 
 export type StudentAcademicTranscriptCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   entries?: boolean | StudentAcademicTranscriptCountOutputTypeCountEntriesArgs
   history?: boolean | StudentAcademicTranscriptCountOutputTypeCountHistoryArgs
+  documents?: boolean | StudentAcademicTranscriptCountOutputTypeCountDocumentsArgs
 }
 
 /**
@@ -1620,6 +1770,13 @@ export type StudentAcademicTranscriptCountOutputTypeCountHistoryArgs<ExtArgs ext
   where?: Prisma.AcademicTranscriptHistoryWhereInput
 }
 
+/**
+ * StudentAcademicTranscriptCountOutputType without action
+ */
+export type StudentAcademicTranscriptCountOutputTypeCountDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReportDocumentWhereInput
+}
+
 
 export type StudentAcademicTranscriptSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1643,6 +1800,7 @@ export type StudentAcademicTranscriptSelect<ExtArgs extends runtime.Types.Extens
   publishedBy?: boolean | Prisma.StudentAcademicTranscript$publishedByArgs<ExtArgs>
   entries?: boolean | Prisma.StudentAcademicTranscript$entriesArgs<ExtArgs>
   history?: boolean | Prisma.StudentAcademicTranscript$historyArgs<ExtArgs>
+  documents?: boolean | Prisma.StudentAcademicTranscript$documentsArgs<ExtArgs>
   _count?: boolean | Prisma.StudentAcademicTranscriptCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["studentAcademicTranscript"]>
 
@@ -1716,6 +1874,7 @@ export type StudentAcademicTranscriptInclude<ExtArgs extends runtime.Types.Exten
   publishedBy?: boolean | Prisma.StudentAcademicTranscript$publishedByArgs<ExtArgs>
   entries?: boolean | Prisma.StudentAcademicTranscript$entriesArgs<ExtArgs>
   history?: boolean | Prisma.StudentAcademicTranscript$historyArgs<ExtArgs>
+  documents?: boolean | Prisma.StudentAcademicTranscript$documentsArgs<ExtArgs>
   _count?: boolean | Prisma.StudentAcademicTranscriptCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StudentAcademicTranscriptIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1740,6 +1899,7 @@ export type $StudentAcademicTranscriptPayload<ExtArgs extends runtime.Types.Exte
     publishedBy: Prisma.$UserPayload<ExtArgs> | null
     entries: Prisma.$AcademicTranscriptEntryPayload<ExtArgs>[]
     history: Prisma.$AcademicTranscriptHistoryPayload<ExtArgs>[]
+    documents: Prisma.$ReportDocumentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2157,6 +2317,7 @@ export interface Prisma__StudentAcademicTranscriptClient<T, Null = never, ExtArg
   publishedBy<T extends Prisma.StudentAcademicTranscript$publishedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StudentAcademicTranscript$publishedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   entries<T extends Prisma.StudentAcademicTranscript$entriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StudentAcademicTranscript$entriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicTranscriptEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   history<T extends Prisma.StudentAcademicTranscript$historyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StudentAcademicTranscript$historyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicTranscriptHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  documents<T extends Prisma.StudentAcademicTranscript$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StudentAcademicTranscript$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2666,6 +2827,30 @@ export type StudentAcademicTranscript$historyArgs<ExtArgs extends runtime.Types.
   take?: number
   skip?: number
   distinct?: Prisma.AcademicTranscriptHistoryScalarFieldEnum | Prisma.AcademicTranscriptHistoryScalarFieldEnum[]
+}
+
+/**
+ * StudentAcademicTranscript.documents
+ */
+export type StudentAcademicTranscript$documentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReportDocument
+   */
+  select?: Prisma.ReportDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReportDocument
+   */
+  omit?: Prisma.ReportDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReportDocumentInclude<ExtArgs> | null
+  where?: Prisma.ReportDocumentWhereInput
+  orderBy?: Prisma.ReportDocumentOrderByWithRelationInput | Prisma.ReportDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.ReportDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReportDocumentScalarFieldEnum | Prisma.ReportDocumentScalarFieldEnum[]
 }
 
 /**

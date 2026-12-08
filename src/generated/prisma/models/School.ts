@@ -324,6 +324,9 @@ export type SchoolWhereInput = {
   announcementTargets?: Prisma.AnnouncementTargetListRelationFilter
   announcementAttachments?: Prisma.AnnouncementAttachmentListRelationFilter
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryListRelationFilter
+  studentDocuments?: Prisma.StudentDocumentListRelationFilter
+  teacherDocuments?: Prisma.TeacherDocumentListRelationFilter
+  reportDocuments?: Prisma.ReportDocumentListRelationFilter
 }
 
 export type SchoolOrderByWithRelationInput = {
@@ -411,6 +414,9 @@ export type SchoolOrderByWithRelationInput = {
   announcementTargets?: Prisma.AnnouncementTargetOrderByRelationAggregateInput
   announcementAttachments?: Prisma.AnnouncementAttachmentOrderByRelationAggregateInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryOrderByRelationAggregateInput
+  studentDocuments?: Prisma.StudentDocumentOrderByRelationAggregateInput
+  teacherDocuments?: Prisma.TeacherDocumentOrderByRelationAggregateInput
+  reportDocuments?: Prisma.ReportDocumentOrderByRelationAggregateInput
 }
 
 export type SchoolWhereUniqueInput = Prisma.AtLeast<{
@@ -501,6 +507,9 @@ export type SchoolWhereUniqueInput = Prisma.AtLeast<{
   announcementTargets?: Prisma.AnnouncementTargetListRelationFilter
   announcementAttachments?: Prisma.AnnouncementAttachmentListRelationFilter
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryListRelationFilter
+  studentDocuments?: Prisma.StudentDocumentListRelationFilter
+  teacherDocuments?: Prisma.TeacherDocumentListRelationFilter
+  reportDocuments?: Prisma.ReportDocumentListRelationFilter
 }, "id" | "schoolCode">
 
 export type SchoolOrderByWithAggregationInput = {
@@ -628,6 +637,9 @@ export type SchoolCreateInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateInput = {
@@ -715,6 +727,9 @@ export type SchoolUncheckedCreateInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUpdateInput = {
@@ -802,6 +817,9 @@ export type SchoolUpdateInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateInput = {
@@ -889,6 +907,9 @@ export type SchoolUncheckedUpdateInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateManyInput = {
@@ -2005,6 +2026,48 @@ export type SchoolUpdateOneRequiredWithoutAnnouncementPublicationHistoryNestedIn
   update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutAnnouncementPublicationHistoryInput, Prisma.SchoolUpdateWithoutAnnouncementPublicationHistoryInput>, Prisma.SchoolUncheckedUpdateWithoutAnnouncementPublicationHistoryInput>
 }
 
+export type SchoolCreateNestedOneWithoutStudentDocumentsInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutStudentDocumentsInput, Prisma.SchoolUncheckedCreateWithoutStudentDocumentsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutStudentDocumentsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutStudentDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutStudentDocumentsInput, Prisma.SchoolUncheckedCreateWithoutStudentDocumentsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutStudentDocumentsInput
+  upsert?: Prisma.SchoolUpsertWithoutStudentDocumentsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutStudentDocumentsInput, Prisma.SchoolUpdateWithoutStudentDocumentsInput>, Prisma.SchoolUncheckedUpdateWithoutStudentDocumentsInput>
+}
+
+export type SchoolCreateNestedOneWithoutTeacherDocumentsInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutTeacherDocumentsInput, Prisma.SchoolUncheckedCreateWithoutTeacherDocumentsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutTeacherDocumentsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutTeacherDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutTeacherDocumentsInput, Prisma.SchoolUncheckedCreateWithoutTeacherDocumentsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutTeacherDocumentsInput
+  upsert?: Prisma.SchoolUpsertWithoutTeacherDocumentsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutTeacherDocumentsInput, Prisma.SchoolUpdateWithoutTeacherDocumentsInput>, Prisma.SchoolUncheckedUpdateWithoutTeacherDocumentsInput>
+}
+
+export type SchoolCreateNestedOneWithoutReportDocumentsInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutReportDocumentsInput, Prisma.SchoolUncheckedCreateWithoutReportDocumentsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutReportDocumentsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+}
+
+export type SchoolUpdateOneRequiredWithoutReportDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolCreateWithoutReportDocumentsInput, Prisma.SchoolUncheckedCreateWithoutReportDocumentsInput>
+  connectOrCreate?: Prisma.SchoolCreateOrConnectWithoutReportDocumentsInput
+  upsert?: Prisma.SchoolUpsertWithoutReportDocumentsInput
+  connect?: Prisma.SchoolWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolUpdateToOneWithWhereWithoutReportDocumentsInput, Prisma.SchoolUpdateWithoutReportDocumentsInput>, Prisma.SchoolUncheckedUpdateWithoutReportDocumentsInput>
+}
+
 export type SchoolCreateWithoutStudentsInput = {
   id?: string
   name: string
@@ -2089,6 +2152,9 @@ export type SchoolCreateWithoutStudentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutStudentsInput = {
@@ -2175,6 +2241,9 @@ export type SchoolUncheckedCreateWithoutStudentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutStudentsInput = {
@@ -2277,6 +2346,9 @@ export type SchoolUpdateWithoutStudentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutStudentsInput = {
@@ -2363,6 +2435,9 @@ export type SchoolUncheckedUpdateWithoutStudentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutMembershipsInput = {
@@ -2449,6 +2524,9 @@ export type SchoolCreateWithoutMembershipsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutMembershipsInput = {
@@ -2535,6 +2613,9 @@ export type SchoolUncheckedCreateWithoutMembershipsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutMembershipsInput = {
@@ -2637,6 +2718,9 @@ export type SchoolUpdateWithoutMembershipsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutMembershipsInput = {
@@ -2723,6 +2807,9 @@ export type SchoolUncheckedUpdateWithoutMembershipsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutConfigurationInput = {
@@ -2809,6 +2896,9 @@ export type SchoolCreateWithoutConfigurationInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutConfigurationInput = {
@@ -2895,6 +2985,9 @@ export type SchoolUncheckedCreateWithoutConfigurationInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutConfigurationInput = {
@@ -2997,6 +3090,9 @@ export type SchoolUpdateWithoutConfigurationInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutConfigurationInput = {
@@ -3083,6 +3179,9 @@ export type SchoolUncheckedUpdateWithoutConfigurationInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAcademicYearsInput = {
@@ -3169,6 +3268,9 @@ export type SchoolCreateWithoutAcademicYearsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAcademicYearsInput = {
@@ -3255,6 +3357,9 @@ export type SchoolUncheckedCreateWithoutAcademicYearsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAcademicYearsInput = {
@@ -3357,6 +3462,9 @@ export type SchoolUpdateWithoutAcademicYearsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAcademicYearsInput = {
@@ -3443,6 +3551,9 @@ export type SchoolUncheckedUpdateWithoutAcademicYearsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutSemestersInput = {
@@ -3529,6 +3640,9 @@ export type SchoolCreateWithoutSemestersInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutSemestersInput = {
@@ -3615,6 +3729,9 @@ export type SchoolUncheckedCreateWithoutSemestersInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutSemestersInput = {
@@ -3717,6 +3834,9 @@ export type SchoolUpdateWithoutSemestersInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutSemestersInput = {
@@ -3803,6 +3923,9 @@ export type SchoolUncheckedUpdateWithoutSemestersInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutGradesInput = {
@@ -3889,6 +4012,9 @@ export type SchoolCreateWithoutGradesInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutGradesInput = {
@@ -3975,6 +4101,9 @@ export type SchoolUncheckedCreateWithoutGradesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutGradesInput = {
@@ -4077,6 +4206,9 @@ export type SchoolUpdateWithoutGradesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutGradesInput = {
@@ -4163,6 +4295,9 @@ export type SchoolUncheckedUpdateWithoutGradesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutSectionsInput = {
@@ -4249,6 +4384,9 @@ export type SchoolCreateWithoutSectionsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutSectionsInput = {
@@ -4335,6 +4473,9 @@ export type SchoolUncheckedCreateWithoutSectionsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutSectionsInput = {
@@ -4437,6 +4578,9 @@ export type SchoolUpdateWithoutSectionsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutSectionsInput = {
@@ -4523,6 +4667,9 @@ export type SchoolUncheckedUpdateWithoutSectionsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutSubjectsInput = {
@@ -4609,6 +4756,9 @@ export type SchoolCreateWithoutSubjectsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutSubjectsInput = {
@@ -4695,6 +4845,9 @@ export type SchoolUncheckedCreateWithoutSubjectsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutSubjectsInput = {
@@ -4797,6 +4950,9 @@ export type SchoolUpdateWithoutSubjectsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutSubjectsInput = {
@@ -4883,6 +5039,9 @@ export type SchoolUncheckedUpdateWithoutSubjectsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutGradeSubjectAssignmentsInput = {
@@ -4969,6 +5128,9 @@ export type SchoolCreateWithoutGradeSubjectAssignmentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutGradeSubjectAssignmentsInput = {
@@ -5055,6 +5217,9 @@ export type SchoolUncheckedCreateWithoutGradeSubjectAssignmentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutGradeSubjectAssignmentsInput = {
@@ -5157,6 +5322,9 @@ export type SchoolUpdateWithoutGradeSubjectAssignmentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutGradeSubjectAssignmentsInput = {
@@ -5243,6 +5411,9 @@ export type SchoolUncheckedUpdateWithoutGradeSubjectAssignmentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAcademicConfigurationInput = {
@@ -5329,6 +5500,9 @@ export type SchoolCreateWithoutAcademicConfigurationInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAcademicConfigurationInput = {
@@ -5415,6 +5589,9 @@ export type SchoolUncheckedCreateWithoutAcademicConfigurationInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAcademicConfigurationInput = {
@@ -5517,6 +5694,9 @@ export type SchoolUpdateWithoutAcademicConfigurationInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAcademicConfigurationInput = {
@@ -5603,6 +5783,9 @@ export type SchoolUncheckedUpdateWithoutAcademicConfigurationInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutGradingSystemsInput = {
@@ -5689,6 +5872,9 @@ export type SchoolCreateWithoutGradingSystemsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutGradingSystemsInput = {
@@ -5775,6 +5961,9 @@ export type SchoolUncheckedCreateWithoutGradingSystemsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutGradingSystemsInput = {
@@ -5877,6 +6066,9 @@ export type SchoolUpdateWithoutGradingSystemsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutGradingSystemsInput = {
@@ -5963,6 +6155,9 @@ export type SchoolUncheckedUpdateWithoutGradingSystemsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAcademicCalendarEventsInput = {
@@ -6049,6 +6244,9 @@ export type SchoolCreateWithoutAcademicCalendarEventsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAcademicCalendarEventsInput = {
@@ -6135,6 +6333,9 @@ export type SchoolUncheckedCreateWithoutAcademicCalendarEventsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAcademicCalendarEventsInput = {
@@ -6237,6 +6438,9 @@ export type SchoolUpdateWithoutAcademicCalendarEventsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAcademicCalendarEventsInput = {
@@ -6323,6 +6527,9 @@ export type SchoolUncheckedUpdateWithoutAcademicCalendarEventsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAdmissionApplicationsInput = {
@@ -6409,6 +6616,9 @@ export type SchoolCreateWithoutAdmissionApplicationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAdmissionApplicationsInput = {
@@ -6495,6 +6705,9 @@ export type SchoolUncheckedCreateWithoutAdmissionApplicationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAdmissionApplicationsInput = {
@@ -6597,6 +6810,9 @@ export type SchoolUpdateWithoutAdmissionApplicationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAdmissionApplicationsInput = {
@@ -6683,6 +6899,9 @@ export type SchoolUncheckedUpdateWithoutAdmissionApplicationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutStudentIdSequencesInput = {
@@ -6769,6 +6988,9 @@ export type SchoolCreateWithoutStudentIdSequencesInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutStudentIdSequencesInput = {
@@ -6855,6 +7077,9 @@ export type SchoolUncheckedCreateWithoutStudentIdSequencesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutStudentIdSequencesInput = {
@@ -6957,6 +7182,9 @@ export type SchoolUpdateWithoutStudentIdSequencesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutStudentIdSequencesInput = {
@@ -7043,6 +7271,9 @@ export type SchoolUncheckedUpdateWithoutStudentIdSequencesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAcademicEnrollmentsInput = {
@@ -7129,6 +7360,9 @@ export type SchoolCreateWithoutAcademicEnrollmentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAcademicEnrollmentsInput = {
@@ -7215,6 +7449,9 @@ export type SchoolUncheckedCreateWithoutAcademicEnrollmentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAcademicEnrollmentsInput = {
@@ -7317,6 +7554,9 @@ export type SchoolUpdateWithoutAcademicEnrollmentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAcademicEnrollmentsInput = {
@@ -7403,6 +7643,9 @@ export type SchoolUncheckedUpdateWithoutAcademicEnrollmentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutOutgoingStudentTransfersInput = {
@@ -7489,6 +7732,9 @@ export type SchoolCreateWithoutOutgoingStudentTransfersInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutOutgoingStudentTransfersInput = {
@@ -7575,6 +7821,9 @@ export type SchoolUncheckedCreateWithoutOutgoingStudentTransfersInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutOutgoingStudentTransfersInput = {
@@ -7666,6 +7915,9 @@ export type SchoolCreateWithoutIncomingStudentTransfersInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutIncomingStudentTransfersInput = {
@@ -7752,6 +8004,9 @@ export type SchoolUncheckedCreateWithoutIncomingStudentTransfersInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutIncomingStudentTransfersInput = {
@@ -7854,6 +8109,9 @@ export type SchoolUpdateWithoutOutgoingStudentTransfersInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutOutgoingStudentTransfersInput = {
@@ -7940,6 +8198,9 @@ export type SchoolUncheckedUpdateWithoutOutgoingStudentTransfersInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUpsertWithoutIncomingStudentTransfersInput = {
@@ -8037,6 +8298,9 @@ export type SchoolUpdateWithoutIncomingStudentTransfersInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutIncomingStudentTransfersInput = {
@@ -8123,6 +8387,9 @@ export type SchoolUncheckedUpdateWithoutIncomingStudentTransfersInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutTeacherProfilesInput = {
@@ -8209,6 +8476,9 @@ export type SchoolCreateWithoutTeacherProfilesInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutTeacherProfilesInput = {
@@ -8295,6 +8565,9 @@ export type SchoolUncheckedCreateWithoutTeacherProfilesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutTeacherProfilesInput = {
@@ -8397,6 +8670,9 @@ export type SchoolUpdateWithoutTeacherProfilesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutTeacherProfilesInput = {
@@ -8483,6 +8759,9 @@ export type SchoolUncheckedUpdateWithoutTeacherProfilesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutStaffProfilesInput = {
@@ -8569,6 +8848,9 @@ export type SchoolCreateWithoutStaffProfilesInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutStaffProfilesInput = {
@@ -8655,6 +8937,9 @@ export type SchoolUncheckedCreateWithoutStaffProfilesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutStaffProfilesInput = {
@@ -8757,6 +9042,9 @@ export type SchoolUpdateWithoutStaffProfilesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutStaffProfilesInput = {
@@ -8843,6 +9131,9 @@ export type SchoolUncheckedUpdateWithoutStaffProfilesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutGuardianProfilesInput = {
@@ -8929,6 +9220,9 @@ export type SchoolCreateWithoutGuardianProfilesInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutGuardianProfilesInput = {
@@ -9015,6 +9309,9 @@ export type SchoolUncheckedCreateWithoutGuardianProfilesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutGuardianProfilesInput = {
@@ -9117,6 +9414,9 @@ export type SchoolUpdateWithoutGuardianProfilesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutGuardianProfilesInput = {
@@ -9203,6 +9503,9 @@ export type SchoolUncheckedUpdateWithoutGuardianProfilesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutExaminationsInput = {
@@ -9289,6 +9592,9 @@ export type SchoolCreateWithoutExaminationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutExaminationsInput = {
@@ -9375,6 +9681,9 @@ export type SchoolUncheckedCreateWithoutExaminationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutExaminationsInput = {
@@ -9477,6 +9786,9 @@ export type SchoolUpdateWithoutExaminationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutExaminationsInput = {
@@ -9563,6 +9875,9 @@ export type SchoolUncheckedUpdateWithoutExaminationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutExaminationTypeConfigurationsInput = {
@@ -9649,6 +9964,9 @@ export type SchoolCreateWithoutExaminationTypeConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutExaminationTypeConfigurationsInput = {
@@ -9735,6 +10053,9 @@ export type SchoolUncheckedCreateWithoutExaminationTypeConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutExaminationTypeConfigurationsInput = {
@@ -9837,6 +10158,9 @@ export type SchoolUpdateWithoutExaminationTypeConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutExaminationTypeConfigurationsInput = {
@@ -9923,6 +10247,9 @@ export type SchoolUncheckedUpdateWithoutExaminationTypeConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutQuizzesInput = {
@@ -10009,6 +10336,9 @@ export type SchoolCreateWithoutQuizzesInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutQuizzesInput = {
@@ -10095,6 +10425,9 @@ export type SchoolUncheckedCreateWithoutQuizzesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutQuizzesInput = {
@@ -10197,6 +10530,9 @@ export type SchoolUpdateWithoutQuizzesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutQuizzesInput = {
@@ -10283,6 +10619,9 @@ export type SchoolUncheckedUpdateWithoutQuizzesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAssignmentsInput = {
@@ -10369,6 +10708,9 @@ export type SchoolCreateWithoutAssignmentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAssignmentsInput = {
@@ -10455,6 +10797,9 @@ export type SchoolUncheckedCreateWithoutAssignmentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAssignmentsInput = {
@@ -10557,6 +10902,9 @@ export type SchoolUpdateWithoutAssignmentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAssignmentsInput = {
@@ -10643,6 +10991,9 @@ export type SchoolUncheckedUpdateWithoutAssignmentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutExaminationGradingConfigurationsInput = {
@@ -10729,6 +11080,9 @@ export type SchoolCreateWithoutExaminationGradingConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutExaminationGradingConfigurationsInput = {
@@ -10815,6 +11169,9 @@ export type SchoolUncheckedCreateWithoutExaminationGradingConfigurationsInput = 
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutExaminationGradingConfigurationsInput = {
@@ -10917,6 +11274,9 @@ export type SchoolUpdateWithoutExaminationGradingConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutExaminationGradingConfigurationsInput = {
@@ -11003,6 +11363,9 @@ export type SchoolUncheckedUpdateWithoutExaminationGradingConfigurationsInput = 
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutExaminationHistoryInput = {
@@ -11089,6 +11452,9 @@ export type SchoolCreateWithoutExaminationHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutExaminationHistoryInput = {
@@ -11175,6 +11541,9 @@ export type SchoolUncheckedCreateWithoutExaminationHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutExaminationHistoryInput = {
@@ -11277,6 +11646,9 @@ export type SchoolUpdateWithoutExaminationHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutExaminationHistoryInput = {
@@ -11363,6 +11735,9 @@ export type SchoolUncheckedUpdateWithoutExaminationHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutMarkRecordsInput = {
@@ -11449,6 +11824,9 @@ export type SchoolCreateWithoutMarkRecordsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutMarkRecordsInput = {
@@ -11535,6 +11913,9 @@ export type SchoolUncheckedCreateWithoutMarkRecordsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutMarkRecordsInput = {
@@ -11637,6 +12018,9 @@ export type SchoolUpdateWithoutMarkRecordsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutMarkRecordsInput = {
@@ -11723,6 +12107,9 @@ export type SchoolUncheckedUpdateWithoutMarkRecordsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutMarkCorrectionsInput = {
@@ -11809,6 +12196,9 @@ export type SchoolCreateWithoutMarkCorrectionsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutMarkCorrectionsInput = {
@@ -11895,6 +12285,9 @@ export type SchoolUncheckedCreateWithoutMarkCorrectionsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutMarkCorrectionsInput = {
@@ -11997,6 +12390,9 @@ export type SchoolUpdateWithoutMarkCorrectionsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutMarkCorrectionsInput = {
@@ -12083,6 +12479,9 @@ export type SchoolUncheckedUpdateWithoutMarkCorrectionsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAcademicGradingConfigurationsInput = {
@@ -12169,6 +12568,9 @@ export type SchoolCreateWithoutAcademicGradingConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAcademicGradingConfigurationsInput = {
@@ -12255,6 +12657,9 @@ export type SchoolUncheckedCreateWithoutAcademicGradingConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAcademicGradingConfigurationsInput = {
@@ -12357,6 +12762,9 @@ export type SchoolUpdateWithoutAcademicGradingConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAcademicGradingConfigurationsInput = {
@@ -12443,6 +12851,9 @@ export type SchoolUncheckedUpdateWithoutAcademicGradingConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutSubjectGradeResultsInput = {
@@ -12529,6 +12940,9 @@ export type SchoolCreateWithoutSubjectGradeResultsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutSubjectGradeResultsInput = {
@@ -12615,6 +13029,9 @@ export type SchoolUncheckedCreateWithoutSubjectGradeResultsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutSubjectGradeResultsInput = {
@@ -12717,6 +13134,9 @@ export type SchoolUpdateWithoutSubjectGradeResultsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutSubjectGradeResultsInput = {
@@ -12803,6 +13223,9 @@ export type SchoolUncheckedUpdateWithoutSubjectGradeResultsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutSemesterAcademicAveragesInput = {
@@ -12889,6 +13312,9 @@ export type SchoolCreateWithoutSemesterAcademicAveragesInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutSemesterAcademicAveragesInput = {
@@ -12975,6 +13401,9 @@ export type SchoolUncheckedCreateWithoutSemesterAcademicAveragesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutSemesterAcademicAveragesInput = {
@@ -13077,6 +13506,9 @@ export type SchoolUpdateWithoutSemesterAcademicAveragesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutSemesterAcademicAveragesInput = {
@@ -13163,6 +13595,9 @@ export type SchoolUncheckedUpdateWithoutSemesterAcademicAveragesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAnnualAcademicAveragesInput = {
@@ -13249,6 +13684,9 @@ export type SchoolCreateWithoutAnnualAcademicAveragesInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAnnualAcademicAveragesInput = {
@@ -13335,6 +13773,9 @@ export type SchoolUncheckedCreateWithoutAnnualAcademicAveragesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAnnualAcademicAveragesInput = {
@@ -13437,6 +13878,9 @@ export type SchoolUpdateWithoutAnnualAcademicAveragesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAnnualAcademicAveragesInput = {
@@ -13523,6 +13967,9 @@ export type SchoolUncheckedUpdateWithoutAnnualAcademicAveragesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAcademicSubjectWeightsInput = {
@@ -13609,6 +14056,9 @@ export type SchoolCreateWithoutAcademicSubjectWeightsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAcademicSubjectWeightsInput = {
@@ -13695,6 +14145,9 @@ export type SchoolUncheckedCreateWithoutAcademicSubjectWeightsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAcademicSubjectWeightsInput = {
@@ -13797,6 +14250,9 @@ export type SchoolUpdateWithoutAcademicSubjectWeightsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAcademicSubjectWeightsInput = {
@@ -13883,6 +14339,9 @@ export type SchoolUncheckedUpdateWithoutAcademicSubjectWeightsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAcademicSemesterWeightsInput = {
@@ -13969,6 +14428,9 @@ export type SchoolCreateWithoutAcademicSemesterWeightsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAcademicSemesterWeightsInput = {
@@ -14055,6 +14517,9 @@ export type SchoolUncheckedCreateWithoutAcademicSemesterWeightsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAcademicSemesterWeightsInput = {
@@ -14157,6 +14622,9 @@ export type SchoolUpdateWithoutAcademicSemesterWeightsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAcademicSemesterWeightsInput = {
@@ -14243,6 +14711,9 @@ export type SchoolUncheckedUpdateWithoutAcademicSemesterWeightsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAcademicPerformanceSummariesInput = {
@@ -14329,6 +14800,9 @@ export type SchoolCreateWithoutAcademicPerformanceSummariesInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAcademicPerformanceSummariesInput = {
@@ -14415,6 +14889,9 @@ export type SchoolUncheckedCreateWithoutAcademicPerformanceSummariesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAcademicPerformanceSummariesInput = {
@@ -14517,6 +14994,9 @@ export type SchoolUpdateWithoutAcademicPerformanceSummariesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAcademicPerformanceSummariesInput = {
@@ -14603,6 +15083,9 @@ export type SchoolUncheckedUpdateWithoutAcademicPerformanceSummariesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAcademicRankingConfigurationsInput = {
@@ -14689,6 +15172,9 @@ export type SchoolCreateWithoutAcademicRankingConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAcademicRankingConfigurationsInput = {
@@ -14775,6 +15261,9 @@ export type SchoolUncheckedCreateWithoutAcademicRankingConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAcademicRankingConfigurationsInput = {
@@ -14877,6 +15366,9 @@ export type SchoolUpdateWithoutAcademicRankingConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAcademicRankingConfigurationsInput = {
@@ -14963,6 +15455,9 @@ export type SchoolUncheckedUpdateWithoutAcademicRankingConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAcademicStudentRankingsInput = {
@@ -15049,6 +15544,9 @@ export type SchoolCreateWithoutAcademicStudentRankingsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAcademicStudentRankingsInput = {
@@ -15135,6 +15633,9 @@ export type SchoolUncheckedCreateWithoutAcademicStudentRankingsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAcademicStudentRankingsInput = {
@@ -15237,6 +15738,9 @@ export type SchoolUpdateWithoutAcademicStudentRankingsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAcademicStudentRankingsInput = {
@@ -15323,6 +15827,9 @@ export type SchoolUncheckedUpdateWithoutAcademicStudentRankingsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAcademicPerformanceHistoryInput = {
@@ -15409,6 +15916,9 @@ export type SchoolCreateWithoutAcademicPerformanceHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAcademicPerformanceHistoryInput = {
@@ -15495,6 +16005,9 @@ export type SchoolUncheckedCreateWithoutAcademicPerformanceHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAcademicPerformanceHistoryInput = {
@@ -15597,6 +16110,9 @@ export type SchoolUpdateWithoutAcademicPerformanceHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAcademicPerformanceHistoryInput = {
@@ -15683,6 +16199,9 @@ export type SchoolUncheckedUpdateWithoutAcademicPerformanceHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutReportCardsInput = {
@@ -15769,6 +16288,9 @@ export type SchoolCreateWithoutReportCardsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutReportCardsInput = {
@@ -15855,6 +16377,9 @@ export type SchoolUncheckedCreateWithoutReportCardsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutReportCardsInput = {
@@ -15957,6 +16482,9 @@ export type SchoolUpdateWithoutReportCardsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutReportCardsInput = {
@@ -16043,6 +16571,9 @@ export type SchoolUncheckedUpdateWithoutReportCardsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutReportCardSubjectsInput = {
@@ -16129,6 +16660,9 @@ export type SchoolCreateWithoutReportCardSubjectsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutReportCardSubjectsInput = {
@@ -16215,6 +16749,9 @@ export type SchoolUncheckedCreateWithoutReportCardSubjectsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutReportCardSubjectsInput = {
@@ -16317,6 +16854,9 @@ export type SchoolUpdateWithoutReportCardSubjectsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutReportCardSubjectsInput = {
@@ -16403,6 +16943,9 @@ export type SchoolUncheckedUpdateWithoutReportCardSubjectsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutReportCardHistoryInput = {
@@ -16489,6 +17032,9 @@ export type SchoolCreateWithoutReportCardHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutReportCardHistoryInput = {
@@ -16575,6 +17121,9 @@ export type SchoolUncheckedCreateWithoutReportCardHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutReportCardHistoryInput = {
@@ -16677,6 +17226,9 @@ export type SchoolUpdateWithoutReportCardHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutReportCardHistoryInput = {
@@ -16763,6 +17315,9 @@ export type SchoolUncheckedUpdateWithoutReportCardHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutStudentAcademicTranscriptsInput = {
@@ -16849,6 +17404,9 @@ export type SchoolCreateWithoutStudentAcademicTranscriptsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutStudentAcademicTranscriptsInput = {
@@ -16935,6 +17493,9 @@ export type SchoolUncheckedCreateWithoutStudentAcademicTranscriptsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutStudentAcademicTranscriptsInput = {
@@ -17037,6 +17598,9 @@ export type SchoolUpdateWithoutStudentAcademicTranscriptsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutStudentAcademicTranscriptsInput = {
@@ -17123,6 +17687,9 @@ export type SchoolUncheckedUpdateWithoutStudentAcademicTranscriptsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAcademicTranscriptEntriesInput = {
@@ -17209,6 +17776,9 @@ export type SchoolCreateWithoutAcademicTranscriptEntriesInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAcademicTranscriptEntriesInput = {
@@ -17295,6 +17865,9 @@ export type SchoolUncheckedCreateWithoutAcademicTranscriptEntriesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAcademicTranscriptEntriesInput = {
@@ -17397,6 +17970,9 @@ export type SchoolUpdateWithoutAcademicTranscriptEntriesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAcademicTranscriptEntriesInput = {
@@ -17483,6 +18059,9 @@ export type SchoolUncheckedUpdateWithoutAcademicTranscriptEntriesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAcademicTranscriptHistoryInput = {
@@ -17569,6 +18148,9 @@ export type SchoolCreateWithoutAcademicTranscriptHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAcademicTranscriptHistoryInput = {
@@ -17655,6 +18237,9 @@ export type SchoolUncheckedCreateWithoutAcademicTranscriptHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAcademicTranscriptHistoryInput = {
@@ -17757,6 +18342,9 @@ export type SchoolUpdateWithoutAcademicTranscriptHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAcademicTranscriptHistoryInput = {
@@ -17843,6 +18431,9 @@ export type SchoolUncheckedUpdateWithoutAcademicTranscriptHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAttendanceReportsInput = {
@@ -17929,6 +18520,9 @@ export type SchoolCreateWithoutAttendanceReportsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAttendanceReportsInput = {
@@ -18015,6 +18609,9 @@ export type SchoolUncheckedCreateWithoutAttendanceReportsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAttendanceReportsInput = {
@@ -18117,6 +18714,9 @@ export type SchoolUpdateWithoutAttendanceReportsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAttendanceReportsInput = {
@@ -18203,6 +18803,9 @@ export type SchoolUncheckedUpdateWithoutAttendanceReportsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutExaminationReportsInput = {
@@ -18289,6 +18892,9 @@ export type SchoolCreateWithoutExaminationReportsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutExaminationReportsInput = {
@@ -18375,6 +18981,9 @@ export type SchoolUncheckedCreateWithoutExaminationReportsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutExaminationReportsInput = {
@@ -18477,6 +19086,9 @@ export type SchoolUpdateWithoutExaminationReportsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutExaminationReportsInput = {
@@ -18563,6 +19175,9 @@ export type SchoolUncheckedUpdateWithoutExaminationReportsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutStudentAccountLinksInput = {
@@ -18649,6 +19264,9 @@ export type SchoolCreateWithoutStudentAccountLinksInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutStudentAccountLinksInput = {
@@ -18735,6 +19353,9 @@ export type SchoolUncheckedCreateWithoutStudentAccountLinksInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutStudentAccountLinksInput = {
@@ -18837,6 +19458,9 @@ export type SchoolUpdateWithoutStudentAccountLinksInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutStudentAccountLinksInput = {
@@ -18923,6 +19547,9 @@ export type SchoolUncheckedUpdateWithoutStudentAccountLinksInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutPromotionConfigurationsInput = {
@@ -19009,6 +19636,9 @@ export type SchoolCreateWithoutPromotionConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutPromotionConfigurationsInput = {
@@ -19095,6 +19725,9 @@ export type SchoolUncheckedCreateWithoutPromotionConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutPromotionConfigurationsInput = {
@@ -19197,6 +19830,9 @@ export type SchoolUpdateWithoutPromotionConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutPromotionConfigurationsInput = {
@@ -19283,6 +19919,9 @@ export type SchoolUncheckedUpdateWithoutPromotionConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutPromotionGradeRulesInput = {
@@ -19369,6 +20008,9 @@ export type SchoolCreateWithoutPromotionGradeRulesInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutPromotionGradeRulesInput = {
@@ -19455,6 +20097,9 @@ export type SchoolUncheckedCreateWithoutPromotionGradeRulesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutPromotionGradeRulesInput = {
@@ -19557,6 +20202,9 @@ export type SchoolUpdateWithoutPromotionGradeRulesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutPromotionGradeRulesInput = {
@@ -19643,6 +20291,9 @@ export type SchoolUncheckedUpdateWithoutPromotionGradeRulesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutPromotionEligibilityAssessmentsInput = {
@@ -19729,6 +20380,9 @@ export type SchoolCreateWithoutPromotionEligibilityAssessmentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutPromotionEligibilityAssessmentsInput = {
@@ -19815,6 +20469,9 @@ export type SchoolUncheckedCreateWithoutPromotionEligibilityAssessmentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutPromotionEligibilityAssessmentsInput = {
@@ -19917,6 +20574,9 @@ export type SchoolUpdateWithoutPromotionEligibilityAssessmentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutPromotionEligibilityAssessmentsInput = {
@@ -20003,6 +20663,9 @@ export type SchoolUncheckedUpdateWithoutPromotionEligibilityAssessmentsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutPromotionDecisionsInput = {
@@ -20089,6 +20752,9 @@ export type SchoolCreateWithoutPromotionDecisionsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutPromotionDecisionsInput = {
@@ -20175,6 +20841,9 @@ export type SchoolUncheckedCreateWithoutPromotionDecisionsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutPromotionDecisionsInput = {
@@ -20277,6 +20946,9 @@ export type SchoolUpdateWithoutPromotionDecisionsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutPromotionDecisionsInput = {
@@ -20363,6 +21035,9 @@ export type SchoolUncheckedUpdateWithoutPromotionDecisionsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutGradeProgressionRulesInput = {
@@ -20449,6 +21124,9 @@ export type SchoolCreateWithoutGradeProgressionRulesInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutGradeProgressionRulesInput = {
@@ -20535,6 +21213,9 @@ export type SchoolUncheckedCreateWithoutGradeProgressionRulesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutGradeProgressionRulesInput = {
@@ -20637,6 +21318,9 @@ export type SchoolUpdateWithoutGradeProgressionRulesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutGradeProgressionRulesInput = {
@@ -20723,6 +21407,9 @@ export type SchoolUncheckedUpdateWithoutGradeProgressionRulesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutGraduationConfigurationsInput = {
@@ -20809,6 +21496,9 @@ export type SchoolCreateWithoutGraduationConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutGraduationConfigurationsInput = {
@@ -20895,6 +21585,9 @@ export type SchoolUncheckedCreateWithoutGraduationConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutGraduationConfigurationsInput = {
@@ -20997,6 +21690,9 @@ export type SchoolUpdateWithoutGraduationConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutGraduationConfigurationsInput = {
@@ -21083,6 +21779,9 @@ export type SchoolUncheckedUpdateWithoutGraduationConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutGraduationCandidatesInput = {
@@ -21169,6 +21868,9 @@ export type SchoolCreateWithoutGraduationCandidatesInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutGraduationCandidatesInput = {
@@ -21255,6 +21957,9 @@ export type SchoolUncheckedCreateWithoutGraduationCandidatesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutGraduationCandidatesInput = {
@@ -21357,6 +22062,9 @@ export type SchoolUpdateWithoutGraduationCandidatesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutGraduationCandidatesInput = {
@@ -21443,6 +22151,9 @@ export type SchoolUncheckedUpdateWithoutGraduationCandidatesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutGraduationRecordsInput = {
@@ -21529,6 +22240,9 @@ export type SchoolCreateWithoutGraduationRecordsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutGraduationRecordsInput = {
@@ -21615,6 +22329,9 @@ export type SchoolUncheckedCreateWithoutGraduationRecordsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutGraduationRecordsInput = {
@@ -21717,6 +22434,9 @@ export type SchoolUpdateWithoutGraduationRecordsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutGraduationRecordsInput = {
@@ -21803,6 +22523,9 @@ export type SchoolUncheckedUpdateWithoutGraduationRecordsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAcademicProgressionHistoryInput = {
@@ -21889,6 +22612,9 @@ export type SchoolCreateWithoutAcademicProgressionHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAcademicProgressionHistoryInput = {
@@ -21975,6 +22701,9 @@ export type SchoolUncheckedCreateWithoutAcademicProgressionHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAcademicProgressionHistoryInput = {
@@ -22077,6 +22806,9 @@ export type SchoolUpdateWithoutAcademicProgressionHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAcademicProgressionHistoryInput = {
@@ -22163,6 +22895,9 @@ export type SchoolUncheckedUpdateWithoutAcademicProgressionHistoryInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutTimetableConfigurationsInput = {
@@ -22249,6 +22984,9 @@ export type SchoolCreateWithoutTimetableConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutTimetableConfigurationsInput = {
@@ -22335,6 +23073,9 @@ export type SchoolUncheckedCreateWithoutTimetableConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutTimetableConfigurationsInput = {
@@ -22437,6 +23178,9 @@ export type SchoolUpdateWithoutTimetableConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutTimetableConfigurationsInput = {
@@ -22523,6 +23267,9 @@ export type SchoolUncheckedUpdateWithoutTimetableConfigurationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutTimetablesInput = {
@@ -22609,6 +23356,9 @@ export type SchoolCreateWithoutTimetablesInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutTimetablesInput = {
@@ -22695,6 +23445,9 @@ export type SchoolUncheckedCreateWithoutTimetablesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutTimetablesInput = {
@@ -22797,6 +23550,9 @@ export type SchoolUpdateWithoutTimetablesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutTimetablesInput = {
@@ -22883,6 +23639,9 @@ export type SchoolUncheckedUpdateWithoutTimetablesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutTimetableEntriesInput = {
@@ -22969,6 +23728,9 @@ export type SchoolCreateWithoutTimetableEntriesInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutTimetableEntriesInput = {
@@ -23055,6 +23817,9 @@ export type SchoolUncheckedCreateWithoutTimetableEntriesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutTimetableEntriesInput = {
@@ -23157,6 +23922,9 @@ export type SchoolUpdateWithoutTimetableEntriesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutTimetableEntriesInput = {
@@ -23243,6 +24011,9 @@ export type SchoolUncheckedUpdateWithoutTimetableEntriesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutSubjectSchedulingRequirementsInput = {
@@ -23329,6 +24100,9 @@ export type SchoolCreateWithoutSubjectSchedulingRequirementsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutSubjectSchedulingRequirementsInput = {
@@ -23415,6 +24189,9 @@ export type SchoolUncheckedCreateWithoutSubjectSchedulingRequirementsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutSubjectSchedulingRequirementsInput = {
@@ -23517,6 +24294,9 @@ export type SchoolUpdateWithoutSubjectSchedulingRequirementsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutSubjectSchedulingRequirementsInput = {
@@ -23603,6 +24383,9 @@ export type SchoolUncheckedUpdateWithoutSubjectSchedulingRequirementsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutSchoolHolidaysInput = {
@@ -23689,6 +24472,9 @@ export type SchoolCreateWithoutSchoolHolidaysInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutSchoolHolidaysInput = {
@@ -23775,6 +24561,9 @@ export type SchoolUncheckedCreateWithoutSchoolHolidaysInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutSchoolHolidaysInput = {
@@ -23877,6 +24666,9 @@ export type SchoolUpdateWithoutSchoolHolidaysInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutSchoolHolidaysInput = {
@@ -23963,6 +24755,9 @@ export type SchoolUncheckedUpdateWithoutSchoolHolidaysInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutNotificationsInput = {
@@ -24049,6 +24844,9 @@ export type SchoolCreateWithoutNotificationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutNotificationsInput = {
@@ -24135,6 +24933,9 @@ export type SchoolUncheckedCreateWithoutNotificationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutNotificationsInput = {
@@ -24237,6 +25038,9 @@ export type SchoolUpdateWithoutNotificationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutNotificationsInput = {
@@ -24323,6 +25127,9 @@ export type SchoolUncheckedUpdateWithoutNotificationsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutNotificationPreferencesInput = {
@@ -24409,6 +25216,9 @@ export type SchoolCreateWithoutNotificationPreferencesInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutNotificationPreferencesInput = {
@@ -24495,6 +25305,9 @@ export type SchoolUncheckedCreateWithoutNotificationPreferencesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutNotificationPreferencesInput = {
@@ -24597,6 +25410,9 @@ export type SchoolUpdateWithoutNotificationPreferencesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutNotificationPreferencesInput = {
@@ -24683,6 +25499,9 @@ export type SchoolUncheckedUpdateWithoutNotificationPreferencesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutNotificationDeliveriesInput = {
@@ -24769,6 +25588,9 @@ export type SchoolCreateWithoutNotificationDeliveriesInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutNotificationDeliveriesInput = {
@@ -24855,6 +25677,9 @@ export type SchoolUncheckedCreateWithoutNotificationDeliveriesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutNotificationDeliveriesInput = {
@@ -24957,6 +25782,9 @@ export type SchoolUpdateWithoutNotificationDeliveriesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutNotificationDeliveriesInput = {
@@ -25043,6 +25871,9 @@ export type SchoolUncheckedUpdateWithoutNotificationDeliveriesInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutSchoolAnnouncementsInput = {
@@ -25129,6 +25960,9 @@ export type SchoolCreateWithoutSchoolAnnouncementsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutSchoolAnnouncementsInput = {
@@ -25215,6 +26049,9 @@ export type SchoolUncheckedCreateWithoutSchoolAnnouncementsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutSchoolAnnouncementsInput = {
@@ -25317,6 +26154,9 @@ export type SchoolUpdateWithoutSchoolAnnouncementsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutSchoolAnnouncementsInput = {
@@ -25403,6 +26243,9 @@ export type SchoolUncheckedUpdateWithoutSchoolAnnouncementsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutClassAnnouncementsInput = {
@@ -25489,6 +26332,9 @@ export type SchoolCreateWithoutClassAnnouncementsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutClassAnnouncementsInput = {
@@ -25575,6 +26421,9 @@ export type SchoolUncheckedCreateWithoutClassAnnouncementsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutClassAnnouncementsInput = {
@@ -25677,6 +26526,9 @@ export type SchoolUpdateWithoutClassAnnouncementsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutClassAnnouncementsInput = {
@@ -25763,6 +26615,9 @@ export type SchoolUncheckedUpdateWithoutClassAnnouncementsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutTeacherAnnouncementsInput = {
@@ -25849,6 +26704,9 @@ export type SchoolCreateWithoutTeacherAnnouncementsInput = {
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutTeacherAnnouncementsInput = {
@@ -25935,6 +26793,9 @@ export type SchoolUncheckedCreateWithoutTeacherAnnouncementsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutTeacherAnnouncementsInput = {
@@ -26037,6 +26898,9 @@ export type SchoolUpdateWithoutTeacherAnnouncementsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutTeacherAnnouncementsInput = {
@@ -26123,6 +26987,9 @@ export type SchoolUncheckedUpdateWithoutTeacherAnnouncementsInput = {
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAnnouncementTargetsInput = {
@@ -26209,6 +27076,9 @@ export type SchoolCreateWithoutAnnouncementTargetsInput = {
   teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAnnouncementTargetsInput = {
@@ -26295,6 +27165,9 @@ export type SchoolUncheckedCreateWithoutAnnouncementTargetsInput = {
   teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAnnouncementTargetsInput = {
@@ -26397,6 +27270,9 @@ export type SchoolUpdateWithoutAnnouncementTargetsInput = {
   teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAnnouncementTargetsInput = {
@@ -26483,6 +27359,9 @@ export type SchoolUncheckedUpdateWithoutAnnouncementTargetsInput = {
   teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAnnouncementAttachmentsInput = {
@@ -26569,6 +27448,9 @@ export type SchoolCreateWithoutAnnouncementAttachmentsInput = {
   teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSchoolInput
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAnnouncementAttachmentsInput = {
@@ -26655,6 +27537,9 @@ export type SchoolUncheckedCreateWithoutAnnouncementAttachmentsInput = {
   teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSchoolInput
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAnnouncementAttachmentsInput = {
@@ -26757,6 +27642,9 @@ export type SchoolUpdateWithoutAnnouncementAttachmentsInput = {
   teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSchoolNestedInput
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAnnouncementAttachmentsInput = {
@@ -26843,6 +27731,9 @@ export type SchoolUncheckedUpdateWithoutAnnouncementAttachmentsInput = {
   teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSchoolNestedInput
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolCreateWithoutAnnouncementPublicationHistoryInput = {
@@ -26929,6 +27820,9 @@ export type SchoolCreateWithoutAnnouncementPublicationHistoryInput = {
   teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSchoolInput
   announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolUncheckedCreateWithoutAnnouncementPublicationHistoryInput = {
@@ -27015,6 +27909,9 @@ export type SchoolUncheckedCreateWithoutAnnouncementPublicationHistoryInput = {
   teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSchoolInput
   announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
 }
 
 export type SchoolCreateOrConnectWithoutAnnouncementPublicationHistoryInput = {
@@ -27117,6 +28014,9 @@ export type SchoolUpdateWithoutAnnouncementPublicationHistoryInput = {
   teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSchoolNestedInput
   announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
 }
 
 export type SchoolUncheckedUpdateWithoutAnnouncementPublicationHistoryInput = {
@@ -27203,6 +28103,1125 @@ export type SchoolUncheckedUpdateWithoutAnnouncementPublicationHistoryInput = {
   teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSchoolNestedInput
   announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
   announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutStudentDocumentsInput = {
+  id?: string
+  name: string
+  schoolCode: string
+  schoolType: $Enums.SchoolType
+  region?: string | null
+  zone?: string | null
+  woreda?: string | null
+  city?: string | null
+  address?: string | null
+  phone?: string | null
+  email?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  memberships?: Prisma.UserSchoolMembershipCreateNestedManyWithoutSchoolInput
+  configuration?: Prisma.SchoolConfigurationCreateNestedOneWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  semesters?: Prisma.SemesterCreateNestedManyWithoutSchoolInput
+  grades?: Prisma.GradeCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSchoolInput
+  gradeSubjectAssignments?: Prisma.GradeSubjectCreateNestedManyWithoutSchoolInput
+  academicConfiguration?: Prisma.AcademicConfigurationCreateNestedOneWithoutSchoolInput
+  gradingSystems?: Prisma.GradingSystemCreateNestedManyWithoutSchoolInput
+  academicCalendarEvents?: Prisma.AcademicCalendarEventCreateNestedManyWithoutSchoolInput
+  admissionApplications?: Prisma.AdmissionApplicationCreateNestedManyWithoutSchoolInput
+  studentIdSequences?: Prisma.StudentIdSequenceCreateNestedManyWithoutSchoolInput
+  academicEnrollments?: Prisma.AcademicEnrollmentCreateNestedManyWithoutSchoolInput
+  outgoingStudentTransfers?: Prisma.StudentTransferCreateNestedManyWithoutSourceSchoolInput
+  incomingStudentTransfers?: Prisma.StudentTransferCreateNestedManyWithoutDestinationSchoolInput
+  teacherProfiles?: Prisma.TeacherProfileCreateNestedManyWithoutSchoolInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutSchoolInput
+  guardianProfiles?: Prisma.GuardianProfileCreateNestedManyWithoutSchoolInput
+  examinations?: Prisma.ExaminationCreateNestedManyWithoutSchoolInput
+  examinationTypeConfigurations?: Prisma.ExaminationTypeConfigurationCreateNestedManyWithoutSchoolInput
+  quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
+  assignments?: Prisma.AssignmentCreateNestedManyWithoutSchoolInput
+  examinationGradingConfigurations?: Prisma.ExaminationGradingConfigurationCreateNestedManyWithoutSchoolInput
+  examinationHistory?: Prisma.ExaminationHistoryCreateNestedManyWithoutSchoolInput
+  markRecords?: Prisma.MarkRecordCreateNestedManyWithoutSchoolInput
+  markCorrections?: Prisma.MarkCorrectionCreateNestedManyWithoutSchoolInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationCreateNestedManyWithoutSchoolInput
+  subjectGradeResults?: Prisma.SubjectGradeResultCreateNestedManyWithoutSchoolInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageCreateNestedManyWithoutSchoolInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageCreateNestedManyWithoutSchoolInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightCreateNestedManyWithoutSchoolInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightCreateNestedManyWithoutSchoolInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryCreateNestedManyWithoutSchoolInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationCreateNestedManyWithoutSchoolInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingCreateNestedManyWithoutSchoolInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryCreateNestedManyWithoutSchoolInput
+  reportCards?: Prisma.ReportCardCreateNestedManyWithoutSchoolInput
+  reportCardSubjects?: Prisma.ReportCardSubjectCreateNestedManyWithoutSchoolInput
+  reportCardHistory?: Prisma.ReportCardHistoryCreateNestedManyWithoutSchoolInput
+  studentAcademicTranscripts?: Prisma.StudentAcademicTranscriptCreateNestedManyWithoutSchoolInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryCreateNestedManyWithoutSchoolInput
+  academicTranscriptHistory?: Prisma.AcademicTranscriptHistoryCreateNestedManyWithoutSchoolInput
+  attendanceReports?: Prisma.AttendanceReportCreateNestedManyWithoutSchoolInput
+  examinationReports?: Prisma.ExaminationReportCreateNestedManyWithoutSchoolInput
+  studentAccountLinks?: Prisma.StudentAccountLinkCreateNestedManyWithoutSchoolInput
+  promotionConfigurations?: Prisma.PromotionConfigurationCreateNestedManyWithoutSchoolInput
+  promotionGradeRules?: Prisma.PromotionGradeRuleCreateNestedManyWithoutSchoolInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentCreateNestedManyWithoutSchoolInput
+  promotionDecisions?: Prisma.PromotionDecisionCreateNestedManyWithoutSchoolInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleCreateNestedManyWithoutSchoolInput
+  graduationConfigurations?: Prisma.GraduationConfigurationCreateNestedManyWithoutSchoolInput
+  graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutSchoolInput
+  graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutSchoolInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutSchoolInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationCreateNestedManyWithoutSchoolInput
+  timetables?: Prisma.TimetableCreateNestedManyWithoutSchoolInput
+  timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutSchoolInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutSchoolInput
+  schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutSchoolInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutSchoolInput
+  notificationDeliveries?: Prisma.NotificationDeliveryCreateNestedManyWithoutSchoolInput
+  schoolAnnouncements?: Prisma.SchoolAnnouncementCreateNestedManyWithoutSchoolInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSchoolInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSchoolInput
+  announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
+  announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
+  announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
+}
+
+export type SchoolUncheckedCreateWithoutStudentDocumentsInput = {
+  id?: string
+  name: string
+  schoolCode: string
+  schoolType: $Enums.SchoolType
+  region?: string | null
+  zone?: string | null
+  woreda?: string | null
+  city?: string | null
+  address?: string | null
+  phone?: string | null
+  email?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  memberships?: Prisma.UserSchoolMembershipUncheckedCreateNestedManyWithoutSchoolInput
+  configuration?: Prisma.SchoolConfigurationUncheckedCreateNestedOneWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  semesters?: Prisma.SemesterUncheckedCreateNestedManyWithoutSchoolInput
+  grades?: Prisma.GradeUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSchoolInput
+  gradeSubjectAssignments?: Prisma.GradeSubjectUncheckedCreateNestedManyWithoutSchoolInput
+  academicConfiguration?: Prisma.AcademicConfigurationUncheckedCreateNestedOneWithoutSchoolInput
+  gradingSystems?: Prisma.GradingSystemUncheckedCreateNestedManyWithoutSchoolInput
+  academicCalendarEvents?: Prisma.AcademicCalendarEventUncheckedCreateNestedManyWithoutSchoolInput
+  admissionApplications?: Prisma.AdmissionApplicationUncheckedCreateNestedManyWithoutSchoolInput
+  studentIdSequences?: Prisma.StudentIdSequenceUncheckedCreateNestedManyWithoutSchoolInput
+  academicEnrollments?: Prisma.AcademicEnrollmentUncheckedCreateNestedManyWithoutSchoolInput
+  outgoingStudentTransfers?: Prisma.StudentTransferUncheckedCreateNestedManyWithoutSourceSchoolInput
+  incomingStudentTransfers?: Prisma.StudentTransferUncheckedCreateNestedManyWithoutDestinationSchoolInput
+  teacherProfiles?: Prisma.TeacherProfileUncheckedCreateNestedManyWithoutSchoolInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutSchoolInput
+  guardianProfiles?: Prisma.GuardianProfileUncheckedCreateNestedManyWithoutSchoolInput
+  examinations?: Prisma.ExaminationUncheckedCreateNestedManyWithoutSchoolInput
+  examinationTypeConfigurations?: Prisma.ExaminationTypeConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
+  assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutSchoolInput
+  examinationGradingConfigurations?: Prisma.ExaminationGradingConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  examinationHistory?: Prisma.ExaminationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  markRecords?: Prisma.MarkRecordUncheckedCreateNestedManyWithoutSchoolInput
+  markCorrections?: Prisma.MarkCorrectionUncheckedCreateNestedManyWithoutSchoolInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  subjectGradeResults?: Prisma.SubjectGradeResultUncheckedCreateNestedManyWithoutSchoolInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageUncheckedCreateNestedManyWithoutSchoolInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageUncheckedCreateNestedManyWithoutSchoolInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightUncheckedCreateNestedManyWithoutSchoolInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightUncheckedCreateNestedManyWithoutSchoolInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryUncheckedCreateNestedManyWithoutSchoolInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUncheckedCreateNestedManyWithoutSchoolInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  reportCards?: Prisma.ReportCardUncheckedCreateNestedManyWithoutSchoolInput
+  reportCardSubjects?: Prisma.ReportCardSubjectUncheckedCreateNestedManyWithoutSchoolInput
+  reportCardHistory?: Prisma.ReportCardHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentAcademicTranscripts?: Prisma.StudentAcademicTranscriptUncheckedCreateNestedManyWithoutSchoolInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryUncheckedCreateNestedManyWithoutSchoolInput
+  academicTranscriptHistory?: Prisma.AcademicTranscriptHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  attendanceReports?: Prisma.AttendanceReportUncheckedCreateNestedManyWithoutSchoolInput
+  examinationReports?: Prisma.ExaminationReportUncheckedCreateNestedManyWithoutSchoolInput
+  studentAccountLinks?: Prisma.StudentAccountLinkUncheckedCreateNestedManyWithoutSchoolInput
+  promotionConfigurations?: Prisma.PromotionConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  promotionGradeRules?: Prisma.PromotionGradeRuleUncheckedCreateNestedManyWithoutSchoolInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentUncheckedCreateNestedManyWithoutSchoolInput
+  promotionDecisions?: Prisma.PromotionDecisionUncheckedCreateNestedManyWithoutSchoolInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleUncheckedCreateNestedManyWithoutSchoolInput
+  graduationConfigurations?: Prisma.GraduationConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutSchoolInput
+  graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutSchoolInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSchoolInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSchoolInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutSchoolInput
+  schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutSchoolInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutSchoolInput
+  notificationDeliveries?: Prisma.NotificationDeliveryUncheckedCreateNestedManyWithoutSchoolInput
+  schoolAnnouncements?: Prisma.SchoolAnnouncementUncheckedCreateNestedManyWithoutSchoolInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSchoolInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSchoolInput
+  announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
+  announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
+  announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutStudentDocumentsInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutStudentDocumentsInput, Prisma.SchoolUncheckedCreateWithoutStudentDocumentsInput>
+}
+
+export type SchoolUpsertWithoutStudentDocumentsInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutStudentDocumentsInput, Prisma.SchoolUncheckedUpdateWithoutStudentDocumentsInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutStudentDocumentsInput, Prisma.SchoolUncheckedCreateWithoutStudentDocumentsInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutStudentDocumentsInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutStudentDocumentsInput, Prisma.SchoolUncheckedUpdateWithoutStudentDocumentsInput>
+}
+
+export type SchoolUpdateWithoutStudentDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolCode?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolType?: Prisma.EnumSchoolTypeFieldUpdateOperationsInput | $Enums.SchoolType
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  woreda?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  memberships?: Prisma.UserSchoolMembershipUpdateManyWithoutSchoolNestedInput
+  configuration?: Prisma.SchoolConfigurationUpdateOneWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  semesters?: Prisma.SemesterUpdateManyWithoutSchoolNestedInput
+  grades?: Prisma.GradeUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSchoolNestedInput
+  gradeSubjectAssignments?: Prisma.GradeSubjectUpdateManyWithoutSchoolNestedInput
+  academicConfiguration?: Prisma.AcademicConfigurationUpdateOneWithoutSchoolNestedInput
+  gradingSystems?: Prisma.GradingSystemUpdateManyWithoutSchoolNestedInput
+  academicCalendarEvents?: Prisma.AcademicCalendarEventUpdateManyWithoutSchoolNestedInput
+  admissionApplications?: Prisma.AdmissionApplicationUpdateManyWithoutSchoolNestedInput
+  studentIdSequences?: Prisma.StudentIdSequenceUpdateManyWithoutSchoolNestedInput
+  academicEnrollments?: Prisma.AcademicEnrollmentUpdateManyWithoutSchoolNestedInput
+  outgoingStudentTransfers?: Prisma.StudentTransferUpdateManyWithoutSourceSchoolNestedInput
+  incomingStudentTransfers?: Prisma.StudentTransferUpdateManyWithoutDestinationSchoolNestedInput
+  teacherProfiles?: Prisma.TeacherProfileUpdateManyWithoutSchoolNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutSchoolNestedInput
+  guardianProfiles?: Prisma.GuardianProfileUpdateManyWithoutSchoolNestedInput
+  examinations?: Prisma.ExaminationUpdateManyWithoutSchoolNestedInput
+  examinationTypeConfigurations?: Prisma.ExaminationTypeConfigurationUpdateManyWithoutSchoolNestedInput
+  quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
+  assignments?: Prisma.AssignmentUpdateManyWithoutSchoolNestedInput
+  examinationGradingConfigurations?: Prisma.ExaminationGradingConfigurationUpdateManyWithoutSchoolNestedInput
+  examinationHistory?: Prisma.ExaminationHistoryUpdateManyWithoutSchoolNestedInput
+  markRecords?: Prisma.MarkRecordUpdateManyWithoutSchoolNestedInput
+  markCorrections?: Prisma.MarkCorrectionUpdateManyWithoutSchoolNestedInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationUpdateManyWithoutSchoolNestedInput
+  subjectGradeResults?: Prisma.SubjectGradeResultUpdateManyWithoutSchoolNestedInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageUpdateManyWithoutSchoolNestedInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageUpdateManyWithoutSchoolNestedInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightUpdateManyWithoutSchoolNestedInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightUpdateManyWithoutSchoolNestedInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryUpdateManyWithoutSchoolNestedInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationUpdateManyWithoutSchoolNestedInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUpdateManyWithoutSchoolNestedInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryUpdateManyWithoutSchoolNestedInput
+  reportCards?: Prisma.ReportCardUpdateManyWithoutSchoolNestedInput
+  reportCardSubjects?: Prisma.ReportCardSubjectUpdateManyWithoutSchoolNestedInput
+  reportCardHistory?: Prisma.ReportCardHistoryUpdateManyWithoutSchoolNestedInput
+  studentAcademicTranscripts?: Prisma.StudentAcademicTranscriptUpdateManyWithoutSchoolNestedInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryUpdateManyWithoutSchoolNestedInput
+  academicTranscriptHistory?: Prisma.AcademicTranscriptHistoryUpdateManyWithoutSchoolNestedInput
+  attendanceReports?: Prisma.AttendanceReportUpdateManyWithoutSchoolNestedInput
+  examinationReports?: Prisma.ExaminationReportUpdateManyWithoutSchoolNestedInput
+  studentAccountLinks?: Prisma.StudentAccountLinkUpdateManyWithoutSchoolNestedInput
+  promotionConfigurations?: Prisma.PromotionConfigurationUpdateManyWithoutSchoolNestedInput
+  promotionGradeRules?: Prisma.PromotionGradeRuleUpdateManyWithoutSchoolNestedInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentUpdateManyWithoutSchoolNestedInput
+  promotionDecisions?: Prisma.PromotionDecisionUpdateManyWithoutSchoolNestedInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleUpdateManyWithoutSchoolNestedInput
+  graduationConfigurations?: Prisma.GraduationConfigurationUpdateManyWithoutSchoolNestedInput
+  graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutSchoolNestedInput
+  graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutSchoolNestedInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutSchoolNestedInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationUpdateManyWithoutSchoolNestedInput
+  timetables?: Prisma.TimetableUpdateManyWithoutSchoolNestedInput
+  timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutSchoolNestedInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutSchoolNestedInput
+  schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutSchoolNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutSchoolNestedInput
+  notificationDeliveries?: Prisma.NotificationDeliveryUpdateManyWithoutSchoolNestedInput
+  schoolAnnouncements?: Prisma.SchoolAnnouncementUpdateManyWithoutSchoolNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSchoolNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSchoolNestedInput
+  announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
+  announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
+  announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutStudentDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolCode?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolType?: Prisma.EnumSchoolTypeFieldUpdateOperationsInput | $Enums.SchoolType
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  woreda?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  memberships?: Prisma.UserSchoolMembershipUncheckedUpdateManyWithoutSchoolNestedInput
+  configuration?: Prisma.SchoolConfigurationUncheckedUpdateOneWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  semesters?: Prisma.SemesterUncheckedUpdateManyWithoutSchoolNestedInput
+  grades?: Prisma.GradeUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  gradeSubjectAssignments?: Prisma.GradeSubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  academicConfiguration?: Prisma.AcademicConfigurationUncheckedUpdateOneWithoutSchoolNestedInput
+  gradingSystems?: Prisma.GradingSystemUncheckedUpdateManyWithoutSchoolNestedInput
+  academicCalendarEvents?: Prisma.AcademicCalendarEventUncheckedUpdateManyWithoutSchoolNestedInput
+  admissionApplications?: Prisma.AdmissionApplicationUncheckedUpdateManyWithoutSchoolNestedInput
+  studentIdSequences?: Prisma.StudentIdSequenceUncheckedUpdateManyWithoutSchoolNestedInput
+  academicEnrollments?: Prisma.AcademicEnrollmentUncheckedUpdateManyWithoutSchoolNestedInput
+  outgoingStudentTransfers?: Prisma.StudentTransferUncheckedUpdateManyWithoutSourceSchoolNestedInput
+  incomingStudentTransfers?: Prisma.StudentTransferUncheckedUpdateManyWithoutDestinationSchoolNestedInput
+  teacherProfiles?: Prisma.TeacherProfileUncheckedUpdateManyWithoutSchoolNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutSchoolNestedInput
+  guardianProfiles?: Prisma.GuardianProfileUncheckedUpdateManyWithoutSchoolNestedInput
+  examinations?: Prisma.ExaminationUncheckedUpdateManyWithoutSchoolNestedInput
+  examinationTypeConfigurations?: Prisma.ExaminationTypeConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
+  assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutSchoolNestedInput
+  examinationGradingConfigurations?: Prisma.ExaminationGradingConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  examinationHistory?: Prisma.ExaminationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  markRecords?: Prisma.MarkRecordUncheckedUpdateManyWithoutSchoolNestedInput
+  markCorrections?: Prisma.MarkCorrectionUncheckedUpdateManyWithoutSchoolNestedInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  subjectGradeResults?: Prisma.SubjectGradeResultUncheckedUpdateManyWithoutSchoolNestedInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageUncheckedUpdateManyWithoutSchoolNestedInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageUncheckedUpdateManyWithoutSchoolNestedInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightUncheckedUpdateManyWithoutSchoolNestedInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightUncheckedUpdateManyWithoutSchoolNestedInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryUncheckedUpdateManyWithoutSchoolNestedInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUncheckedUpdateManyWithoutSchoolNestedInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  reportCards?: Prisma.ReportCardUncheckedUpdateManyWithoutSchoolNestedInput
+  reportCardSubjects?: Prisma.ReportCardSubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  reportCardHistory?: Prisma.ReportCardHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentAcademicTranscripts?: Prisma.StudentAcademicTranscriptUncheckedUpdateManyWithoutSchoolNestedInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryUncheckedUpdateManyWithoutSchoolNestedInput
+  academicTranscriptHistory?: Prisma.AcademicTranscriptHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  attendanceReports?: Prisma.AttendanceReportUncheckedUpdateManyWithoutSchoolNestedInput
+  examinationReports?: Prisma.ExaminationReportUncheckedUpdateManyWithoutSchoolNestedInput
+  studentAccountLinks?: Prisma.StudentAccountLinkUncheckedUpdateManyWithoutSchoolNestedInput
+  promotionConfigurations?: Prisma.PromotionConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  promotionGradeRules?: Prisma.PromotionGradeRuleUncheckedUpdateManyWithoutSchoolNestedInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentUncheckedUpdateManyWithoutSchoolNestedInput
+  promotionDecisions?: Prisma.PromotionDecisionUncheckedUpdateManyWithoutSchoolNestedInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleUncheckedUpdateManyWithoutSchoolNestedInput
+  graduationConfigurations?: Prisma.GraduationConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutSchoolNestedInput
+  graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutSchoolNestedInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSchoolNestedInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSchoolNestedInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutSchoolNestedInput
+  schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutSchoolNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutSchoolNestedInput
+  notificationDeliveries?: Prisma.NotificationDeliveryUncheckedUpdateManyWithoutSchoolNestedInput
+  schoolAnnouncements?: Prisma.SchoolAnnouncementUncheckedUpdateManyWithoutSchoolNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSchoolNestedInput
+  announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
+  announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
+  announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutTeacherDocumentsInput = {
+  id?: string
+  name: string
+  schoolCode: string
+  schoolType: $Enums.SchoolType
+  region?: string | null
+  zone?: string | null
+  woreda?: string | null
+  city?: string | null
+  address?: string | null
+  phone?: string | null
+  email?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  memberships?: Prisma.UserSchoolMembershipCreateNestedManyWithoutSchoolInput
+  configuration?: Prisma.SchoolConfigurationCreateNestedOneWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  semesters?: Prisma.SemesterCreateNestedManyWithoutSchoolInput
+  grades?: Prisma.GradeCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSchoolInput
+  gradeSubjectAssignments?: Prisma.GradeSubjectCreateNestedManyWithoutSchoolInput
+  academicConfiguration?: Prisma.AcademicConfigurationCreateNestedOneWithoutSchoolInput
+  gradingSystems?: Prisma.GradingSystemCreateNestedManyWithoutSchoolInput
+  academicCalendarEvents?: Prisma.AcademicCalendarEventCreateNestedManyWithoutSchoolInput
+  admissionApplications?: Prisma.AdmissionApplicationCreateNestedManyWithoutSchoolInput
+  studentIdSequences?: Prisma.StudentIdSequenceCreateNestedManyWithoutSchoolInput
+  academicEnrollments?: Prisma.AcademicEnrollmentCreateNestedManyWithoutSchoolInput
+  outgoingStudentTransfers?: Prisma.StudentTransferCreateNestedManyWithoutSourceSchoolInput
+  incomingStudentTransfers?: Prisma.StudentTransferCreateNestedManyWithoutDestinationSchoolInput
+  teacherProfiles?: Prisma.TeacherProfileCreateNestedManyWithoutSchoolInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutSchoolInput
+  guardianProfiles?: Prisma.GuardianProfileCreateNestedManyWithoutSchoolInput
+  examinations?: Prisma.ExaminationCreateNestedManyWithoutSchoolInput
+  examinationTypeConfigurations?: Prisma.ExaminationTypeConfigurationCreateNestedManyWithoutSchoolInput
+  quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
+  assignments?: Prisma.AssignmentCreateNestedManyWithoutSchoolInput
+  examinationGradingConfigurations?: Prisma.ExaminationGradingConfigurationCreateNestedManyWithoutSchoolInput
+  examinationHistory?: Prisma.ExaminationHistoryCreateNestedManyWithoutSchoolInput
+  markRecords?: Prisma.MarkRecordCreateNestedManyWithoutSchoolInput
+  markCorrections?: Prisma.MarkCorrectionCreateNestedManyWithoutSchoolInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationCreateNestedManyWithoutSchoolInput
+  subjectGradeResults?: Prisma.SubjectGradeResultCreateNestedManyWithoutSchoolInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageCreateNestedManyWithoutSchoolInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageCreateNestedManyWithoutSchoolInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightCreateNestedManyWithoutSchoolInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightCreateNestedManyWithoutSchoolInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryCreateNestedManyWithoutSchoolInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationCreateNestedManyWithoutSchoolInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingCreateNestedManyWithoutSchoolInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryCreateNestedManyWithoutSchoolInput
+  reportCards?: Prisma.ReportCardCreateNestedManyWithoutSchoolInput
+  reportCardSubjects?: Prisma.ReportCardSubjectCreateNestedManyWithoutSchoolInput
+  reportCardHistory?: Prisma.ReportCardHistoryCreateNestedManyWithoutSchoolInput
+  studentAcademicTranscripts?: Prisma.StudentAcademicTranscriptCreateNestedManyWithoutSchoolInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryCreateNestedManyWithoutSchoolInput
+  academicTranscriptHistory?: Prisma.AcademicTranscriptHistoryCreateNestedManyWithoutSchoolInput
+  attendanceReports?: Prisma.AttendanceReportCreateNestedManyWithoutSchoolInput
+  examinationReports?: Prisma.ExaminationReportCreateNestedManyWithoutSchoolInput
+  studentAccountLinks?: Prisma.StudentAccountLinkCreateNestedManyWithoutSchoolInput
+  promotionConfigurations?: Prisma.PromotionConfigurationCreateNestedManyWithoutSchoolInput
+  promotionGradeRules?: Prisma.PromotionGradeRuleCreateNestedManyWithoutSchoolInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentCreateNestedManyWithoutSchoolInput
+  promotionDecisions?: Prisma.PromotionDecisionCreateNestedManyWithoutSchoolInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleCreateNestedManyWithoutSchoolInput
+  graduationConfigurations?: Prisma.GraduationConfigurationCreateNestedManyWithoutSchoolInput
+  graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutSchoolInput
+  graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutSchoolInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutSchoolInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationCreateNestedManyWithoutSchoolInput
+  timetables?: Prisma.TimetableCreateNestedManyWithoutSchoolInput
+  timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutSchoolInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutSchoolInput
+  schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutSchoolInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutSchoolInput
+  notificationDeliveries?: Prisma.NotificationDeliveryCreateNestedManyWithoutSchoolInput
+  schoolAnnouncements?: Prisma.SchoolAnnouncementCreateNestedManyWithoutSchoolInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSchoolInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSchoolInput
+  announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
+  announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
+  announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentCreateNestedManyWithoutSchoolInput
+}
+
+export type SchoolUncheckedCreateWithoutTeacherDocumentsInput = {
+  id?: string
+  name: string
+  schoolCode: string
+  schoolType: $Enums.SchoolType
+  region?: string | null
+  zone?: string | null
+  woreda?: string | null
+  city?: string | null
+  address?: string | null
+  phone?: string | null
+  email?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  memberships?: Prisma.UserSchoolMembershipUncheckedCreateNestedManyWithoutSchoolInput
+  configuration?: Prisma.SchoolConfigurationUncheckedCreateNestedOneWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  semesters?: Prisma.SemesterUncheckedCreateNestedManyWithoutSchoolInput
+  grades?: Prisma.GradeUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSchoolInput
+  gradeSubjectAssignments?: Prisma.GradeSubjectUncheckedCreateNestedManyWithoutSchoolInput
+  academicConfiguration?: Prisma.AcademicConfigurationUncheckedCreateNestedOneWithoutSchoolInput
+  gradingSystems?: Prisma.GradingSystemUncheckedCreateNestedManyWithoutSchoolInput
+  academicCalendarEvents?: Prisma.AcademicCalendarEventUncheckedCreateNestedManyWithoutSchoolInput
+  admissionApplications?: Prisma.AdmissionApplicationUncheckedCreateNestedManyWithoutSchoolInput
+  studentIdSequences?: Prisma.StudentIdSequenceUncheckedCreateNestedManyWithoutSchoolInput
+  academicEnrollments?: Prisma.AcademicEnrollmentUncheckedCreateNestedManyWithoutSchoolInput
+  outgoingStudentTransfers?: Prisma.StudentTransferUncheckedCreateNestedManyWithoutSourceSchoolInput
+  incomingStudentTransfers?: Prisma.StudentTransferUncheckedCreateNestedManyWithoutDestinationSchoolInput
+  teacherProfiles?: Prisma.TeacherProfileUncheckedCreateNestedManyWithoutSchoolInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutSchoolInput
+  guardianProfiles?: Prisma.GuardianProfileUncheckedCreateNestedManyWithoutSchoolInput
+  examinations?: Prisma.ExaminationUncheckedCreateNestedManyWithoutSchoolInput
+  examinationTypeConfigurations?: Prisma.ExaminationTypeConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
+  assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutSchoolInput
+  examinationGradingConfigurations?: Prisma.ExaminationGradingConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  examinationHistory?: Prisma.ExaminationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  markRecords?: Prisma.MarkRecordUncheckedCreateNestedManyWithoutSchoolInput
+  markCorrections?: Prisma.MarkCorrectionUncheckedCreateNestedManyWithoutSchoolInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  subjectGradeResults?: Prisma.SubjectGradeResultUncheckedCreateNestedManyWithoutSchoolInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageUncheckedCreateNestedManyWithoutSchoolInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageUncheckedCreateNestedManyWithoutSchoolInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightUncheckedCreateNestedManyWithoutSchoolInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightUncheckedCreateNestedManyWithoutSchoolInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryUncheckedCreateNestedManyWithoutSchoolInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUncheckedCreateNestedManyWithoutSchoolInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  reportCards?: Prisma.ReportCardUncheckedCreateNestedManyWithoutSchoolInput
+  reportCardSubjects?: Prisma.ReportCardSubjectUncheckedCreateNestedManyWithoutSchoolInput
+  reportCardHistory?: Prisma.ReportCardHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentAcademicTranscripts?: Prisma.StudentAcademicTranscriptUncheckedCreateNestedManyWithoutSchoolInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryUncheckedCreateNestedManyWithoutSchoolInput
+  academicTranscriptHistory?: Prisma.AcademicTranscriptHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  attendanceReports?: Prisma.AttendanceReportUncheckedCreateNestedManyWithoutSchoolInput
+  examinationReports?: Prisma.ExaminationReportUncheckedCreateNestedManyWithoutSchoolInput
+  studentAccountLinks?: Prisma.StudentAccountLinkUncheckedCreateNestedManyWithoutSchoolInput
+  promotionConfigurations?: Prisma.PromotionConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  promotionGradeRules?: Prisma.PromotionGradeRuleUncheckedCreateNestedManyWithoutSchoolInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentUncheckedCreateNestedManyWithoutSchoolInput
+  promotionDecisions?: Prisma.PromotionDecisionUncheckedCreateNestedManyWithoutSchoolInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleUncheckedCreateNestedManyWithoutSchoolInput
+  graduationConfigurations?: Prisma.GraduationConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutSchoolInput
+  graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutSchoolInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSchoolInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSchoolInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutSchoolInput
+  schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutSchoolInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutSchoolInput
+  notificationDeliveries?: Prisma.NotificationDeliveryUncheckedCreateNestedManyWithoutSchoolInput
+  schoolAnnouncements?: Prisma.SchoolAnnouncementUncheckedCreateNestedManyWithoutSchoolInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSchoolInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSchoolInput
+  announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
+  announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
+  announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutTeacherDocumentsInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutTeacherDocumentsInput, Prisma.SchoolUncheckedCreateWithoutTeacherDocumentsInput>
+}
+
+export type SchoolUpsertWithoutTeacherDocumentsInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutTeacherDocumentsInput, Prisma.SchoolUncheckedUpdateWithoutTeacherDocumentsInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutTeacherDocumentsInput, Prisma.SchoolUncheckedCreateWithoutTeacherDocumentsInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutTeacherDocumentsInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutTeacherDocumentsInput, Prisma.SchoolUncheckedUpdateWithoutTeacherDocumentsInput>
+}
+
+export type SchoolUpdateWithoutTeacherDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolCode?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolType?: Prisma.EnumSchoolTypeFieldUpdateOperationsInput | $Enums.SchoolType
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  woreda?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  memberships?: Prisma.UserSchoolMembershipUpdateManyWithoutSchoolNestedInput
+  configuration?: Prisma.SchoolConfigurationUpdateOneWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  semesters?: Prisma.SemesterUpdateManyWithoutSchoolNestedInput
+  grades?: Prisma.GradeUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSchoolNestedInput
+  gradeSubjectAssignments?: Prisma.GradeSubjectUpdateManyWithoutSchoolNestedInput
+  academicConfiguration?: Prisma.AcademicConfigurationUpdateOneWithoutSchoolNestedInput
+  gradingSystems?: Prisma.GradingSystemUpdateManyWithoutSchoolNestedInput
+  academicCalendarEvents?: Prisma.AcademicCalendarEventUpdateManyWithoutSchoolNestedInput
+  admissionApplications?: Prisma.AdmissionApplicationUpdateManyWithoutSchoolNestedInput
+  studentIdSequences?: Prisma.StudentIdSequenceUpdateManyWithoutSchoolNestedInput
+  academicEnrollments?: Prisma.AcademicEnrollmentUpdateManyWithoutSchoolNestedInput
+  outgoingStudentTransfers?: Prisma.StudentTransferUpdateManyWithoutSourceSchoolNestedInput
+  incomingStudentTransfers?: Prisma.StudentTransferUpdateManyWithoutDestinationSchoolNestedInput
+  teacherProfiles?: Prisma.TeacherProfileUpdateManyWithoutSchoolNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutSchoolNestedInput
+  guardianProfiles?: Prisma.GuardianProfileUpdateManyWithoutSchoolNestedInput
+  examinations?: Prisma.ExaminationUpdateManyWithoutSchoolNestedInput
+  examinationTypeConfigurations?: Prisma.ExaminationTypeConfigurationUpdateManyWithoutSchoolNestedInput
+  quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
+  assignments?: Prisma.AssignmentUpdateManyWithoutSchoolNestedInput
+  examinationGradingConfigurations?: Prisma.ExaminationGradingConfigurationUpdateManyWithoutSchoolNestedInput
+  examinationHistory?: Prisma.ExaminationHistoryUpdateManyWithoutSchoolNestedInput
+  markRecords?: Prisma.MarkRecordUpdateManyWithoutSchoolNestedInput
+  markCorrections?: Prisma.MarkCorrectionUpdateManyWithoutSchoolNestedInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationUpdateManyWithoutSchoolNestedInput
+  subjectGradeResults?: Prisma.SubjectGradeResultUpdateManyWithoutSchoolNestedInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageUpdateManyWithoutSchoolNestedInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageUpdateManyWithoutSchoolNestedInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightUpdateManyWithoutSchoolNestedInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightUpdateManyWithoutSchoolNestedInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryUpdateManyWithoutSchoolNestedInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationUpdateManyWithoutSchoolNestedInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUpdateManyWithoutSchoolNestedInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryUpdateManyWithoutSchoolNestedInput
+  reportCards?: Prisma.ReportCardUpdateManyWithoutSchoolNestedInput
+  reportCardSubjects?: Prisma.ReportCardSubjectUpdateManyWithoutSchoolNestedInput
+  reportCardHistory?: Prisma.ReportCardHistoryUpdateManyWithoutSchoolNestedInput
+  studentAcademicTranscripts?: Prisma.StudentAcademicTranscriptUpdateManyWithoutSchoolNestedInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryUpdateManyWithoutSchoolNestedInput
+  academicTranscriptHistory?: Prisma.AcademicTranscriptHistoryUpdateManyWithoutSchoolNestedInput
+  attendanceReports?: Prisma.AttendanceReportUpdateManyWithoutSchoolNestedInput
+  examinationReports?: Prisma.ExaminationReportUpdateManyWithoutSchoolNestedInput
+  studentAccountLinks?: Prisma.StudentAccountLinkUpdateManyWithoutSchoolNestedInput
+  promotionConfigurations?: Prisma.PromotionConfigurationUpdateManyWithoutSchoolNestedInput
+  promotionGradeRules?: Prisma.PromotionGradeRuleUpdateManyWithoutSchoolNestedInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentUpdateManyWithoutSchoolNestedInput
+  promotionDecisions?: Prisma.PromotionDecisionUpdateManyWithoutSchoolNestedInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleUpdateManyWithoutSchoolNestedInput
+  graduationConfigurations?: Prisma.GraduationConfigurationUpdateManyWithoutSchoolNestedInput
+  graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutSchoolNestedInput
+  graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutSchoolNestedInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutSchoolNestedInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationUpdateManyWithoutSchoolNestedInput
+  timetables?: Prisma.TimetableUpdateManyWithoutSchoolNestedInput
+  timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutSchoolNestedInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutSchoolNestedInput
+  schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutSchoolNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutSchoolNestedInput
+  notificationDeliveries?: Prisma.NotificationDeliveryUpdateManyWithoutSchoolNestedInput
+  schoolAnnouncements?: Prisma.SchoolAnnouncementUpdateManyWithoutSchoolNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSchoolNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSchoolNestedInput
+  announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
+  announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
+  announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUpdateManyWithoutSchoolNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutTeacherDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolCode?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolType?: Prisma.EnumSchoolTypeFieldUpdateOperationsInput | $Enums.SchoolType
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  woreda?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  memberships?: Prisma.UserSchoolMembershipUncheckedUpdateManyWithoutSchoolNestedInput
+  configuration?: Prisma.SchoolConfigurationUncheckedUpdateOneWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  semesters?: Prisma.SemesterUncheckedUpdateManyWithoutSchoolNestedInput
+  grades?: Prisma.GradeUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  gradeSubjectAssignments?: Prisma.GradeSubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  academicConfiguration?: Prisma.AcademicConfigurationUncheckedUpdateOneWithoutSchoolNestedInput
+  gradingSystems?: Prisma.GradingSystemUncheckedUpdateManyWithoutSchoolNestedInput
+  academicCalendarEvents?: Prisma.AcademicCalendarEventUncheckedUpdateManyWithoutSchoolNestedInput
+  admissionApplications?: Prisma.AdmissionApplicationUncheckedUpdateManyWithoutSchoolNestedInput
+  studentIdSequences?: Prisma.StudentIdSequenceUncheckedUpdateManyWithoutSchoolNestedInput
+  academicEnrollments?: Prisma.AcademicEnrollmentUncheckedUpdateManyWithoutSchoolNestedInput
+  outgoingStudentTransfers?: Prisma.StudentTransferUncheckedUpdateManyWithoutSourceSchoolNestedInput
+  incomingStudentTransfers?: Prisma.StudentTransferUncheckedUpdateManyWithoutDestinationSchoolNestedInput
+  teacherProfiles?: Prisma.TeacherProfileUncheckedUpdateManyWithoutSchoolNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutSchoolNestedInput
+  guardianProfiles?: Prisma.GuardianProfileUncheckedUpdateManyWithoutSchoolNestedInput
+  examinations?: Prisma.ExaminationUncheckedUpdateManyWithoutSchoolNestedInput
+  examinationTypeConfigurations?: Prisma.ExaminationTypeConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
+  assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutSchoolNestedInput
+  examinationGradingConfigurations?: Prisma.ExaminationGradingConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  examinationHistory?: Prisma.ExaminationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  markRecords?: Prisma.MarkRecordUncheckedUpdateManyWithoutSchoolNestedInput
+  markCorrections?: Prisma.MarkCorrectionUncheckedUpdateManyWithoutSchoolNestedInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  subjectGradeResults?: Prisma.SubjectGradeResultUncheckedUpdateManyWithoutSchoolNestedInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageUncheckedUpdateManyWithoutSchoolNestedInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageUncheckedUpdateManyWithoutSchoolNestedInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightUncheckedUpdateManyWithoutSchoolNestedInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightUncheckedUpdateManyWithoutSchoolNestedInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryUncheckedUpdateManyWithoutSchoolNestedInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUncheckedUpdateManyWithoutSchoolNestedInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  reportCards?: Prisma.ReportCardUncheckedUpdateManyWithoutSchoolNestedInput
+  reportCardSubjects?: Prisma.ReportCardSubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  reportCardHistory?: Prisma.ReportCardHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentAcademicTranscripts?: Prisma.StudentAcademicTranscriptUncheckedUpdateManyWithoutSchoolNestedInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryUncheckedUpdateManyWithoutSchoolNestedInput
+  academicTranscriptHistory?: Prisma.AcademicTranscriptHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  attendanceReports?: Prisma.AttendanceReportUncheckedUpdateManyWithoutSchoolNestedInput
+  examinationReports?: Prisma.ExaminationReportUncheckedUpdateManyWithoutSchoolNestedInput
+  studentAccountLinks?: Prisma.StudentAccountLinkUncheckedUpdateManyWithoutSchoolNestedInput
+  promotionConfigurations?: Prisma.PromotionConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  promotionGradeRules?: Prisma.PromotionGradeRuleUncheckedUpdateManyWithoutSchoolNestedInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentUncheckedUpdateManyWithoutSchoolNestedInput
+  promotionDecisions?: Prisma.PromotionDecisionUncheckedUpdateManyWithoutSchoolNestedInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleUncheckedUpdateManyWithoutSchoolNestedInput
+  graduationConfigurations?: Prisma.GraduationConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutSchoolNestedInput
+  graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutSchoolNestedInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSchoolNestedInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSchoolNestedInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutSchoolNestedInput
+  schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutSchoolNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutSchoolNestedInput
+  notificationDeliveries?: Prisma.NotificationDeliveryUncheckedUpdateManyWithoutSchoolNestedInput
+  schoolAnnouncements?: Prisma.SchoolAnnouncementUncheckedUpdateManyWithoutSchoolNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSchoolNestedInput
+  announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
+  announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
+  announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  reportDocuments?: Prisma.ReportDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+}
+
+export type SchoolCreateWithoutReportDocumentsInput = {
+  id?: string
+  name: string
+  schoolCode: string
+  schoolType: $Enums.SchoolType
+  region?: string | null
+  zone?: string | null
+  woreda?: string | null
+  city?: string | null
+  address?: string | null
+  phone?: string | null
+  email?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  students?: Prisma.StudentCreateNestedManyWithoutSchoolInput
+  memberships?: Prisma.UserSchoolMembershipCreateNestedManyWithoutSchoolInput
+  configuration?: Prisma.SchoolConfigurationCreateNestedOneWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearCreateNestedManyWithoutSchoolInput
+  semesters?: Prisma.SemesterCreateNestedManyWithoutSchoolInput
+  grades?: Prisma.GradeCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSchoolInput
+  gradeSubjectAssignments?: Prisma.GradeSubjectCreateNestedManyWithoutSchoolInput
+  academicConfiguration?: Prisma.AcademicConfigurationCreateNestedOneWithoutSchoolInput
+  gradingSystems?: Prisma.GradingSystemCreateNestedManyWithoutSchoolInput
+  academicCalendarEvents?: Prisma.AcademicCalendarEventCreateNestedManyWithoutSchoolInput
+  admissionApplications?: Prisma.AdmissionApplicationCreateNestedManyWithoutSchoolInput
+  studentIdSequences?: Prisma.StudentIdSequenceCreateNestedManyWithoutSchoolInput
+  academicEnrollments?: Prisma.AcademicEnrollmentCreateNestedManyWithoutSchoolInput
+  outgoingStudentTransfers?: Prisma.StudentTransferCreateNestedManyWithoutSourceSchoolInput
+  incomingStudentTransfers?: Prisma.StudentTransferCreateNestedManyWithoutDestinationSchoolInput
+  teacherProfiles?: Prisma.TeacherProfileCreateNestedManyWithoutSchoolInput
+  staffProfiles?: Prisma.StaffProfileCreateNestedManyWithoutSchoolInput
+  guardianProfiles?: Prisma.GuardianProfileCreateNestedManyWithoutSchoolInput
+  examinations?: Prisma.ExaminationCreateNestedManyWithoutSchoolInput
+  examinationTypeConfigurations?: Prisma.ExaminationTypeConfigurationCreateNestedManyWithoutSchoolInput
+  quizzes?: Prisma.QuizCreateNestedManyWithoutSchoolInput
+  assignments?: Prisma.AssignmentCreateNestedManyWithoutSchoolInput
+  examinationGradingConfigurations?: Prisma.ExaminationGradingConfigurationCreateNestedManyWithoutSchoolInput
+  examinationHistory?: Prisma.ExaminationHistoryCreateNestedManyWithoutSchoolInput
+  markRecords?: Prisma.MarkRecordCreateNestedManyWithoutSchoolInput
+  markCorrections?: Prisma.MarkCorrectionCreateNestedManyWithoutSchoolInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationCreateNestedManyWithoutSchoolInput
+  subjectGradeResults?: Prisma.SubjectGradeResultCreateNestedManyWithoutSchoolInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageCreateNestedManyWithoutSchoolInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageCreateNestedManyWithoutSchoolInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightCreateNestedManyWithoutSchoolInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightCreateNestedManyWithoutSchoolInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryCreateNestedManyWithoutSchoolInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationCreateNestedManyWithoutSchoolInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingCreateNestedManyWithoutSchoolInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryCreateNestedManyWithoutSchoolInput
+  reportCards?: Prisma.ReportCardCreateNestedManyWithoutSchoolInput
+  reportCardSubjects?: Prisma.ReportCardSubjectCreateNestedManyWithoutSchoolInput
+  reportCardHistory?: Prisma.ReportCardHistoryCreateNestedManyWithoutSchoolInput
+  studentAcademicTranscripts?: Prisma.StudentAcademicTranscriptCreateNestedManyWithoutSchoolInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryCreateNestedManyWithoutSchoolInput
+  academicTranscriptHistory?: Prisma.AcademicTranscriptHistoryCreateNestedManyWithoutSchoolInput
+  attendanceReports?: Prisma.AttendanceReportCreateNestedManyWithoutSchoolInput
+  examinationReports?: Prisma.ExaminationReportCreateNestedManyWithoutSchoolInput
+  studentAccountLinks?: Prisma.StudentAccountLinkCreateNestedManyWithoutSchoolInput
+  promotionConfigurations?: Prisma.PromotionConfigurationCreateNestedManyWithoutSchoolInput
+  promotionGradeRules?: Prisma.PromotionGradeRuleCreateNestedManyWithoutSchoolInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentCreateNestedManyWithoutSchoolInput
+  promotionDecisions?: Prisma.PromotionDecisionCreateNestedManyWithoutSchoolInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleCreateNestedManyWithoutSchoolInput
+  graduationConfigurations?: Prisma.GraduationConfigurationCreateNestedManyWithoutSchoolInput
+  graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutSchoolInput
+  graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutSchoolInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutSchoolInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationCreateNestedManyWithoutSchoolInput
+  timetables?: Prisma.TimetableCreateNestedManyWithoutSchoolInput
+  timetableEntries?: Prisma.TimetableEntryCreateNestedManyWithoutSchoolInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementCreateNestedManyWithoutSchoolInput
+  schoolHolidays?: Prisma.SchoolHolidayCreateNestedManyWithoutSchoolInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutSchoolInput
+  notificationPreferences?: Prisma.NotificationPreferenceCreateNestedManyWithoutSchoolInput
+  notificationDeliveries?: Prisma.NotificationDeliveryCreateNestedManyWithoutSchoolInput
+  schoolAnnouncements?: Prisma.SchoolAnnouncementCreateNestedManyWithoutSchoolInput
+  classAnnouncements?: Prisma.ClassAnnouncementCreateNestedManyWithoutSchoolInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementCreateNestedManyWithoutSchoolInput
+  announcementTargets?: Prisma.AnnouncementTargetCreateNestedManyWithoutSchoolInput
+  announcementAttachments?: Prisma.AnnouncementAttachmentCreateNestedManyWithoutSchoolInput
+  announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentCreateNestedManyWithoutSchoolInput
+}
+
+export type SchoolUncheckedCreateWithoutReportDocumentsInput = {
+  id?: string
+  name: string
+  schoolCode: string
+  schoolType: $Enums.SchoolType
+  region?: string | null
+  zone?: string | null
+  woreda?: string | null
+  city?: string | null
+  address?: string | null
+  phone?: string | null
+  email?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutSchoolInput
+  memberships?: Prisma.UserSchoolMembershipUncheckedCreateNestedManyWithoutSchoolInput
+  configuration?: Prisma.SchoolConfigurationUncheckedCreateNestedOneWithoutSchoolInput
+  academicYears?: Prisma.AcademicYearUncheckedCreateNestedManyWithoutSchoolInput
+  semesters?: Prisma.SemesterUncheckedCreateNestedManyWithoutSchoolInput
+  grades?: Prisma.GradeUncheckedCreateNestedManyWithoutSchoolInput
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSchoolInput
+  gradeSubjectAssignments?: Prisma.GradeSubjectUncheckedCreateNestedManyWithoutSchoolInput
+  academicConfiguration?: Prisma.AcademicConfigurationUncheckedCreateNestedOneWithoutSchoolInput
+  gradingSystems?: Prisma.GradingSystemUncheckedCreateNestedManyWithoutSchoolInput
+  academicCalendarEvents?: Prisma.AcademicCalendarEventUncheckedCreateNestedManyWithoutSchoolInput
+  admissionApplications?: Prisma.AdmissionApplicationUncheckedCreateNestedManyWithoutSchoolInput
+  studentIdSequences?: Prisma.StudentIdSequenceUncheckedCreateNestedManyWithoutSchoolInput
+  academicEnrollments?: Prisma.AcademicEnrollmentUncheckedCreateNestedManyWithoutSchoolInput
+  outgoingStudentTransfers?: Prisma.StudentTransferUncheckedCreateNestedManyWithoutSourceSchoolInput
+  incomingStudentTransfers?: Prisma.StudentTransferUncheckedCreateNestedManyWithoutDestinationSchoolInput
+  teacherProfiles?: Prisma.TeacherProfileUncheckedCreateNestedManyWithoutSchoolInput
+  staffProfiles?: Prisma.StaffProfileUncheckedCreateNestedManyWithoutSchoolInput
+  guardianProfiles?: Prisma.GuardianProfileUncheckedCreateNestedManyWithoutSchoolInput
+  examinations?: Prisma.ExaminationUncheckedCreateNestedManyWithoutSchoolInput
+  examinationTypeConfigurations?: Prisma.ExaminationTypeConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutSchoolInput
+  assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutSchoolInput
+  examinationGradingConfigurations?: Prisma.ExaminationGradingConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  examinationHistory?: Prisma.ExaminationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  markRecords?: Prisma.MarkRecordUncheckedCreateNestedManyWithoutSchoolInput
+  markCorrections?: Prisma.MarkCorrectionUncheckedCreateNestedManyWithoutSchoolInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  subjectGradeResults?: Prisma.SubjectGradeResultUncheckedCreateNestedManyWithoutSchoolInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageUncheckedCreateNestedManyWithoutSchoolInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageUncheckedCreateNestedManyWithoutSchoolInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightUncheckedCreateNestedManyWithoutSchoolInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightUncheckedCreateNestedManyWithoutSchoolInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryUncheckedCreateNestedManyWithoutSchoolInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUncheckedCreateNestedManyWithoutSchoolInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  reportCards?: Prisma.ReportCardUncheckedCreateNestedManyWithoutSchoolInput
+  reportCardSubjects?: Prisma.ReportCardSubjectUncheckedCreateNestedManyWithoutSchoolInput
+  reportCardHistory?: Prisma.ReportCardHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentAcademicTranscripts?: Prisma.StudentAcademicTranscriptUncheckedCreateNestedManyWithoutSchoolInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryUncheckedCreateNestedManyWithoutSchoolInput
+  academicTranscriptHistory?: Prisma.AcademicTranscriptHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  attendanceReports?: Prisma.AttendanceReportUncheckedCreateNestedManyWithoutSchoolInput
+  examinationReports?: Prisma.ExaminationReportUncheckedCreateNestedManyWithoutSchoolInput
+  studentAccountLinks?: Prisma.StudentAccountLinkUncheckedCreateNestedManyWithoutSchoolInput
+  promotionConfigurations?: Prisma.PromotionConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  promotionGradeRules?: Prisma.PromotionGradeRuleUncheckedCreateNestedManyWithoutSchoolInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentUncheckedCreateNestedManyWithoutSchoolInput
+  promotionDecisions?: Prisma.PromotionDecisionUncheckedCreateNestedManyWithoutSchoolInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleUncheckedCreateNestedManyWithoutSchoolInput
+  graduationConfigurations?: Prisma.GraduationConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutSchoolInput
+  graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutSchoolInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationUncheckedCreateNestedManyWithoutSchoolInput
+  timetables?: Prisma.TimetableUncheckedCreateNestedManyWithoutSchoolInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSchoolInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedCreateNestedManyWithoutSchoolInput
+  schoolHolidays?: Prisma.SchoolHolidayUncheckedCreateNestedManyWithoutSchoolInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSchoolInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedCreateNestedManyWithoutSchoolInput
+  notificationDeliveries?: Prisma.NotificationDeliveryUncheckedCreateNestedManyWithoutSchoolInput
+  schoolAnnouncements?: Prisma.SchoolAnnouncementUncheckedCreateNestedManyWithoutSchoolInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedCreateNestedManyWithoutSchoolInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedCreateNestedManyWithoutSchoolInput
+  announcementTargets?: Prisma.AnnouncementTargetUncheckedCreateNestedManyWithoutSchoolInput
+  announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedCreateNestedManyWithoutSchoolInput
+  announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedCreateNestedManyWithoutSchoolInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutSchoolInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedCreateNestedManyWithoutSchoolInput
+}
+
+export type SchoolCreateOrConnectWithoutReportDocumentsInput = {
+  where: Prisma.SchoolWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutReportDocumentsInput, Prisma.SchoolUncheckedCreateWithoutReportDocumentsInput>
+}
+
+export type SchoolUpsertWithoutReportDocumentsInput = {
+  update: Prisma.XOR<Prisma.SchoolUpdateWithoutReportDocumentsInput, Prisma.SchoolUncheckedUpdateWithoutReportDocumentsInput>
+  create: Prisma.XOR<Prisma.SchoolCreateWithoutReportDocumentsInput, Prisma.SchoolUncheckedCreateWithoutReportDocumentsInput>
+  where?: Prisma.SchoolWhereInput
+}
+
+export type SchoolUpdateToOneWithWhereWithoutReportDocumentsInput = {
+  where?: Prisma.SchoolWhereInput
+  data: Prisma.XOR<Prisma.SchoolUpdateWithoutReportDocumentsInput, Prisma.SchoolUncheckedUpdateWithoutReportDocumentsInput>
+}
+
+export type SchoolUpdateWithoutReportDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolCode?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolType?: Prisma.EnumSchoolTypeFieldUpdateOperationsInput | $Enums.SchoolType
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  woreda?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  students?: Prisma.StudentUpdateManyWithoutSchoolNestedInput
+  memberships?: Prisma.UserSchoolMembershipUpdateManyWithoutSchoolNestedInput
+  configuration?: Prisma.SchoolConfigurationUpdateOneWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUpdateManyWithoutSchoolNestedInput
+  semesters?: Prisma.SemesterUpdateManyWithoutSchoolNestedInput
+  grades?: Prisma.GradeUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSchoolNestedInput
+  gradeSubjectAssignments?: Prisma.GradeSubjectUpdateManyWithoutSchoolNestedInput
+  academicConfiguration?: Prisma.AcademicConfigurationUpdateOneWithoutSchoolNestedInput
+  gradingSystems?: Prisma.GradingSystemUpdateManyWithoutSchoolNestedInput
+  academicCalendarEvents?: Prisma.AcademicCalendarEventUpdateManyWithoutSchoolNestedInput
+  admissionApplications?: Prisma.AdmissionApplicationUpdateManyWithoutSchoolNestedInput
+  studentIdSequences?: Prisma.StudentIdSequenceUpdateManyWithoutSchoolNestedInput
+  academicEnrollments?: Prisma.AcademicEnrollmentUpdateManyWithoutSchoolNestedInput
+  outgoingStudentTransfers?: Prisma.StudentTransferUpdateManyWithoutSourceSchoolNestedInput
+  incomingStudentTransfers?: Prisma.StudentTransferUpdateManyWithoutDestinationSchoolNestedInput
+  teacherProfiles?: Prisma.TeacherProfileUpdateManyWithoutSchoolNestedInput
+  staffProfiles?: Prisma.StaffProfileUpdateManyWithoutSchoolNestedInput
+  guardianProfiles?: Prisma.GuardianProfileUpdateManyWithoutSchoolNestedInput
+  examinations?: Prisma.ExaminationUpdateManyWithoutSchoolNestedInput
+  examinationTypeConfigurations?: Prisma.ExaminationTypeConfigurationUpdateManyWithoutSchoolNestedInput
+  quizzes?: Prisma.QuizUpdateManyWithoutSchoolNestedInput
+  assignments?: Prisma.AssignmentUpdateManyWithoutSchoolNestedInput
+  examinationGradingConfigurations?: Prisma.ExaminationGradingConfigurationUpdateManyWithoutSchoolNestedInput
+  examinationHistory?: Prisma.ExaminationHistoryUpdateManyWithoutSchoolNestedInput
+  markRecords?: Prisma.MarkRecordUpdateManyWithoutSchoolNestedInput
+  markCorrections?: Prisma.MarkCorrectionUpdateManyWithoutSchoolNestedInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationUpdateManyWithoutSchoolNestedInput
+  subjectGradeResults?: Prisma.SubjectGradeResultUpdateManyWithoutSchoolNestedInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageUpdateManyWithoutSchoolNestedInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageUpdateManyWithoutSchoolNestedInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightUpdateManyWithoutSchoolNestedInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightUpdateManyWithoutSchoolNestedInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryUpdateManyWithoutSchoolNestedInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationUpdateManyWithoutSchoolNestedInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUpdateManyWithoutSchoolNestedInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryUpdateManyWithoutSchoolNestedInput
+  reportCards?: Prisma.ReportCardUpdateManyWithoutSchoolNestedInput
+  reportCardSubjects?: Prisma.ReportCardSubjectUpdateManyWithoutSchoolNestedInput
+  reportCardHistory?: Prisma.ReportCardHistoryUpdateManyWithoutSchoolNestedInput
+  studentAcademicTranscripts?: Prisma.StudentAcademicTranscriptUpdateManyWithoutSchoolNestedInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryUpdateManyWithoutSchoolNestedInput
+  academicTranscriptHistory?: Prisma.AcademicTranscriptHistoryUpdateManyWithoutSchoolNestedInput
+  attendanceReports?: Prisma.AttendanceReportUpdateManyWithoutSchoolNestedInput
+  examinationReports?: Prisma.ExaminationReportUpdateManyWithoutSchoolNestedInput
+  studentAccountLinks?: Prisma.StudentAccountLinkUpdateManyWithoutSchoolNestedInput
+  promotionConfigurations?: Prisma.PromotionConfigurationUpdateManyWithoutSchoolNestedInput
+  promotionGradeRules?: Prisma.PromotionGradeRuleUpdateManyWithoutSchoolNestedInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentUpdateManyWithoutSchoolNestedInput
+  promotionDecisions?: Prisma.PromotionDecisionUpdateManyWithoutSchoolNestedInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleUpdateManyWithoutSchoolNestedInput
+  graduationConfigurations?: Prisma.GraduationConfigurationUpdateManyWithoutSchoolNestedInput
+  graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutSchoolNestedInput
+  graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutSchoolNestedInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutSchoolNestedInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationUpdateManyWithoutSchoolNestedInput
+  timetables?: Prisma.TimetableUpdateManyWithoutSchoolNestedInput
+  timetableEntries?: Prisma.TimetableEntryUpdateManyWithoutSchoolNestedInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUpdateManyWithoutSchoolNestedInput
+  schoolHolidays?: Prisma.SchoolHolidayUpdateManyWithoutSchoolNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutSchoolNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUpdateManyWithoutSchoolNestedInput
+  notificationDeliveries?: Prisma.NotificationDeliveryUpdateManyWithoutSchoolNestedInput
+  schoolAnnouncements?: Prisma.SchoolAnnouncementUpdateManyWithoutSchoolNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUpdateManyWithoutSchoolNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUpdateManyWithoutSchoolNestedInput
+  announcementTargets?: Prisma.AnnouncementTargetUpdateManyWithoutSchoolNestedInput
+  announcementAttachments?: Prisma.AnnouncementAttachmentUpdateManyWithoutSchoolNestedInput
+  announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUpdateManyWithoutSchoolNestedInput
+}
+
+export type SchoolUncheckedUpdateWithoutReportDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolCode?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolType?: Prisma.EnumSchoolTypeFieldUpdateOperationsInput | $Enums.SchoolType
+  region?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  woreda?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  students?: Prisma.StudentUncheckedUpdateManyWithoutSchoolNestedInput
+  memberships?: Prisma.UserSchoolMembershipUncheckedUpdateManyWithoutSchoolNestedInput
+  configuration?: Prisma.SchoolConfigurationUncheckedUpdateOneWithoutSchoolNestedInput
+  academicYears?: Prisma.AcademicYearUncheckedUpdateManyWithoutSchoolNestedInput
+  semesters?: Prisma.SemesterUncheckedUpdateManyWithoutSchoolNestedInput
+  grades?: Prisma.GradeUncheckedUpdateManyWithoutSchoolNestedInput
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  gradeSubjectAssignments?: Prisma.GradeSubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  academicConfiguration?: Prisma.AcademicConfigurationUncheckedUpdateOneWithoutSchoolNestedInput
+  gradingSystems?: Prisma.GradingSystemUncheckedUpdateManyWithoutSchoolNestedInput
+  academicCalendarEvents?: Prisma.AcademicCalendarEventUncheckedUpdateManyWithoutSchoolNestedInput
+  admissionApplications?: Prisma.AdmissionApplicationUncheckedUpdateManyWithoutSchoolNestedInput
+  studentIdSequences?: Prisma.StudentIdSequenceUncheckedUpdateManyWithoutSchoolNestedInput
+  academicEnrollments?: Prisma.AcademicEnrollmentUncheckedUpdateManyWithoutSchoolNestedInput
+  outgoingStudentTransfers?: Prisma.StudentTransferUncheckedUpdateManyWithoutSourceSchoolNestedInput
+  incomingStudentTransfers?: Prisma.StudentTransferUncheckedUpdateManyWithoutDestinationSchoolNestedInput
+  teacherProfiles?: Prisma.TeacherProfileUncheckedUpdateManyWithoutSchoolNestedInput
+  staffProfiles?: Prisma.StaffProfileUncheckedUpdateManyWithoutSchoolNestedInput
+  guardianProfiles?: Prisma.GuardianProfileUncheckedUpdateManyWithoutSchoolNestedInput
+  examinations?: Prisma.ExaminationUncheckedUpdateManyWithoutSchoolNestedInput
+  examinationTypeConfigurations?: Prisma.ExaminationTypeConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  quizzes?: Prisma.QuizUncheckedUpdateManyWithoutSchoolNestedInput
+  assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutSchoolNestedInput
+  examinationGradingConfigurations?: Prisma.ExaminationGradingConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  examinationHistory?: Prisma.ExaminationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  markRecords?: Prisma.MarkRecordUncheckedUpdateManyWithoutSchoolNestedInput
+  markCorrections?: Prisma.MarkCorrectionUncheckedUpdateManyWithoutSchoolNestedInput
+  academicGradingConfigurations?: Prisma.AcademicGradingConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  subjectGradeResults?: Prisma.SubjectGradeResultUncheckedUpdateManyWithoutSchoolNestedInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageUncheckedUpdateManyWithoutSchoolNestedInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageUncheckedUpdateManyWithoutSchoolNestedInput
+  academicSubjectWeights?: Prisma.AcademicSubjectWeightUncheckedUpdateManyWithoutSchoolNestedInput
+  academicSemesterWeights?: Prisma.AcademicSemesterWeightUncheckedUpdateManyWithoutSchoolNestedInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryUncheckedUpdateManyWithoutSchoolNestedInput
+  academicRankingConfigurations?: Prisma.AcademicRankingConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUncheckedUpdateManyWithoutSchoolNestedInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  reportCards?: Prisma.ReportCardUncheckedUpdateManyWithoutSchoolNestedInput
+  reportCardSubjects?: Prisma.ReportCardSubjectUncheckedUpdateManyWithoutSchoolNestedInput
+  reportCardHistory?: Prisma.ReportCardHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentAcademicTranscripts?: Prisma.StudentAcademicTranscriptUncheckedUpdateManyWithoutSchoolNestedInput
+  academicTranscriptEntries?: Prisma.AcademicTranscriptEntryUncheckedUpdateManyWithoutSchoolNestedInput
+  academicTranscriptHistory?: Prisma.AcademicTranscriptHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  attendanceReports?: Prisma.AttendanceReportUncheckedUpdateManyWithoutSchoolNestedInput
+  examinationReports?: Prisma.ExaminationReportUncheckedUpdateManyWithoutSchoolNestedInput
+  studentAccountLinks?: Prisma.StudentAccountLinkUncheckedUpdateManyWithoutSchoolNestedInput
+  promotionConfigurations?: Prisma.PromotionConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  promotionGradeRules?: Prisma.PromotionGradeRuleUncheckedUpdateManyWithoutSchoolNestedInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentUncheckedUpdateManyWithoutSchoolNestedInput
+  promotionDecisions?: Prisma.PromotionDecisionUncheckedUpdateManyWithoutSchoolNestedInput
+  gradeProgressionRules?: Prisma.GradeProgressionRuleUncheckedUpdateManyWithoutSchoolNestedInput
+  graduationConfigurations?: Prisma.GraduationConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutSchoolNestedInput
+  graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutSchoolNestedInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  timetableConfigurations?: Prisma.SchoolTimetableConfigurationUncheckedUpdateManyWithoutSchoolNestedInput
+  timetables?: Prisma.TimetableUncheckedUpdateManyWithoutSchoolNestedInput
+  timetableEntries?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSchoolNestedInput
+  subjectSchedulingRequirements?: Prisma.SubjectSchedulingRequirementUncheckedUpdateManyWithoutSchoolNestedInput
+  schoolHolidays?: Prisma.SchoolHolidayUncheckedUpdateManyWithoutSchoolNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSchoolNestedInput
+  notificationPreferences?: Prisma.NotificationPreferenceUncheckedUpdateManyWithoutSchoolNestedInput
+  notificationDeliveries?: Prisma.NotificationDeliveryUncheckedUpdateManyWithoutSchoolNestedInput
+  schoolAnnouncements?: Prisma.SchoolAnnouncementUncheckedUpdateManyWithoutSchoolNestedInput
+  classAnnouncements?: Prisma.ClassAnnouncementUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherAnnouncements?: Prisma.TeacherAnnouncementUncheckedUpdateManyWithoutSchoolNestedInput
+  announcementTargets?: Prisma.AnnouncementTargetUncheckedUpdateManyWithoutSchoolNestedInput
+  announcementAttachments?: Prisma.AnnouncementAttachmentUncheckedUpdateManyWithoutSchoolNestedInput
+  announcementPublicationHistory?: Prisma.AnnouncementPublicationHistoryUncheckedUpdateManyWithoutSchoolNestedInput
+  studentDocuments?: Prisma.StudentDocumentUncheckedUpdateManyWithoutSchoolNestedInput
+  teacherDocuments?: Prisma.TeacherDocumentUncheckedUpdateManyWithoutSchoolNestedInput
 }
 
 
@@ -27279,6 +29298,9 @@ export type SchoolCountOutputType = {
   announcementTargets: number
   announcementAttachments: number
   announcementPublicationHistory: number
+  studentDocuments: number
+  teacherDocuments: number
+  reportDocuments: number
 }
 
 export type SchoolCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -27350,6 +29372,9 @@ export type SchoolCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   announcementTargets?: boolean | SchoolCountOutputTypeCountAnnouncementTargetsArgs
   announcementAttachments?: boolean | SchoolCountOutputTypeCountAnnouncementAttachmentsArgs
   announcementPublicationHistory?: boolean | SchoolCountOutputTypeCountAnnouncementPublicationHistoryArgs
+  studentDocuments?: boolean | SchoolCountOutputTypeCountStudentDocumentsArgs
+  teacherDocuments?: boolean | SchoolCountOutputTypeCountTeacherDocumentsArgs
+  reportDocuments?: boolean | SchoolCountOutputTypeCountReportDocumentsArgs
 }
 
 /**
@@ -27838,6 +29863,27 @@ export type SchoolCountOutputTypeCountAnnouncementPublicationHistoryArgs<ExtArgs
   where?: Prisma.AnnouncementPublicationHistoryWhereInput
 }
 
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountStudentDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StudentDocumentWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountTeacherDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeacherDocumentWhereInput
+}
+
+/**
+ * SchoolCountOutputType without action
+ */
+export type SchoolCountOutputTypeCountReportDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReportDocumentWhereInput
+}
+
 
 export type SchoolSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -27924,6 +29970,9 @@ export type SchoolSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   announcementTargets?: boolean | Prisma.School$announcementTargetsArgs<ExtArgs>
   announcementAttachments?: boolean | Prisma.School$announcementAttachmentsArgs<ExtArgs>
   announcementPublicationHistory?: boolean | Prisma.School$announcementPublicationHistoryArgs<ExtArgs>
+  studentDocuments?: boolean | Prisma.School$studentDocumentsArgs<ExtArgs>
+  teacherDocuments?: boolean | Prisma.School$teacherDocumentsArgs<ExtArgs>
+  reportDocuments?: boolean | Prisma.School$reportDocumentsArgs<ExtArgs>
   _count?: boolean | Prisma.SchoolCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["school"]>
 
@@ -28050,6 +30099,9 @@ export type SchoolInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   announcementTargets?: boolean | Prisma.School$announcementTargetsArgs<ExtArgs>
   announcementAttachments?: boolean | Prisma.School$announcementAttachmentsArgs<ExtArgs>
   announcementPublicationHistory?: boolean | Prisma.School$announcementPublicationHistoryArgs<ExtArgs>
+  studentDocuments?: boolean | Prisma.School$studentDocumentsArgs<ExtArgs>
+  teacherDocuments?: boolean | Prisma.School$teacherDocumentsArgs<ExtArgs>
+  reportDocuments?: boolean | Prisma.School$reportDocumentsArgs<ExtArgs>
   _count?: boolean | Prisma.SchoolCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SchoolIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -28128,6 +30180,9 @@ export type $SchoolPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     announcementTargets: Prisma.$AnnouncementTargetPayload<ExtArgs>[]
     announcementAttachments: Prisma.$AnnouncementAttachmentPayload<ExtArgs>[]
     announcementPublicationHistory: Prisma.$AnnouncementPublicationHistoryPayload<ExtArgs>[]
+    studentDocuments: Prisma.$StudentDocumentPayload<ExtArgs>[]
+    teacherDocuments: Prisma.$TeacherDocumentPayload<ExtArgs>[]
+    reportDocuments: Prisma.$ReportDocumentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -28608,6 +30663,9 @@ export interface Prisma__SchoolClient<T, Null = never, ExtArgs extends runtime.T
   announcementTargets<T extends Prisma.School$announcementTargetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$announcementTargetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnnouncementTargetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   announcementAttachments<T extends Prisma.School$announcementAttachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$announcementAttachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnnouncementAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   announcementPublicationHistory<T extends Prisma.School$announcementPublicationHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$announcementPublicationHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnnouncementPublicationHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  studentDocuments<T extends Prisma.School$studentDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$studentDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  teacherDocuments<T extends Prisma.School$teacherDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$teacherDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reportDocuments<T extends Prisma.School$reportDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.School$reportDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -30711,6 +32769,78 @@ export type School$announcementPublicationHistoryArgs<ExtArgs extends runtime.Ty
   take?: number
   skip?: number
   distinct?: Prisma.AnnouncementPublicationHistoryScalarFieldEnum | Prisma.AnnouncementPublicationHistoryScalarFieldEnum[]
+}
+
+/**
+ * School.studentDocuments
+ */
+export type School$studentDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StudentDocument
+   */
+  select?: Prisma.StudentDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StudentDocument
+   */
+  omit?: Prisma.StudentDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StudentDocumentInclude<ExtArgs> | null
+  where?: Prisma.StudentDocumentWhereInput
+  orderBy?: Prisma.StudentDocumentOrderByWithRelationInput | Prisma.StudentDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.StudentDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StudentDocumentScalarFieldEnum | Prisma.StudentDocumentScalarFieldEnum[]
+}
+
+/**
+ * School.teacherDocuments
+ */
+export type School$teacherDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeacherDocument
+   */
+  select?: Prisma.TeacherDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeacherDocument
+   */
+  omit?: Prisma.TeacherDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeacherDocumentInclude<ExtArgs> | null
+  where?: Prisma.TeacherDocumentWhereInput
+  orderBy?: Prisma.TeacherDocumentOrderByWithRelationInput | Prisma.TeacherDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.TeacherDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeacherDocumentScalarFieldEnum | Prisma.TeacherDocumentScalarFieldEnum[]
+}
+
+/**
+ * School.reportDocuments
+ */
+export type School$reportDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReportDocument
+   */
+  select?: Prisma.ReportDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReportDocument
+   */
+  omit?: Prisma.ReportDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReportDocumentInclude<ExtArgs> | null
+  where?: Prisma.ReportDocumentWhereInput
+  orderBy?: Prisma.ReportDocumentOrderByWithRelationInput | Prisma.ReportDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.ReportDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReportDocumentScalarFieldEnum | Prisma.ReportDocumentScalarFieldEnum[]
 }
 
 /**

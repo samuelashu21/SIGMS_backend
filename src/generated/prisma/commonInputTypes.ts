@@ -1768,6 +1768,91 @@ export type EnumAnnouncementStatusNullableWithAggregatesFilter<$PrismaModel = ne
   _max?: Prisma.NestedEnumAnnouncementStatusNullableFilter<$PrismaModel>
 }
 
+export type EnumStudentDocumentTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.StudentDocumentType | Prisma.EnumStudentDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.StudentDocumentType[] | Prisma.ListEnumStudentDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StudentDocumentType[] | Prisma.ListEnumStudentDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStudentDocumentTypeFilter<$PrismaModel> | $Enums.StudentDocumentType
+}
+
+export type EnumStudentDocumentStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.StudentDocumentStatus | Prisma.EnumStudentDocumentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.StudentDocumentStatus[] | Prisma.ListEnumStudentDocumentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StudentDocumentStatus[] | Prisma.ListEnumStudentDocumentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStudentDocumentStatusFilter<$PrismaModel> | $Enums.StudentDocumentStatus
+}
+
+export type EnumStudentDocumentTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StudentDocumentType | Prisma.EnumStudentDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.StudentDocumentType[] | Prisma.ListEnumStudentDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StudentDocumentType[] | Prisma.ListEnumStudentDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStudentDocumentTypeWithAggregatesFilter<$PrismaModel> | $Enums.StudentDocumentType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStudentDocumentTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStudentDocumentTypeFilter<$PrismaModel>
+}
+
+export type EnumStudentDocumentStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StudentDocumentStatus | Prisma.EnumStudentDocumentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.StudentDocumentStatus[] | Prisma.ListEnumStudentDocumentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StudentDocumentStatus[] | Prisma.ListEnumStudentDocumentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStudentDocumentStatusWithAggregatesFilter<$PrismaModel> | $Enums.StudentDocumentStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStudentDocumentStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStudentDocumentStatusFilter<$PrismaModel>
+}
+
+export type EnumTeacherDocumentTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeacherDocumentType | Prisma.EnumTeacherDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.TeacherDocumentType[] | Prisma.ListEnumTeacherDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeacherDocumentType[] | Prisma.ListEnumTeacherDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeacherDocumentTypeFilter<$PrismaModel> | $Enums.TeacherDocumentType
+}
+
+export type EnumTeacherDocumentStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeacherDocumentStatus | Prisma.EnumTeacherDocumentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TeacherDocumentStatus[] | Prisma.ListEnumTeacherDocumentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeacherDocumentStatus[] | Prisma.ListEnumTeacherDocumentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeacherDocumentStatusFilter<$PrismaModel> | $Enums.TeacherDocumentStatus
+}
+
+export type EnumTeacherDocumentTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeacherDocumentType | Prisma.EnumTeacherDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.TeacherDocumentType[] | Prisma.ListEnumTeacherDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeacherDocumentType[] | Prisma.ListEnumTeacherDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeacherDocumentTypeWithAggregatesFilter<$PrismaModel> | $Enums.TeacherDocumentType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTeacherDocumentTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTeacherDocumentTypeFilter<$PrismaModel>
+}
+
+export type EnumTeacherDocumentStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeacherDocumentStatus | Prisma.EnumTeacherDocumentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TeacherDocumentStatus[] | Prisma.ListEnumTeacherDocumentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeacherDocumentStatus[] | Prisma.ListEnumTeacherDocumentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeacherDocumentStatusWithAggregatesFilter<$PrismaModel> | $Enums.TeacherDocumentStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTeacherDocumentStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTeacherDocumentStatusFilter<$PrismaModel>
+}
+
+export type EnumReportDocumentTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReportDocumentType | Prisma.EnumReportDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ReportDocumentType[] | Prisma.ListEnumReportDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReportDocumentType[] | Prisma.ListEnumReportDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReportDocumentTypeFilter<$PrismaModel> | $Enums.ReportDocumentType
+}
+
+export type EnumReportDocumentTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReportDocumentType | Prisma.EnumReportDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ReportDocumentType[] | Prisma.ListEnumReportDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReportDocumentType[] | Prisma.ListEnumReportDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReportDocumentTypeWithAggregatesFilter<$PrismaModel> | $Enums.ReportDocumentType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumReportDocumentTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumReportDocumentTypeFilter<$PrismaModel>
+}
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -3475,6 +3560,91 @@ export type NestedEnumAnnouncementStatusNullableWithAggregatesFilter<$PrismaMode
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedEnumAnnouncementStatusNullableFilter<$PrismaModel>
   _max?: Prisma.NestedEnumAnnouncementStatusNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumStudentDocumentTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.StudentDocumentType | Prisma.EnumStudentDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.StudentDocumentType[] | Prisma.ListEnumStudentDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StudentDocumentType[] | Prisma.ListEnumStudentDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStudentDocumentTypeFilter<$PrismaModel> | $Enums.StudentDocumentType
+}
+
+export type NestedEnumStudentDocumentStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.StudentDocumentStatus | Prisma.EnumStudentDocumentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.StudentDocumentStatus[] | Prisma.ListEnumStudentDocumentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StudentDocumentStatus[] | Prisma.ListEnumStudentDocumentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStudentDocumentStatusFilter<$PrismaModel> | $Enums.StudentDocumentStatus
+}
+
+export type NestedEnumStudentDocumentTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StudentDocumentType | Prisma.EnumStudentDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.StudentDocumentType[] | Prisma.ListEnumStudentDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StudentDocumentType[] | Prisma.ListEnumStudentDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStudentDocumentTypeWithAggregatesFilter<$PrismaModel> | $Enums.StudentDocumentType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStudentDocumentTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStudentDocumentTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumStudentDocumentStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StudentDocumentStatus | Prisma.EnumStudentDocumentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.StudentDocumentStatus[] | Prisma.ListEnumStudentDocumentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StudentDocumentStatus[] | Prisma.ListEnumStudentDocumentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStudentDocumentStatusWithAggregatesFilter<$PrismaModel> | $Enums.StudentDocumentStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStudentDocumentStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStudentDocumentStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumTeacherDocumentTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeacherDocumentType | Prisma.EnumTeacherDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.TeacherDocumentType[] | Prisma.ListEnumTeacherDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeacherDocumentType[] | Prisma.ListEnumTeacherDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeacherDocumentTypeFilter<$PrismaModel> | $Enums.TeacherDocumentType
+}
+
+export type NestedEnumTeacherDocumentStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeacherDocumentStatus | Prisma.EnumTeacherDocumentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TeacherDocumentStatus[] | Prisma.ListEnumTeacherDocumentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeacherDocumentStatus[] | Prisma.ListEnumTeacherDocumentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeacherDocumentStatusFilter<$PrismaModel> | $Enums.TeacherDocumentStatus
+}
+
+export type NestedEnumTeacherDocumentTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeacherDocumentType | Prisma.EnumTeacherDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.TeacherDocumentType[] | Prisma.ListEnumTeacherDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeacherDocumentType[] | Prisma.ListEnumTeacherDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeacherDocumentTypeWithAggregatesFilter<$PrismaModel> | $Enums.TeacherDocumentType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTeacherDocumentTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTeacherDocumentTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumTeacherDocumentStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeacherDocumentStatus | Prisma.EnumTeacherDocumentStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TeacherDocumentStatus[] | Prisma.ListEnumTeacherDocumentStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeacherDocumentStatus[] | Prisma.ListEnumTeacherDocumentStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeacherDocumentStatusWithAggregatesFilter<$PrismaModel> | $Enums.TeacherDocumentStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTeacherDocumentStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTeacherDocumentStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumReportDocumentTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReportDocumentType | Prisma.EnumReportDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ReportDocumentType[] | Prisma.ListEnumReportDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReportDocumentType[] | Prisma.ListEnumReportDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReportDocumentTypeFilter<$PrismaModel> | $Enums.ReportDocumentType
+}
+
+export type NestedEnumReportDocumentTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReportDocumentType | Prisma.EnumReportDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ReportDocumentType[] | Prisma.ListEnumReportDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReportDocumentType[] | Prisma.ListEnumReportDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReportDocumentTypeWithAggregatesFilter<$PrismaModel> | $Enums.ReportDocumentType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumReportDocumentTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumReportDocumentTypeFilter<$PrismaModel>
 }
 
 

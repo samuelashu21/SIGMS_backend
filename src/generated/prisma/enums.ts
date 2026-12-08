@@ -779,3 +779,56 @@ export const AnnouncementPublicationAction = {
 } as const
 
 export type AnnouncementPublicationAction = (typeof AnnouncementPublicationAction)[keyof typeof AnnouncementPublicationAction]
+
+
+export const StudentDocumentType = {
+  BIRTH_CERTIFICATE: 'BIRTH_CERTIFICATE',
+  IDENTIFICATION: 'IDENTIFICATION',
+  PREVIOUS_SCHOOL_RECORD: 'PREVIOUS_SCHOOL_RECORD',
+  TRANSFER_CERTIFICATE: 'TRANSFER_CERTIFICATE',
+  ACADEMIC_DOCUMENT: 'ACADEMIC_DOCUMENT',
+  OTHER: 'OTHER'
+} as const
+
+export type StudentDocumentType = (typeof StudentDocumentType)[keyof typeof StudentDocumentType]
+
+
+export const StudentDocumentStatus = {
+  ACTIVE: 'ACTIVE',
+  ARCHIVED: 'ARCHIVED',
+  DELETED: 'DELETED'
+} as const
+
+export type StudentDocumentStatus = (typeof StudentDocumentStatus)[keyof typeof StudentDocumentStatus]
+
+
+export const TeacherDocumentType = {
+  ACADEMIC_CERTIFICATE: 'ACADEMIC_CERTIFICATE',
+  PROFESSIONAL_CERTIFICATE: 'PROFESSIONAL_CERTIFICATE',
+  CURRICULUM_VITAE: 'CURRICULUM_VITAE',
+  EMPLOYMENT_DOCUMENT: 'EMPLOYMENT_DOCUMENT',
+  TRAINING_CERTIFICATE: 'TRAINING_CERTIFICATE',
+  PROFESSIONAL_LICENSE: 'PROFESSIONAL_LICENSE',
+  OTHER: 'OTHER'
+} as const
+
+export type TeacherDocumentType = (typeof TeacherDocumentType)[keyof typeof TeacherDocumentType]
+
+
+export const TeacherDocumentStatus = {
+  ACTIVE: 'ACTIVE',
+  ARCHIVED: 'ARCHIVED',
+  DELETED: 'DELETED'
+} as const
+
+export type TeacherDocumentStatus = (typeof TeacherDocumentStatus)[keyof typeof TeacherDocumentStatus]
+
+
+export const ReportDocumentType = {
+  REPORT_CARD: 'REPORT_CARD',
+  TRANSCRIPT: 'TRANSCRIPT',
+  ATTENDANCE_REPORT: 'ATTENDANCE_REPORT',
+  EXAMINATION_REPORT: 'EXAMINATION_REPORT'
+} as const
+
+export type ReportDocumentType = (typeof ReportDocumentType)[keyof typeof ReportDocumentType]

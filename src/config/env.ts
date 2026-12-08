@@ -1,30 +1,52 @@
+
 import 'dotenv/config';
+import { z } from 'zod';
 
-export const env = {
-  NODE_ENV: process.env.NODE_ENV || 'development',
-  PORT: Number(process.env.PORT || 5000),
-  API_PREFIX: process.env.API_PREFIX || '/api/v1',
+const envSchema = z.object({
+  NODE_ENV: z.string().default('development'),
 
-  DATABASE_URL: process.env.DATABASE_URL || '',
+  PORT: z.coerce.number().default(5000),
 
-  JWT_ACCESS_SECRET: process.env.JWT_ACCESS_SECRET || '',
-  JWT_REFRESH_SECRET: process.env.JWT_REFRESH_SECRET || '',
+  API_PREFIX: z.string().default('/api/v1'),
 
-  JWT_ACCESS_EXPIRES_IN:
-    process.env.JWT_ACCESS_EXPIRES_IN || '15m',
+  DATABASE_URL: z.string().default(''),
 
-  JWT_REFRESH_EXPIRES_IN:
-    process.env.JWT_REFRESH_EXPIRES_IN || '7d',
+  JWT_ACCESS_SECRET: z.string().default(''),
+  JWT_REFRESH_SECRET: z.string().default(''),
 
-  WEB_URL: process.env.WEB_URL || 'http://localhost:3000',
+  JWT_ACCESS_EXPIRES_IN: z.string().default('15m'),
+  JWT_REFRESH_EXPIRES_IN: z.string().default('7d'),
 
-  STORAGE_PROVIDER: process.env.STORAGE_PROVIDER || 'local',
-  STORAGE_PATH: process.env.STORAGE_PATH || 'storage',
+  WEB_URL: z.string().default('http://localhost:3000'),
 
+  // Document Storage Configuration
+  STORAGE_PROVIDER: z.enum(['local']).default('local'),
 
-  SMTP_HOST: process.env.SMTP_HOST || '',
-SMTP_PORT: Number(process.env.SMTP_PORT || 587),
-SMTP_USER: process.env.SMTP_USER || '',
-SMTP_PASSWORD: process.env.SMTP_PASSWORD || '',
-SMTP_FROM: process.env.SMTP_FROM || '',
-};
+  STORAGE_PATH: z.string().default('private-uploads'),
+
+  MAX_DOCUMENT_SIZE_MB: z.coerce
+    .number()
+    .int()
+    .positive()
+    .default(10),
+
+  MAX_DOCUMENT_FILES: z.coerce
+    .number()
+    .int()
+    .positive()
+    .max(20)
+    .default(5),
+
+  // SMTP Configuration
+  SMTP_HOST: z.string().default(''),
+
+  SMTP_PORT: z.coerce.number().default(587),
+
+  SMTP_USER: z.string().default(''),
+
+  SMTP_PASSWORD: z.string().default(''),
+
+  SMTP_FROM: z.string().default(''),
+});
+
+export const env = envSchema.parse(process.env);

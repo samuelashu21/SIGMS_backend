@@ -247,6 +247,7 @@ export type StudentWhereInput = {
   graduationCandidates?: Prisma.GraduationCandidateListRelationFilter
   graduationRecords?: Prisma.GraduationRecordListRelationFilter
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryListRelationFilter
+  documents?: Prisma.StudentDocumentListRelationFilter
 }
 
 export type StudentOrderByWithRelationInput = {
@@ -285,6 +286,7 @@ export type StudentOrderByWithRelationInput = {
   graduationCandidates?: Prisma.GraduationCandidateOrderByRelationAggregateInput
   graduationRecords?: Prisma.GraduationRecordOrderByRelationAggregateInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryOrderByRelationAggregateInput
+  documents?: Prisma.StudentDocumentOrderByRelationAggregateInput
 }
 
 export type StudentWhereUniqueInput = Prisma.AtLeast<{
@@ -328,6 +330,7 @@ export type StudentWhereUniqueInput = Prisma.AtLeast<{
   graduationCandidates?: Prisma.GraduationCandidateListRelationFilter
   graduationRecords?: Prisma.GraduationRecordListRelationFilter
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryListRelationFilter
+  documents?: Prisma.StudentDocumentListRelationFilter
 }, "id" | "admissionApplicationId" | "schoolId_studentNumber" | "id_schoolId">
 
 export type StudentOrderByWithAggregationInput = {
@@ -396,6 +399,7 @@ export type StudentCreateInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateInput = {
@@ -432,6 +436,7 @@ export type StudentUncheckedCreateInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUpdateInput = {
@@ -468,6 +473,7 @@ export type StudentUpdateInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateInput = {
@@ -504,6 +510,7 @@ export type StudentUncheckedUpdateInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateManyInput = {
@@ -1020,6 +1027,20 @@ export type StudentUpdateOneRequiredWithoutAcademicProgressionHistoryNestedInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutAcademicProgressionHistoryInput, Prisma.StudentUpdateWithoutAcademicProgressionHistoryInput>, Prisma.StudentUncheckedUpdateWithoutAcademicProgressionHistoryInput>
 }
 
+export type StudentCreateNestedOneWithoutDocumentsInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutDocumentsInput, Prisma.StudentUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutDocumentsInput
+  connect?: Prisma.StudentWhereUniqueInput
+}
+
+export type StudentUpdateOneRequiredWithoutDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutDocumentsInput, Prisma.StudentUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutDocumentsInput
+  upsert?: Prisma.StudentUpsertWithoutDocumentsInput
+  connect?: Prisma.StudentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutDocumentsInput, Prisma.StudentUpdateWithoutDocumentsInput>, Prisma.StudentUncheckedUpdateWithoutDocumentsInput>
+}
+
 export type StudentCreateWithoutSchoolInput = {
   id?: string
   fullName: string
@@ -1053,6 +1074,7 @@ export type StudentCreateWithoutSchoolInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutSchoolInput = {
@@ -1088,6 +1110,7 @@ export type StudentUncheckedCreateWithoutSchoolInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutSchoolInput = {
@@ -1165,6 +1188,7 @@ export type StudentCreateWithoutAdmissionApplicationInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutAdmissionApplicationInput = {
@@ -1200,6 +1224,7 @@ export type StudentUncheckedCreateWithoutAdmissionApplicationInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutAdmissionApplicationInput = {
@@ -1251,6 +1276,7 @@ export type StudentUpdateWithoutAdmissionApplicationInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutAdmissionApplicationInput = {
@@ -1286,6 +1312,7 @@ export type StudentUncheckedUpdateWithoutAdmissionApplicationInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutProfileInput = {
@@ -1321,6 +1348,7 @@ export type StudentCreateWithoutProfileInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutProfileInput = {
@@ -1356,6 +1384,7 @@ export type StudentUncheckedCreateWithoutProfileInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutProfileInput = {
@@ -1407,6 +1436,7 @@ export type StudentUpdateWithoutProfileInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutProfileInput = {
@@ -1442,6 +1472,7 @@ export type StudentUncheckedUpdateWithoutProfileInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutAcademicEnrollmentsInput = {
@@ -1477,6 +1508,7 @@ export type StudentCreateWithoutAcademicEnrollmentsInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutAcademicEnrollmentsInput = {
@@ -1512,6 +1544,7 @@ export type StudentUncheckedCreateWithoutAcademicEnrollmentsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutAcademicEnrollmentsInput = {
@@ -1563,6 +1596,7 @@ export type StudentUpdateWithoutAcademicEnrollmentsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutAcademicEnrollmentsInput = {
@@ -1598,6 +1632,7 @@ export type StudentUncheckedUpdateWithoutAcademicEnrollmentsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutTransfersInput = {
@@ -1633,6 +1668,7 @@ export type StudentCreateWithoutTransfersInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutTransfersInput = {
@@ -1668,6 +1704,7 @@ export type StudentUncheckedCreateWithoutTransfersInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutTransfersInput = {
@@ -1719,6 +1756,7 @@ export type StudentUpdateWithoutTransfersInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutTransfersInput = {
@@ -1754,6 +1792,7 @@ export type StudentUncheckedUpdateWithoutTransfersInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutAcademicRecordsInput = {
@@ -1789,6 +1828,7 @@ export type StudentCreateWithoutAcademicRecordsInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutAcademicRecordsInput = {
@@ -1824,6 +1864,7 @@ export type StudentUncheckedCreateWithoutAcademicRecordsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutAcademicRecordsInput = {
@@ -1875,6 +1916,7 @@ export type StudentUpdateWithoutAcademicRecordsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutAcademicRecordsInput = {
@@ -1910,6 +1952,7 @@ export type StudentUncheckedUpdateWithoutAcademicRecordsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutGuardianRelationshipsInput = {
@@ -1945,6 +1988,7 @@ export type StudentCreateWithoutGuardianRelationshipsInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutGuardianRelationshipsInput = {
@@ -1980,6 +2024,7 @@ export type StudentUncheckedCreateWithoutGuardianRelationshipsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutGuardianRelationshipsInput = {
@@ -2031,6 +2076,7 @@ export type StudentUpdateWithoutGuardianRelationshipsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutGuardianRelationshipsInput = {
@@ -2066,6 +2112,7 @@ export type StudentUncheckedUpdateWithoutGuardianRelationshipsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutAttendanceRecordsInput = {
@@ -2101,6 +2148,7 @@ export type StudentCreateWithoutAttendanceRecordsInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutAttendanceRecordsInput = {
@@ -2136,6 +2184,7 @@ export type StudentUncheckedCreateWithoutAttendanceRecordsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutAttendanceRecordsInput = {
@@ -2187,6 +2236,7 @@ export type StudentUpdateWithoutAttendanceRecordsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutAttendanceRecordsInput = {
@@ -2222,6 +2272,7 @@ export type StudentUncheckedUpdateWithoutAttendanceRecordsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutMarkRecordsInput = {
@@ -2257,6 +2308,7 @@ export type StudentCreateWithoutMarkRecordsInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutMarkRecordsInput = {
@@ -2292,6 +2344,7 @@ export type StudentUncheckedCreateWithoutMarkRecordsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutMarkRecordsInput = {
@@ -2343,6 +2396,7 @@ export type StudentUpdateWithoutMarkRecordsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutMarkRecordsInput = {
@@ -2378,6 +2432,7 @@ export type StudentUncheckedUpdateWithoutMarkRecordsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutSubjectGradeResultsInput = {
@@ -2413,6 +2468,7 @@ export type StudentCreateWithoutSubjectGradeResultsInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutSubjectGradeResultsInput = {
@@ -2448,6 +2504,7 @@ export type StudentUncheckedCreateWithoutSubjectGradeResultsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutSubjectGradeResultsInput = {
@@ -2499,6 +2556,7 @@ export type StudentUpdateWithoutSubjectGradeResultsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutSubjectGradeResultsInput = {
@@ -2534,6 +2592,7 @@ export type StudentUncheckedUpdateWithoutSubjectGradeResultsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutSemesterAcademicAveragesInput = {
@@ -2569,6 +2628,7 @@ export type StudentCreateWithoutSemesterAcademicAveragesInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutSemesterAcademicAveragesInput = {
@@ -2604,6 +2664,7 @@ export type StudentUncheckedCreateWithoutSemesterAcademicAveragesInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutSemesterAcademicAveragesInput = {
@@ -2655,6 +2716,7 @@ export type StudentUpdateWithoutSemesterAcademicAveragesInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutSemesterAcademicAveragesInput = {
@@ -2690,6 +2752,7 @@ export type StudentUncheckedUpdateWithoutSemesterAcademicAveragesInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutAnnualAcademicAveragesInput = {
@@ -2725,6 +2788,7 @@ export type StudentCreateWithoutAnnualAcademicAveragesInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutAnnualAcademicAveragesInput = {
@@ -2760,6 +2824,7 @@ export type StudentUncheckedCreateWithoutAnnualAcademicAveragesInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutAnnualAcademicAveragesInput = {
@@ -2811,6 +2876,7 @@ export type StudentUpdateWithoutAnnualAcademicAveragesInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutAnnualAcademicAveragesInput = {
@@ -2846,6 +2912,7 @@ export type StudentUncheckedUpdateWithoutAnnualAcademicAveragesInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutAcademicPerformanceSummariesInput = {
@@ -2881,6 +2948,7 @@ export type StudentCreateWithoutAcademicPerformanceSummariesInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutAcademicPerformanceSummariesInput = {
@@ -2916,6 +2984,7 @@ export type StudentUncheckedCreateWithoutAcademicPerformanceSummariesInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutAcademicPerformanceSummariesInput = {
@@ -2967,6 +3036,7 @@ export type StudentUpdateWithoutAcademicPerformanceSummariesInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutAcademicPerformanceSummariesInput = {
@@ -3002,6 +3072,7 @@ export type StudentUncheckedUpdateWithoutAcademicPerformanceSummariesInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutAcademicStudentRankingsInput = {
@@ -3037,6 +3108,7 @@ export type StudentCreateWithoutAcademicStudentRankingsInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutAcademicStudentRankingsInput = {
@@ -3072,6 +3144,7 @@ export type StudentUncheckedCreateWithoutAcademicStudentRankingsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutAcademicStudentRankingsInput = {
@@ -3123,6 +3196,7 @@ export type StudentUpdateWithoutAcademicStudentRankingsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutAcademicStudentRankingsInput = {
@@ -3158,6 +3232,7 @@ export type StudentUncheckedUpdateWithoutAcademicStudentRankingsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutAcademicPerformanceHistoryInput = {
@@ -3193,6 +3268,7 @@ export type StudentCreateWithoutAcademicPerformanceHistoryInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutAcademicPerformanceHistoryInput = {
@@ -3228,6 +3304,7 @@ export type StudentUncheckedCreateWithoutAcademicPerformanceHistoryInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutAcademicPerformanceHistoryInput = {
@@ -3279,6 +3356,7 @@ export type StudentUpdateWithoutAcademicPerformanceHistoryInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutAcademicPerformanceHistoryInput = {
@@ -3314,6 +3392,7 @@ export type StudentUncheckedUpdateWithoutAcademicPerformanceHistoryInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutReportCardsInput = {
@@ -3349,6 +3428,7 @@ export type StudentCreateWithoutReportCardsInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutReportCardsInput = {
@@ -3384,6 +3464,7 @@ export type StudentUncheckedCreateWithoutReportCardsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutReportCardsInput = {
@@ -3435,6 +3516,7 @@ export type StudentUpdateWithoutReportCardsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutReportCardsInput = {
@@ -3470,6 +3552,7 @@ export type StudentUncheckedUpdateWithoutReportCardsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutAcademicTranscriptsInput = {
@@ -3505,6 +3588,7 @@ export type StudentCreateWithoutAcademicTranscriptsInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutAcademicTranscriptsInput = {
@@ -3540,6 +3624,7 @@ export type StudentUncheckedCreateWithoutAcademicTranscriptsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutAcademicTranscriptsInput = {
@@ -3591,6 +3676,7 @@ export type StudentUpdateWithoutAcademicTranscriptsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutAcademicTranscriptsInput = {
@@ -3626,6 +3712,7 @@ export type StudentUncheckedUpdateWithoutAcademicTranscriptsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutAttendanceReportsInput = {
@@ -3661,6 +3748,7 @@ export type StudentCreateWithoutAttendanceReportsInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutAttendanceReportsInput = {
@@ -3696,6 +3784,7 @@ export type StudentUncheckedCreateWithoutAttendanceReportsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutAttendanceReportsInput = {
@@ -3747,6 +3836,7 @@ export type StudentUpdateWithoutAttendanceReportsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutAttendanceReportsInput = {
@@ -3782,6 +3872,7 @@ export type StudentUncheckedUpdateWithoutAttendanceReportsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutExaminationReportsInput = {
@@ -3817,6 +3908,7 @@ export type StudentCreateWithoutExaminationReportsInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutExaminationReportsInput = {
@@ -3852,6 +3944,7 @@ export type StudentUncheckedCreateWithoutExaminationReportsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutExaminationReportsInput = {
@@ -3903,6 +3996,7 @@ export type StudentUpdateWithoutExaminationReportsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutExaminationReportsInput = {
@@ -3938,6 +4032,7 @@ export type StudentUncheckedUpdateWithoutExaminationReportsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutAccountLinksInput = {
@@ -3973,6 +4068,7 @@ export type StudentCreateWithoutAccountLinksInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutAccountLinksInput = {
@@ -4008,6 +4104,7 @@ export type StudentUncheckedCreateWithoutAccountLinksInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutAccountLinksInput = {
@@ -4059,6 +4156,7 @@ export type StudentUpdateWithoutAccountLinksInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutAccountLinksInput = {
@@ -4094,6 +4192,7 @@ export type StudentUncheckedUpdateWithoutAccountLinksInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutPromotionEligibilityAssessmentsInput = {
@@ -4129,6 +4228,7 @@ export type StudentCreateWithoutPromotionEligibilityAssessmentsInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutPromotionEligibilityAssessmentsInput = {
@@ -4164,6 +4264,7 @@ export type StudentUncheckedCreateWithoutPromotionEligibilityAssessmentsInput = 
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutPromotionEligibilityAssessmentsInput = {
@@ -4215,6 +4316,7 @@ export type StudentUpdateWithoutPromotionEligibilityAssessmentsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutPromotionEligibilityAssessmentsInput = {
@@ -4250,6 +4352,7 @@ export type StudentUncheckedUpdateWithoutPromotionEligibilityAssessmentsInput = 
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutPromotionDecisionsInput = {
@@ -4285,6 +4388,7 @@ export type StudentCreateWithoutPromotionDecisionsInput = {
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutPromotionDecisionsInput = {
@@ -4320,6 +4424,7 @@ export type StudentUncheckedCreateWithoutPromotionDecisionsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutPromotionDecisionsInput = {
@@ -4371,6 +4476,7 @@ export type StudentUpdateWithoutPromotionDecisionsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutPromotionDecisionsInput = {
@@ -4406,6 +4512,7 @@ export type StudentUncheckedUpdateWithoutPromotionDecisionsInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutGraduationCandidatesInput = {
@@ -4441,6 +4548,7 @@ export type StudentCreateWithoutGraduationCandidatesInput = {
   promotionDecisions?: Prisma.PromotionDecisionCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutGraduationCandidatesInput = {
@@ -4476,6 +4584,7 @@ export type StudentUncheckedCreateWithoutGraduationCandidatesInput = {
   promotionDecisions?: Prisma.PromotionDecisionUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutGraduationCandidatesInput = {
@@ -4527,6 +4636,7 @@ export type StudentUpdateWithoutGraduationCandidatesInput = {
   promotionDecisions?: Prisma.PromotionDecisionUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutGraduationCandidatesInput = {
@@ -4562,6 +4672,7 @@ export type StudentUncheckedUpdateWithoutGraduationCandidatesInput = {
   promotionDecisions?: Prisma.PromotionDecisionUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutGraduationRecordsInput = {
@@ -4597,6 +4708,7 @@ export type StudentCreateWithoutGraduationRecordsInput = {
   promotionDecisions?: Prisma.PromotionDecisionCreateNestedManyWithoutStudentInput
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutGraduationRecordsInput = {
@@ -4632,6 +4744,7 @@ export type StudentUncheckedCreateWithoutGraduationRecordsInput = {
   promotionDecisions?: Prisma.PromotionDecisionUncheckedCreateNestedManyWithoutStudentInput
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutGraduationRecordsInput = {
@@ -4683,6 +4796,7 @@ export type StudentUpdateWithoutGraduationRecordsInput = {
   promotionDecisions?: Prisma.PromotionDecisionUpdateManyWithoutStudentNestedInput
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutGraduationRecordsInput = {
@@ -4718,6 +4832,7 @@ export type StudentUncheckedUpdateWithoutGraduationRecordsInput = {
   promotionDecisions?: Prisma.PromotionDecisionUncheckedUpdateManyWithoutStudentNestedInput
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutAcademicProgressionHistoryInput = {
@@ -4753,6 +4868,7 @@ export type StudentCreateWithoutAcademicProgressionHistoryInput = {
   promotionDecisions?: Prisma.PromotionDecisionCreateNestedManyWithoutStudentInput
   graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutAcademicProgressionHistoryInput = {
@@ -4788,6 +4904,7 @@ export type StudentUncheckedCreateWithoutAcademicProgressionHistoryInput = {
   promotionDecisions?: Prisma.PromotionDecisionUncheckedCreateNestedManyWithoutStudentInput
   graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
   graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
+  documents?: Prisma.StudentDocumentUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutAcademicProgressionHistoryInput = {
@@ -4839,6 +4956,7 @@ export type StudentUpdateWithoutAcademicProgressionHistoryInput = {
   promotionDecisions?: Prisma.PromotionDecisionUpdateManyWithoutStudentNestedInput
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutAcademicProgressionHistoryInput = {
@@ -4874,6 +4992,167 @@ export type StudentUncheckedUpdateWithoutAcademicProgressionHistoryInput = {
   promotionDecisions?: Prisma.PromotionDecisionUncheckedUpdateManyWithoutStudentNestedInput
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type StudentCreateWithoutDocumentsInput = {
+  id?: string
+  fullName: string
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.ApplicantGender | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  studentNumber?: string | null
+  school: Prisma.SchoolCreateNestedOneWithoutStudentsInput
+  admissionApplication?: Prisma.AdmissionApplicationCreateNestedOneWithoutStudentInput
+  profile?: Prisma.StudentProfileCreateNestedOneWithoutStudentInput
+  academicEnrollments?: Prisma.AcademicEnrollmentCreateNestedManyWithoutStudentInput
+  transfers?: Prisma.StudentTransferCreateNestedManyWithoutStudentInput
+  academicRecords?: Prisma.StudentAcademicRecordCreateNestedManyWithoutStudentInput
+  guardianRelationships?: Prisma.StudentGuardianRelationshipCreateNestedManyWithoutStudentInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutStudentInput
+  markRecords?: Prisma.MarkRecordCreateNestedManyWithoutStudentInput
+  subjectGradeResults?: Prisma.SubjectGradeResultCreateNestedManyWithoutStudentInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageCreateNestedManyWithoutStudentInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageCreateNestedManyWithoutStudentInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryCreateNestedManyWithoutStudentInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingCreateNestedManyWithoutStudentInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryCreateNestedManyWithoutStudentInput
+  reportCards?: Prisma.ReportCardCreateNestedManyWithoutStudentInput
+  academicTranscripts?: Prisma.StudentAcademicTranscriptCreateNestedManyWithoutStudentInput
+  attendanceReports?: Prisma.AttendanceReportCreateNestedManyWithoutStudentInput
+  examinationReports?: Prisma.ExaminationReportCreateNestedManyWithoutStudentInput
+  accountLinks?: Prisma.StudentAccountLinkCreateNestedManyWithoutStudentInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentCreateNestedManyWithoutStudentInput
+  promotionDecisions?: Prisma.PromotionDecisionCreateNestedManyWithoutStudentInput
+  graduationCandidates?: Prisma.GraduationCandidateCreateNestedManyWithoutStudentInput
+  graduationRecords?: Prisma.GraduationRecordCreateNestedManyWithoutStudentInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryCreateNestedManyWithoutStudentInput
+}
+
+export type StudentUncheckedCreateWithoutDocumentsInput = {
+  id?: string
+  schoolId: string
+  admissionApplicationId?: string | null
+  fullName: string
+  dateOfBirth?: Date | string | null
+  gender?: $Enums.ApplicantGender | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  studentNumber?: string | null
+  profile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutStudentInput
+  academicEnrollments?: Prisma.AcademicEnrollmentUncheckedCreateNestedManyWithoutStudentInput
+  transfers?: Prisma.StudentTransferUncheckedCreateNestedManyWithoutStudentInput
+  academicRecords?: Prisma.StudentAcademicRecordUncheckedCreateNestedManyWithoutStudentInput
+  guardianRelationships?: Prisma.StudentGuardianRelationshipUncheckedCreateNestedManyWithoutStudentInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutStudentInput
+  markRecords?: Prisma.MarkRecordUncheckedCreateNestedManyWithoutStudentInput
+  subjectGradeResults?: Prisma.SubjectGradeResultUncheckedCreateNestedManyWithoutStudentInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageUncheckedCreateNestedManyWithoutStudentInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageUncheckedCreateNestedManyWithoutStudentInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryUncheckedCreateNestedManyWithoutStudentInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUncheckedCreateNestedManyWithoutStudentInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryUncheckedCreateNestedManyWithoutStudentInput
+  reportCards?: Prisma.ReportCardUncheckedCreateNestedManyWithoutStudentInput
+  academicTranscripts?: Prisma.StudentAcademicTranscriptUncheckedCreateNestedManyWithoutStudentInput
+  attendanceReports?: Prisma.AttendanceReportUncheckedCreateNestedManyWithoutStudentInput
+  examinationReports?: Prisma.ExaminationReportUncheckedCreateNestedManyWithoutStudentInput
+  accountLinks?: Prisma.StudentAccountLinkUncheckedCreateNestedManyWithoutStudentInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentUncheckedCreateNestedManyWithoutStudentInput
+  promotionDecisions?: Prisma.PromotionDecisionUncheckedCreateNestedManyWithoutStudentInput
+  graduationCandidates?: Prisma.GraduationCandidateUncheckedCreateNestedManyWithoutStudentInput
+  graduationRecords?: Prisma.GraduationRecordUncheckedCreateNestedManyWithoutStudentInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type StudentCreateOrConnectWithoutDocumentsInput = {
+  where: Prisma.StudentWhereUniqueInput
+  create: Prisma.XOR<Prisma.StudentCreateWithoutDocumentsInput, Prisma.StudentUncheckedCreateWithoutDocumentsInput>
+}
+
+export type StudentUpsertWithoutDocumentsInput = {
+  update: Prisma.XOR<Prisma.StudentUpdateWithoutDocumentsInput, Prisma.StudentUncheckedUpdateWithoutDocumentsInput>
+  create: Prisma.XOR<Prisma.StudentCreateWithoutDocumentsInput, Prisma.StudentUncheckedCreateWithoutDocumentsInput>
+  where?: Prisma.StudentWhereInput
+}
+
+export type StudentUpdateToOneWithWhereWithoutDocumentsInput = {
+  where?: Prisma.StudentWhereInput
+  data: Prisma.XOR<Prisma.StudentUpdateWithoutDocumentsInput, Prisma.StudentUncheckedUpdateWithoutDocumentsInput>
+}
+
+export type StudentUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumApplicantGenderFieldUpdateOperationsInput | $Enums.ApplicantGender | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  school?: Prisma.SchoolUpdateOneRequiredWithoutStudentsNestedInput
+  admissionApplication?: Prisma.AdmissionApplicationUpdateOneWithoutStudentNestedInput
+  profile?: Prisma.StudentProfileUpdateOneWithoutStudentNestedInput
+  academicEnrollments?: Prisma.AcademicEnrollmentUpdateManyWithoutStudentNestedInput
+  transfers?: Prisma.StudentTransferUpdateManyWithoutStudentNestedInput
+  academicRecords?: Prisma.StudentAcademicRecordUpdateManyWithoutStudentNestedInput
+  guardianRelationships?: Prisma.StudentGuardianRelationshipUpdateManyWithoutStudentNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutStudentNestedInput
+  markRecords?: Prisma.MarkRecordUpdateManyWithoutStudentNestedInput
+  subjectGradeResults?: Prisma.SubjectGradeResultUpdateManyWithoutStudentNestedInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageUpdateManyWithoutStudentNestedInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageUpdateManyWithoutStudentNestedInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryUpdateManyWithoutStudentNestedInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUpdateManyWithoutStudentNestedInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryUpdateManyWithoutStudentNestedInput
+  reportCards?: Prisma.ReportCardUpdateManyWithoutStudentNestedInput
+  academicTranscripts?: Prisma.StudentAcademicTranscriptUpdateManyWithoutStudentNestedInput
+  attendanceReports?: Prisma.AttendanceReportUpdateManyWithoutStudentNestedInput
+  examinationReports?: Prisma.ExaminationReportUpdateManyWithoutStudentNestedInput
+  accountLinks?: Prisma.StudentAccountLinkUpdateManyWithoutStudentNestedInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentUpdateManyWithoutStudentNestedInput
+  promotionDecisions?: Prisma.PromotionDecisionUpdateManyWithoutStudentNestedInput
+  graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
+  graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+}
+
+export type StudentUncheckedUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  admissionApplicationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableEnumApplicantGenderFieldUpdateOperationsInput | $Enums.ApplicantGender | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  studentNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profile?: Prisma.StudentProfileUncheckedUpdateOneWithoutStudentNestedInput
+  academicEnrollments?: Prisma.AcademicEnrollmentUncheckedUpdateManyWithoutStudentNestedInput
+  transfers?: Prisma.StudentTransferUncheckedUpdateManyWithoutStudentNestedInput
+  academicRecords?: Prisma.StudentAcademicRecordUncheckedUpdateManyWithoutStudentNestedInput
+  guardianRelationships?: Prisma.StudentGuardianRelationshipUncheckedUpdateManyWithoutStudentNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutStudentNestedInput
+  markRecords?: Prisma.MarkRecordUncheckedUpdateManyWithoutStudentNestedInput
+  subjectGradeResults?: Prisma.SubjectGradeResultUncheckedUpdateManyWithoutStudentNestedInput
+  semesterAcademicAverages?: Prisma.SemesterAcademicAverageUncheckedUpdateManyWithoutStudentNestedInput
+  annualAcademicAverages?: Prisma.AnnualAcademicAverageUncheckedUpdateManyWithoutStudentNestedInput
+  academicPerformanceSummaries?: Prisma.AcademicPerformanceSummaryUncheckedUpdateManyWithoutStudentNestedInput
+  academicStudentRankings?: Prisma.AcademicStudentRankingUncheckedUpdateManyWithoutStudentNestedInput
+  academicPerformanceHistory?: Prisma.AcademicPerformanceHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  reportCards?: Prisma.ReportCardUncheckedUpdateManyWithoutStudentNestedInput
+  academicTranscripts?: Prisma.StudentAcademicTranscriptUncheckedUpdateManyWithoutStudentNestedInput
+  attendanceReports?: Prisma.AttendanceReportUncheckedUpdateManyWithoutStudentNestedInput
+  examinationReports?: Prisma.ExaminationReportUncheckedUpdateManyWithoutStudentNestedInput
+  accountLinks?: Prisma.StudentAccountLinkUncheckedUpdateManyWithoutStudentNestedInput
+  promotionEligibilityAssessments?: Prisma.PromotionEligibilityAssessmentUncheckedUpdateManyWithoutStudentNestedInput
+  promotionDecisions?: Prisma.PromotionDecisionUncheckedUpdateManyWithoutStudentNestedInput
+  graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
+  graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
+  academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateManySchoolInput = {
@@ -4921,6 +5200,7 @@ export type StudentUpdateWithoutSchoolInput = {
   graduationCandidates?: Prisma.GraduationCandidateUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutSchoolInput = {
@@ -4956,6 +5236,7 @@ export type StudentUncheckedUpdateWithoutSchoolInput = {
   graduationCandidates?: Prisma.GraduationCandidateUncheckedUpdateManyWithoutStudentNestedInput
   graduationRecords?: Prisma.GraduationRecordUncheckedUpdateManyWithoutStudentNestedInput
   academicProgressionHistory?: Prisma.AcademicProgressionHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  documents?: Prisma.StudentDocumentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateManyWithoutSchoolInput = {
@@ -4998,6 +5279,7 @@ export type StudentCountOutputType = {
   graduationCandidates: number
   graduationRecords: number
   academicProgressionHistory: number
+  documents: number
 }
 
 export type StudentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5023,6 +5305,7 @@ export type StudentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   graduationCandidates?: boolean | StudentCountOutputTypeCountGraduationCandidatesArgs
   graduationRecords?: boolean | StudentCountOutputTypeCountGraduationRecordsArgs
   academicProgressionHistory?: boolean | StudentCountOutputTypeCountAcademicProgressionHistoryArgs
+  documents?: boolean | StudentCountOutputTypeCountDocumentsArgs
 }
 
 /**
@@ -5189,6 +5472,13 @@ export type StudentCountOutputTypeCountAcademicProgressionHistoryArgs<ExtArgs ex
   where?: Prisma.AcademicProgressionHistoryWhereInput
 }
 
+/**
+ * StudentCountOutputType without action
+ */
+export type StudentCountOutputTypeCountDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StudentDocumentWhereInput
+}
+
 
 export type StudentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -5226,6 +5516,7 @@ export type StudentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   graduationCandidates?: boolean | Prisma.Student$graduationCandidatesArgs<ExtArgs>
   graduationRecords?: boolean | Prisma.Student$graduationRecordsArgs<ExtArgs>
   academicProgressionHistory?: boolean | Prisma.Student$academicProgressionHistoryArgs<ExtArgs>
+  documents?: boolean | Prisma.Student$documentsArgs<ExtArgs>
   _count?: boolean | Prisma.StudentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["student"]>
 
@@ -5299,6 +5590,7 @@ export type StudentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   graduationCandidates?: boolean | Prisma.Student$graduationCandidatesArgs<ExtArgs>
   graduationRecords?: boolean | Prisma.Student$graduationRecordsArgs<ExtArgs>
   academicProgressionHistory?: boolean | Prisma.Student$academicProgressionHistoryArgs<ExtArgs>
+  documents?: boolean | Prisma.Student$documentsArgs<ExtArgs>
   _count?: boolean | Prisma.StudentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StudentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5338,6 +5630,7 @@ export type $StudentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     graduationCandidates: Prisma.$GraduationCandidatePayload<ExtArgs>[]
     graduationRecords: Prisma.$GraduationRecordPayload<ExtArgs>[]
     academicProgressionHistory: Prisma.$AcademicProgressionHistoryPayload<ExtArgs>[]
+    documents: Prisma.$StudentDocumentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -5769,6 +6062,7 @@ export interface Prisma__StudentClient<T, Null = never, ExtArgs extends runtime.
   graduationCandidates<T extends Prisma.Student$graduationCandidatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$graduationCandidatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GraduationCandidatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   graduationRecords<T extends Prisma.Student$graduationRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$graduationRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GraduationRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   academicProgressionHistory<T extends Prisma.Student$academicProgressionHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$academicProgressionHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicProgressionHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  documents<T extends Prisma.Student$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6772,6 +7066,30 @@ export type Student$academicProgressionHistoryArgs<ExtArgs extends runtime.Types
   take?: number
   skip?: number
   distinct?: Prisma.AcademicProgressionHistoryScalarFieldEnum | Prisma.AcademicProgressionHistoryScalarFieldEnum[]
+}
+
+/**
+ * Student.documents
+ */
+export type Student$documentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StudentDocument
+   */
+  select?: Prisma.StudentDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StudentDocument
+   */
+  omit?: Prisma.StudentDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StudentDocumentInclude<ExtArgs> | null
+  where?: Prisma.StudentDocumentWhereInput
+  orderBy?: Prisma.StudentDocumentOrderByWithRelationInput | Prisma.StudentDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.StudentDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StudentDocumentScalarFieldEnum | Prisma.StudentDocumentScalarFieldEnum[]
 }
 
 /**

@@ -146,7 +146,10 @@ export const ModelName = {
   TeacherAnnouncement: 'TeacherAnnouncement',
   AnnouncementTarget: 'AnnouncementTarget',
   AnnouncementAttachment: 'AnnouncementAttachment',
-  AnnouncementPublicationHistory: 'AnnouncementPublicationHistory'
+  AnnouncementPublicationHistory: 'AnnouncementPublicationHistory',
+  StudentDocument: 'StudentDocument',
+  TeacherDocument: 'TeacherDocument',
+  ReportDocument: 'ReportDocument'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -504,6 +507,8 @@ export const AdmissionDocumentScalarFieldEnum = {
   storagePath: 'storagePath',
   mimeType: 'mimeType',
   sizeBytes: 'sizeBytes',
+  metadata: 'metadata',
+  version: 'version',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -849,7 +854,8 @@ export const GuardianPermissionScalarFieldEnum = {
   canViewAnnouncements: 'canViewAnnouncements',
   canReceiveNotifications: 'canReceiveNotifications',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  canViewStudentDocuments: 'canViewStudentDocuments'
 } as const
 
 export type GuardianPermissionScalarFieldEnum = (typeof GuardianPermissionScalarFieldEnum)[keyof typeof GuardianPermissionScalarFieldEnum]
@@ -1992,6 +1998,84 @@ export const AnnouncementPublicationHistoryScalarFieldEnum = {
 } as const
 
 export type AnnouncementPublicationHistoryScalarFieldEnum = (typeof AnnouncementPublicationHistoryScalarFieldEnum)[keyof typeof AnnouncementPublicationHistoryScalarFieldEnum]
+
+
+export const StudentDocumentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  studentId: 'studentId',
+  documentType: 'documentType',
+  title: 'title',
+  description: 'description',
+  originalName: 'originalName',
+  storedName: 'storedName',
+  mimeType: 'mimeType',
+  extension: 'extension',
+  fileSize: 'fileSize',
+  storagePath: 'storagePath',
+  status: 'status',
+  uploadedById: 'uploadedById',
+  archivedAt: 'archivedAt',
+  archivedById: 'archivedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  metadata: 'metadata',
+  version: 'version'
+} as const
+
+export type StudentDocumentScalarFieldEnum = (typeof StudentDocumentScalarFieldEnum)[keyof typeof StudentDocumentScalarFieldEnum]
+
+
+export const TeacherDocumentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  teacherId: 'teacherId',
+  documentType: 'documentType',
+  title: 'title',
+  description: 'description',
+  originalName: 'originalName',
+  storedName: 'storedName',
+  mimeType: 'mimeType',
+  extension: 'extension',
+  fileSize: 'fileSize',
+  storagePath: 'storagePath',
+  status: 'status',
+  uploadedById: 'uploadedById',
+  archivedAt: 'archivedAt',
+  archivedById: 'archivedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  metadata: 'metadata',
+  version: 'version'
+} as const
+
+export type TeacherDocumentScalarFieldEnum = (typeof TeacherDocumentScalarFieldEnum)[keyof typeof TeacherDocumentScalarFieldEnum]
+
+
+export const ReportDocumentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  reportType: 'reportType',
+  reportCardId: 'reportCardId',
+  transcriptId: 'transcriptId',
+  attendanceReportId: 'attendanceReportId',
+  examinationReportId: 'examinationReportId',
+  originalName: 'originalName',
+  storedName: 'storedName',
+  mimeType: 'mimeType',
+  extension: 'extension',
+  fileSize: 'fileSize',
+  storagePath: 'storagePath',
+  title: 'title',
+  description: 'description',
+  metadata: 'metadata',
+  version: 'version',
+  uploadedById: 'uploadedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ReportDocumentScalarFieldEnum = (typeof ReportDocumentScalarFieldEnum)[keyof typeof ReportDocumentScalarFieldEnum]
 
 
 export const SortOrder = {

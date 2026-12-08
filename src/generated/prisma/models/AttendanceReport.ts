@@ -395,6 +395,7 @@ export type AttendanceReportWhereInput = {
   semester?: Prisma.XOR<Prisma.SemesterNullableScalarRelationFilter, Prisma.SemesterWhereInput> | null
   generatedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   publishedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  documents?: Prisma.ReportDocumentListRelationFilter
 }
 
 export type AttendanceReportOrderByWithRelationInput = {
@@ -429,6 +430,7 @@ export type AttendanceReportOrderByWithRelationInput = {
   semester?: Prisma.SemesterOrderByWithRelationInput
   generatedBy?: Prisma.UserOrderByWithRelationInput
   publishedBy?: Prisma.UserOrderByWithRelationInput
+  documents?: Prisma.ReportDocumentOrderByRelationAggregateInput
 }
 
 export type AttendanceReportWhereUniqueInput = Prisma.AtLeast<{
@@ -468,6 +470,7 @@ export type AttendanceReportWhereUniqueInput = Prisma.AtLeast<{
   semester?: Prisma.XOR<Prisma.SemesterNullableScalarRelationFilter, Prisma.SemesterWhereInput> | null
   generatedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   publishedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  documents?: Prisma.ReportDocumentListRelationFilter
 }, "id" | "id_schoolId" | "schoolId_reportNumber">
 
 export type AttendanceReportOrderByWithAggregationInput = {
@@ -557,6 +560,7 @@ export type AttendanceReportCreateInput = {
   semester?: Prisma.SemesterCreateNestedOneWithoutAttendanceReportsInput
   generatedBy: Prisma.UserCreateNestedOneWithoutGeneratedAttendanceReportsInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedAttendanceReportsInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutAttendanceReportInput
 }
 
 export type AttendanceReportUncheckedCreateInput = {
@@ -584,6 +588,7 @@ export type AttendanceReportUncheckedCreateInput = {
   status?: $Enums.ReportPublicationStatus
   publishedAt?: Date | string | null
   publishedById?: string | null
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutAttendanceReportInput
 }
 
 export type AttendanceReportUpdateInput = {
@@ -611,6 +616,7 @@ export type AttendanceReportUpdateInput = {
   semester?: Prisma.SemesterUpdateOneWithoutAttendanceReportsNestedInput
   generatedBy?: Prisma.UserUpdateOneRequiredWithoutGeneratedAttendanceReportsNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedAttendanceReportsNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutAttendanceReportNestedInput
 }
 
 export type AttendanceReportUncheckedUpdateInput = {
@@ -638,6 +644,7 @@ export type AttendanceReportUncheckedUpdateInput = {
   status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutAttendanceReportNestedInput
 }
 
 export type AttendanceReportCreateManyInput = {
@@ -831,6 +838,11 @@ export type AttendanceReportSumOrderByAggregateInput = {
   excusedCount?: Prisma.SortOrder
   halfDayCount?: Prisma.SortOrder
   attendancePercentage?: Prisma.SortOrder
+}
+
+export type AttendanceReportNullableScalarRelationFilter = {
+  is?: Prisma.AttendanceReportWhereInput | null
+  isNot?: Prisma.AttendanceReportWhereInput | null
 }
 
 export type AttendanceReportCreateNestedManyWithoutSchoolInput = {
@@ -1135,6 +1147,22 @@ export type EnumReportPublicationStatusFieldUpdateOperationsInput = {
   set?: $Enums.ReportPublicationStatus
 }
 
+export type AttendanceReportCreateNestedOneWithoutDocumentsInput = {
+  create?: Prisma.XOR<Prisma.AttendanceReportCreateWithoutDocumentsInput, Prisma.AttendanceReportUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.AttendanceReportCreateOrConnectWithoutDocumentsInput
+  connect?: Prisma.AttendanceReportWhereUniqueInput
+}
+
+export type AttendanceReportUpdateOneWithoutDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.AttendanceReportCreateWithoutDocumentsInput, Prisma.AttendanceReportUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.AttendanceReportCreateOrConnectWithoutDocumentsInput
+  upsert?: Prisma.AttendanceReportUpsertWithoutDocumentsInput
+  disconnect?: Prisma.AttendanceReportWhereInput | boolean
+  delete?: Prisma.AttendanceReportWhereInput | boolean
+  connect?: Prisma.AttendanceReportWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttendanceReportUpdateToOneWithWhereWithoutDocumentsInput, Prisma.AttendanceReportUpdateWithoutDocumentsInput>, Prisma.AttendanceReportUncheckedUpdateWithoutDocumentsInput>
+}
+
 export type AttendanceReportCreateWithoutSchoolInput = {
   id?: string
   reportNumber: string
@@ -1159,6 +1187,7 @@ export type AttendanceReportCreateWithoutSchoolInput = {
   semester?: Prisma.SemesterCreateNestedOneWithoutAttendanceReportsInput
   generatedBy: Prisma.UserCreateNestedOneWithoutGeneratedAttendanceReportsInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedAttendanceReportsInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutAttendanceReportInput
 }
 
 export type AttendanceReportUncheckedCreateWithoutSchoolInput = {
@@ -1185,6 +1214,7 @@ export type AttendanceReportUncheckedCreateWithoutSchoolInput = {
   status?: $Enums.ReportPublicationStatus
   publishedAt?: Date | string | null
   publishedById?: string | null
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutAttendanceReportInput
 }
 
 export type AttendanceReportCreateOrConnectWithoutSchoolInput = {
@@ -1267,6 +1297,7 @@ export type AttendanceReportCreateWithoutStudentInput = {
   semester?: Prisma.SemesterCreateNestedOneWithoutAttendanceReportsInput
   generatedBy: Prisma.UserCreateNestedOneWithoutGeneratedAttendanceReportsInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedAttendanceReportsInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutAttendanceReportInput
 }
 
 export type AttendanceReportUncheckedCreateWithoutStudentInput = {
@@ -1292,6 +1323,7 @@ export type AttendanceReportUncheckedCreateWithoutStudentInput = {
   status?: $Enums.ReportPublicationStatus
   publishedAt?: Date | string | null
   publishedById?: string | null
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutAttendanceReportInput
 }
 
 export type AttendanceReportCreateOrConnectWithoutStudentInput = {
@@ -1344,6 +1376,7 @@ export type AttendanceReportCreateWithoutGeneratedByInput = {
   section?: Prisma.SectionCreateNestedOneWithoutAttendanceReportsInput
   semester?: Prisma.SemesterCreateNestedOneWithoutAttendanceReportsInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedAttendanceReportsInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutAttendanceReportInput
 }
 
 export type AttendanceReportUncheckedCreateWithoutGeneratedByInput = {
@@ -1370,6 +1403,7 @@ export type AttendanceReportUncheckedCreateWithoutGeneratedByInput = {
   status?: $Enums.ReportPublicationStatus
   publishedAt?: Date | string | null
   publishedById?: string | null
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutAttendanceReportInput
 }
 
 export type AttendanceReportCreateOrConnectWithoutGeneratedByInput = {
@@ -1406,6 +1440,7 @@ export type AttendanceReportCreateWithoutPublishedByInput = {
   section?: Prisma.SectionCreateNestedOneWithoutAttendanceReportsInput
   semester?: Prisma.SemesterCreateNestedOneWithoutAttendanceReportsInput
   generatedBy: Prisma.UserCreateNestedOneWithoutGeneratedAttendanceReportsInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutAttendanceReportInput
 }
 
 export type AttendanceReportUncheckedCreateWithoutPublishedByInput = {
@@ -1432,6 +1467,7 @@ export type AttendanceReportUncheckedCreateWithoutPublishedByInput = {
   createdAt?: Date | string
   status?: $Enums.ReportPublicationStatus
   publishedAt?: Date | string | null
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutAttendanceReportInput
 }
 
 export type AttendanceReportCreateOrConnectWithoutPublishedByInput = {
@@ -1500,6 +1536,7 @@ export type AttendanceReportCreateWithoutAcademicYearInput = {
   semester?: Prisma.SemesterCreateNestedOneWithoutAttendanceReportsInput
   generatedBy: Prisma.UserCreateNestedOneWithoutGeneratedAttendanceReportsInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedAttendanceReportsInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutAttendanceReportInput
 }
 
 export type AttendanceReportUncheckedCreateWithoutAcademicYearInput = {
@@ -1525,6 +1562,7 @@ export type AttendanceReportUncheckedCreateWithoutAcademicYearInput = {
   status?: $Enums.ReportPublicationStatus
   publishedAt?: Date | string | null
   publishedById?: string | null
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutAttendanceReportInput
 }
 
 export type AttendanceReportCreateOrConnectWithoutAcademicYearInput = {
@@ -1577,6 +1615,7 @@ export type AttendanceReportCreateWithoutSemesterInput = {
   section?: Prisma.SectionCreateNestedOneWithoutAttendanceReportsInput
   generatedBy: Prisma.UserCreateNestedOneWithoutGeneratedAttendanceReportsInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedAttendanceReportsInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutAttendanceReportInput
 }
 
 export type AttendanceReportUncheckedCreateWithoutSemesterInput = {
@@ -1602,6 +1641,7 @@ export type AttendanceReportUncheckedCreateWithoutSemesterInput = {
   status?: $Enums.ReportPublicationStatus
   publishedAt?: Date | string | null
   publishedById?: string | null
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutAttendanceReportInput
 }
 
 export type AttendanceReportCreateOrConnectWithoutSemesterInput = {
@@ -1654,6 +1694,7 @@ export type AttendanceReportCreateWithoutSectionInput = {
   semester?: Prisma.SemesterCreateNestedOneWithoutAttendanceReportsInput
   generatedBy: Prisma.UserCreateNestedOneWithoutGeneratedAttendanceReportsInput
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedAttendanceReportsInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutAttendanceReportInput
 }
 
 export type AttendanceReportUncheckedCreateWithoutSectionInput = {
@@ -1679,6 +1720,7 @@ export type AttendanceReportUncheckedCreateWithoutSectionInput = {
   status?: $Enums.ReportPublicationStatus
   publishedAt?: Date | string | null
   publishedById?: string | null
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutAttendanceReportInput
 }
 
 export type AttendanceReportCreateOrConnectWithoutSectionInput = {
@@ -1705,6 +1747,130 @@ export type AttendanceReportUpdateWithWhereUniqueWithoutSectionInput = {
 export type AttendanceReportUpdateManyWithWhereWithoutSectionInput = {
   where: Prisma.AttendanceReportScalarWhereInput
   data: Prisma.XOR<Prisma.AttendanceReportUpdateManyMutationInput, Prisma.AttendanceReportUncheckedUpdateManyWithoutSectionInput>
+}
+
+export type AttendanceReportCreateWithoutDocumentsInput = {
+  id?: string
+  reportNumber: string
+  scope: $Enums.AttendanceReportScope
+  startDate: Date | string
+  endDate: Date | string
+  totalSessions?: number
+  presentCount?: number
+  absentCount?: number
+  lateCount?: number
+  excusedCount?: number
+  halfDayCount?: number
+  attendancePercentage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reportDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  generatedAt?: Date | string
+  createdAt?: Date | string
+  status?: $Enums.ReportPublicationStatus
+  publishedAt?: Date | string | null
+  school: Prisma.SchoolCreateNestedOneWithoutAttendanceReportsInput
+  academicYear: Prisma.AcademicYearCreateNestedOneWithoutAttendanceReportsInput
+  student?: Prisma.StudentCreateNestedOneWithoutAttendanceReportsInput
+  section?: Prisma.SectionCreateNestedOneWithoutAttendanceReportsInput
+  semester?: Prisma.SemesterCreateNestedOneWithoutAttendanceReportsInput
+  generatedBy: Prisma.UserCreateNestedOneWithoutGeneratedAttendanceReportsInput
+  publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedAttendanceReportsInput
+}
+
+export type AttendanceReportUncheckedCreateWithoutDocumentsInput = {
+  id?: string
+  schoolId: string
+  academicYearId: string
+  studentId?: string | null
+  sectionId?: string | null
+  semesterId?: string | null
+  reportNumber: string
+  scope: $Enums.AttendanceReportScope
+  startDate: Date | string
+  endDate: Date | string
+  totalSessions?: number
+  presentCount?: number
+  absentCount?: number
+  lateCount?: number
+  excusedCount?: number
+  halfDayCount?: number
+  attendancePercentage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reportDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  generatedById: string
+  generatedAt?: Date | string
+  createdAt?: Date | string
+  status?: $Enums.ReportPublicationStatus
+  publishedAt?: Date | string | null
+  publishedById?: string | null
+}
+
+export type AttendanceReportCreateOrConnectWithoutDocumentsInput = {
+  where: Prisma.AttendanceReportWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttendanceReportCreateWithoutDocumentsInput, Prisma.AttendanceReportUncheckedCreateWithoutDocumentsInput>
+}
+
+export type AttendanceReportUpsertWithoutDocumentsInput = {
+  update: Prisma.XOR<Prisma.AttendanceReportUpdateWithoutDocumentsInput, Prisma.AttendanceReportUncheckedUpdateWithoutDocumentsInput>
+  create: Prisma.XOR<Prisma.AttendanceReportCreateWithoutDocumentsInput, Prisma.AttendanceReportUncheckedCreateWithoutDocumentsInput>
+  where?: Prisma.AttendanceReportWhereInput
+}
+
+export type AttendanceReportUpdateToOneWithWhereWithoutDocumentsInput = {
+  where?: Prisma.AttendanceReportWhereInput
+  data: Prisma.XOR<Prisma.AttendanceReportUpdateWithoutDocumentsInput, Prisma.AttendanceReportUncheckedUpdateWithoutDocumentsInput>
+}
+
+export type AttendanceReportUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reportNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  scope?: Prisma.EnumAttendanceReportScopeFieldUpdateOperationsInput | $Enums.AttendanceReportScope
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  totalSessions?: Prisma.IntFieldUpdateOperationsInput | number
+  presentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  absentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lateCount?: Prisma.IntFieldUpdateOperationsInput | number
+  excusedCount?: Prisma.IntFieldUpdateOperationsInput | number
+  halfDayCount?: Prisma.IntFieldUpdateOperationsInput | number
+  attendancePercentage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reportDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  generatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  school?: Prisma.SchoolUpdateOneRequiredWithoutAttendanceReportsNestedInput
+  academicYear?: Prisma.AcademicYearUpdateOneRequiredWithoutAttendanceReportsNestedInput
+  student?: Prisma.StudentUpdateOneWithoutAttendanceReportsNestedInput
+  section?: Prisma.SectionUpdateOneWithoutAttendanceReportsNestedInput
+  semester?: Prisma.SemesterUpdateOneWithoutAttendanceReportsNestedInput
+  generatedBy?: Prisma.UserUpdateOneRequiredWithoutGeneratedAttendanceReportsNestedInput
+  publishedBy?: Prisma.UserUpdateOneWithoutPublishedAttendanceReportsNestedInput
+}
+
+export type AttendanceReportUncheckedUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  academicYearId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semesterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reportNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  scope?: Prisma.EnumAttendanceReportScopeFieldUpdateOperationsInput | $Enums.AttendanceReportScope
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  totalSessions?: Prisma.IntFieldUpdateOperationsInput | number
+  presentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  absentCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lateCount?: Prisma.IntFieldUpdateOperationsInput | number
+  excusedCount?: Prisma.IntFieldUpdateOperationsInput | number
+  halfDayCount?: Prisma.IntFieldUpdateOperationsInput | number
+  attendancePercentage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  reportDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  generatedById?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AttendanceReportCreateManySchoolInput = {
@@ -1757,6 +1923,7 @@ export type AttendanceReportUpdateWithoutSchoolInput = {
   semester?: Prisma.SemesterUpdateOneWithoutAttendanceReportsNestedInput
   generatedBy?: Prisma.UserUpdateOneRequiredWithoutGeneratedAttendanceReportsNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedAttendanceReportsNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutAttendanceReportNestedInput
 }
 
 export type AttendanceReportUncheckedUpdateWithoutSchoolInput = {
@@ -1783,6 +1950,7 @@ export type AttendanceReportUncheckedUpdateWithoutSchoolInput = {
   status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutAttendanceReportNestedInput
 }
 
 export type AttendanceReportUncheckedUpdateManyWithoutSchoolInput = {
@@ -1860,6 +2028,7 @@ export type AttendanceReportUpdateWithoutStudentInput = {
   semester?: Prisma.SemesterUpdateOneWithoutAttendanceReportsNestedInput
   generatedBy?: Prisma.UserUpdateOneRequiredWithoutGeneratedAttendanceReportsNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedAttendanceReportsNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutAttendanceReportNestedInput
 }
 
 export type AttendanceReportUncheckedUpdateWithoutStudentInput = {
@@ -1885,6 +2054,7 @@ export type AttendanceReportUncheckedUpdateWithoutStudentInput = {
   status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutAttendanceReportNestedInput
 }
 
 export type AttendanceReportUncheckedUpdateManyWithoutStudentInput = {
@@ -1988,6 +2158,7 @@ export type AttendanceReportUpdateWithoutGeneratedByInput = {
   section?: Prisma.SectionUpdateOneWithoutAttendanceReportsNestedInput
   semester?: Prisma.SemesterUpdateOneWithoutAttendanceReportsNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedAttendanceReportsNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutAttendanceReportNestedInput
 }
 
 export type AttendanceReportUncheckedUpdateWithoutGeneratedByInput = {
@@ -2014,6 +2185,7 @@ export type AttendanceReportUncheckedUpdateWithoutGeneratedByInput = {
   status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutAttendanceReportNestedInput
 }
 
 export type AttendanceReportUncheckedUpdateManyWithoutGeneratedByInput = {
@@ -2066,6 +2238,7 @@ export type AttendanceReportUpdateWithoutPublishedByInput = {
   section?: Prisma.SectionUpdateOneWithoutAttendanceReportsNestedInput
   semester?: Prisma.SemesterUpdateOneWithoutAttendanceReportsNestedInput
   generatedBy?: Prisma.UserUpdateOneRequiredWithoutGeneratedAttendanceReportsNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutAttendanceReportNestedInput
 }
 
 export type AttendanceReportUncheckedUpdateWithoutPublishedByInput = {
@@ -2092,6 +2265,7 @@ export type AttendanceReportUncheckedUpdateWithoutPublishedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutAttendanceReportNestedInput
 }
 
 export type AttendanceReportUncheckedUpdateManyWithoutPublishedByInput = {
@@ -2169,6 +2343,7 @@ export type AttendanceReportUpdateWithoutAcademicYearInput = {
   semester?: Prisma.SemesterUpdateOneWithoutAttendanceReportsNestedInput
   generatedBy?: Prisma.UserUpdateOneRequiredWithoutGeneratedAttendanceReportsNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedAttendanceReportsNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutAttendanceReportNestedInput
 }
 
 export type AttendanceReportUncheckedUpdateWithoutAcademicYearInput = {
@@ -2194,6 +2369,7 @@ export type AttendanceReportUncheckedUpdateWithoutAcademicYearInput = {
   status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutAttendanceReportNestedInput
 }
 
 export type AttendanceReportUncheckedUpdateManyWithoutAcademicYearInput = {
@@ -2270,6 +2446,7 @@ export type AttendanceReportUpdateWithoutSemesterInput = {
   section?: Prisma.SectionUpdateOneWithoutAttendanceReportsNestedInput
   generatedBy?: Prisma.UserUpdateOneRequiredWithoutGeneratedAttendanceReportsNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedAttendanceReportsNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutAttendanceReportNestedInput
 }
 
 export type AttendanceReportUncheckedUpdateWithoutSemesterInput = {
@@ -2295,6 +2472,7 @@ export type AttendanceReportUncheckedUpdateWithoutSemesterInput = {
   status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutAttendanceReportNestedInput
 }
 
 export type AttendanceReportUncheckedUpdateManyWithoutSemesterInput = {
@@ -2371,6 +2549,7 @@ export type AttendanceReportUpdateWithoutSectionInput = {
   semester?: Prisma.SemesterUpdateOneWithoutAttendanceReportsNestedInput
   generatedBy?: Prisma.UserUpdateOneRequiredWithoutGeneratedAttendanceReportsNestedInput
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedAttendanceReportsNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutAttendanceReportNestedInput
 }
 
 export type AttendanceReportUncheckedUpdateWithoutSectionInput = {
@@ -2396,6 +2575,7 @@ export type AttendanceReportUncheckedUpdateWithoutSectionInput = {
   status?: Prisma.EnumReportPublicationStatusFieldUpdateOperationsInput | $Enums.ReportPublicationStatus
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutAttendanceReportNestedInput
 }
 
 export type AttendanceReportUncheckedUpdateManyWithoutSectionInput = {
@@ -2423,6 +2603,35 @@ export type AttendanceReportUncheckedUpdateManyWithoutSectionInput = {
   publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
+
+/**
+ * Count Type AttendanceReportCountOutputType
+ */
+
+export type AttendanceReportCountOutputType = {
+  documents: number
+}
+
+export type AttendanceReportCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  documents?: boolean | AttendanceReportCountOutputTypeCountDocumentsArgs
+}
+
+/**
+ * AttendanceReportCountOutputType without action
+ */
+export type AttendanceReportCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AttendanceReportCountOutputType
+   */
+  select?: Prisma.AttendanceReportCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * AttendanceReportCountOutputType without action
+ */
+export type AttendanceReportCountOutputTypeCountDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReportDocumentWhereInput
+}
 
 
 export type AttendanceReportSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2457,6 +2666,8 @@ export type AttendanceReportSelect<ExtArgs extends runtime.Types.Extensions.Inte
   semester?: boolean | Prisma.AttendanceReport$semesterArgs<ExtArgs>
   generatedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   publishedBy?: boolean | Prisma.AttendanceReport$publishedByArgs<ExtArgs>
+  documents?: boolean | Prisma.AttendanceReport$documentsArgs<ExtArgs>
+  _count?: boolean | Prisma.AttendanceReportCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["attendanceReport"]>
 
 export type AttendanceReportSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2563,6 +2774,8 @@ export type AttendanceReportInclude<ExtArgs extends runtime.Types.Extensions.Int
   semester?: boolean | Prisma.AttendanceReport$semesterArgs<ExtArgs>
   generatedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   publishedBy?: boolean | Prisma.AttendanceReport$publishedByArgs<ExtArgs>
+  documents?: boolean | Prisma.AttendanceReport$documentsArgs<ExtArgs>
+  _count?: boolean | Prisma.AttendanceReportCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AttendanceReportIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
@@ -2593,6 +2806,7 @@ export type $AttendanceReportPayload<ExtArgs extends runtime.Types.Extensions.In
     semester: Prisma.$SemesterPayload<ExtArgs> | null
     generatedBy: Prisma.$UserPayload<ExtArgs>
     publishedBy: Prisma.$UserPayload<ExtArgs> | null
+    documents: Prisma.$ReportDocumentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3020,6 +3234,7 @@ export interface Prisma__AttendanceReportClient<T, Null = never, ExtArgs extends
   semester<T extends Prisma.AttendanceReport$semesterArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttendanceReport$semesterArgs<ExtArgs>>): Prisma.Prisma__SemesterClient<runtime.Types.Result.GetResult<Prisma.$SemesterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   generatedBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   publishedBy<T extends Prisma.AttendanceReport$publishedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttendanceReport$publishedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  documents<T extends Prisma.AttendanceReport$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttendanceReport$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3547,6 +3762,30 @@ export type AttendanceReport$publishedByArgs<ExtArgs extends runtime.Types.Exten
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
+}
+
+/**
+ * AttendanceReport.documents
+ */
+export type AttendanceReport$documentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReportDocument
+   */
+  select?: Prisma.ReportDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReportDocument
+   */
+  omit?: Prisma.ReportDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReportDocumentInclude<ExtArgs> | null
+  where?: Prisma.ReportDocumentWhereInput
+  orderBy?: Prisma.ReportDocumentOrderByWithRelationInput | Prisma.ReportDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.ReportDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReportDocumentScalarFieldEnum | Prisma.ReportDocumentScalarFieldEnum[]
 }
 
 /**

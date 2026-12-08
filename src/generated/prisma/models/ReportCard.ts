@@ -408,6 +408,7 @@ export type ReportCardWhereInput = {
   subjects?: Prisma.ReportCardSubjectListRelationFilter
   attendance?: Prisma.XOR<Prisma.ReportCardAttendanceNullableScalarRelationFilter, Prisma.ReportCardAttendanceWhereInput> | null
   history?: Prisma.ReportCardHistoryListRelationFilter
+  documents?: Prisma.ReportDocumentListRelationFilter
 }
 
 export type ReportCardOrderByWithRelationInput = {
@@ -448,6 +449,7 @@ export type ReportCardOrderByWithRelationInput = {
   subjects?: Prisma.ReportCardSubjectOrderByRelationAggregateInput
   attendance?: Prisma.ReportCardAttendanceOrderByWithRelationInput
   history?: Prisma.ReportCardHistoryOrderByRelationAggregateInput
+  documents?: Prisma.ReportDocumentOrderByRelationAggregateInput
 }
 
 export type ReportCardWhereUniqueInput = Prisma.AtLeast<{
@@ -493,6 +495,7 @@ export type ReportCardWhereUniqueInput = Prisma.AtLeast<{
   subjects?: Prisma.ReportCardSubjectListRelationFilter
   attendance?: Prisma.XOR<Prisma.ReportCardAttendanceNullableScalarRelationFilter, Prisma.ReportCardAttendanceWhereInput> | null
   history?: Prisma.ReportCardHistoryListRelationFilter
+  documents?: Prisma.ReportDocumentListRelationFilter
 }, "id" | "schoolId_reportNumber" | "id_schoolId">
 
 export type ReportCardOrderByWithAggregationInput = {
@@ -588,6 +591,7 @@ export type ReportCardCreateInput = {
   subjects?: Prisma.ReportCardSubjectCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardUncheckedCreateInput = {
@@ -619,6 +623,7 @@ export type ReportCardUncheckedCreateInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceUncheckedCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryUncheckedCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardUpdateInput = {
@@ -650,6 +655,7 @@ export type ReportCardUpdateInput = {
   subjects?: Prisma.ReportCardSubjectUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateInput = {
@@ -681,6 +687,7 @@ export type ReportCardUncheckedUpdateInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUncheckedUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUncheckedUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardCreateManyInput = {
@@ -883,6 +890,11 @@ export type ReportCardSumOrderByAggregateInput = {
 export type ReportCardScalarRelationFilter = {
   is?: Prisma.ReportCardWhereInput
   isNot?: Prisma.ReportCardWhereInput
+}
+
+export type ReportCardNullableScalarRelationFilter = {
+  is?: Prisma.ReportCardWhereInput | null
+  isNot?: Prisma.ReportCardWhereInput | null
 }
 
 export type ReportCardCreateNestedManyWithoutSchoolInput = {
@@ -1313,6 +1325,22 @@ export type ReportCardUpdateOneRequiredWithoutHistoryNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ReportCardUpdateToOneWithWhereWithoutHistoryInput, Prisma.ReportCardUpdateWithoutHistoryInput>, Prisma.ReportCardUncheckedUpdateWithoutHistoryInput>
 }
 
+export type ReportCardCreateNestedOneWithoutDocumentsInput = {
+  create?: Prisma.XOR<Prisma.ReportCardCreateWithoutDocumentsInput, Prisma.ReportCardUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.ReportCardCreateOrConnectWithoutDocumentsInput
+  connect?: Prisma.ReportCardWhereUniqueInput
+}
+
+export type ReportCardUpdateOneWithoutDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.ReportCardCreateWithoutDocumentsInput, Prisma.ReportCardUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.ReportCardCreateOrConnectWithoutDocumentsInput
+  upsert?: Prisma.ReportCardUpsertWithoutDocumentsInput
+  disconnect?: Prisma.ReportCardWhereInput | boolean
+  delete?: Prisma.ReportCardWhereInput | boolean
+  connect?: Prisma.ReportCardWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ReportCardUpdateToOneWithWhereWithoutDocumentsInput, Prisma.ReportCardUpdateWithoutDocumentsInput>, Prisma.ReportCardUncheckedUpdateWithoutDocumentsInput>
+}
+
 export type ReportCardCreateWithoutSchoolInput = {
   id?: string
   reportNumber: string
@@ -1341,6 +1369,7 @@ export type ReportCardCreateWithoutSchoolInput = {
   subjects?: Prisma.ReportCardSubjectCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardUncheckedCreateWithoutSchoolInput = {
@@ -1371,6 +1400,7 @@ export type ReportCardUncheckedCreateWithoutSchoolInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceUncheckedCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryUncheckedCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardCreateOrConnectWithoutSchoolInput = {
@@ -1458,6 +1488,7 @@ export type ReportCardCreateWithoutStudentInput = {
   subjects?: Prisma.ReportCardSubjectCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardUncheckedCreateWithoutStudentInput = {
@@ -1487,6 +1518,7 @@ export type ReportCardUncheckedCreateWithoutStudentInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceUncheckedCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryUncheckedCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardCreateOrConnectWithoutStudentInput = {
@@ -1543,6 +1575,7 @@ export type ReportCardCreateWithoutCreatedByInput = {
   subjects?: Prisma.ReportCardSubjectCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardUncheckedCreateWithoutCreatedByInput = {
@@ -1573,6 +1606,7 @@ export type ReportCardUncheckedCreateWithoutCreatedByInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceUncheckedCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryUncheckedCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardCreateOrConnectWithoutCreatedByInput = {
@@ -1613,6 +1647,7 @@ export type ReportCardCreateWithoutPublishedByInput = {
   subjects?: Prisma.ReportCardSubjectCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardUncheckedCreateWithoutPublishedByInput = {
@@ -1643,6 +1678,7 @@ export type ReportCardUncheckedCreateWithoutPublishedByInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceUncheckedCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryUncheckedCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardCreateOrConnectWithoutPublishedByInput = {
@@ -1715,6 +1751,7 @@ export type ReportCardCreateWithoutAcademicYearInput = {
   subjects?: Prisma.ReportCardSubjectCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardUncheckedCreateWithoutAcademicYearInput = {
@@ -1744,6 +1781,7 @@ export type ReportCardUncheckedCreateWithoutAcademicYearInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceUncheckedCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryUncheckedCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardCreateOrConnectWithoutAcademicYearInput = {
@@ -1800,6 +1838,7 @@ export type ReportCardCreateWithoutSemesterInput = {
   subjects?: Prisma.ReportCardSubjectCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardUncheckedCreateWithoutSemesterInput = {
@@ -1829,6 +1868,7 @@ export type ReportCardUncheckedCreateWithoutSemesterInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceUncheckedCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryUncheckedCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardCreateOrConnectWithoutSemesterInput = {
@@ -1885,6 +1925,7 @@ export type ReportCardCreateWithoutGradeInput = {
   subjects?: Prisma.ReportCardSubjectCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardUncheckedCreateWithoutGradeInput = {
@@ -1914,6 +1955,7 @@ export type ReportCardUncheckedCreateWithoutGradeInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceUncheckedCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryUncheckedCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardCreateOrConnectWithoutGradeInput = {
@@ -1970,6 +2012,7 @@ export type ReportCardCreateWithoutSectionInput = {
   subjects?: Prisma.ReportCardSubjectCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardUncheckedCreateWithoutSectionInput = {
@@ -1999,6 +2042,7 @@ export type ReportCardUncheckedCreateWithoutSectionInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceUncheckedCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryUncheckedCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardCreateOrConnectWithoutSectionInput = {
@@ -2055,6 +2099,7 @@ export type ReportCardCreateWithoutEnrollmentInput = {
   subjects?: Prisma.ReportCardSubjectCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardUncheckedCreateWithoutEnrollmentInput = {
@@ -2084,6 +2129,7 @@ export type ReportCardUncheckedCreateWithoutEnrollmentInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceUncheckedCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryUncheckedCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardCreateOrConnectWithoutEnrollmentInput = {
@@ -2140,6 +2186,7 @@ export type ReportCardCreateWithoutSubjectsInput = {
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedReportCardsInput
   attendance?: Prisma.ReportCardAttendanceCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardUncheckedCreateWithoutSubjectsInput = {
@@ -2170,6 +2217,7 @@ export type ReportCardUncheckedCreateWithoutSubjectsInput = {
   updatedAt?: Date | string
   attendance?: Prisma.ReportCardAttendanceUncheckedCreateNestedOneWithoutReportCardInput
   history?: Prisma.ReportCardHistoryUncheckedCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardCreateOrConnectWithoutSubjectsInput = {
@@ -2216,6 +2264,7 @@ export type ReportCardUpdateWithoutSubjectsInput = {
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedReportCardsNestedInput
   attendance?: Prisma.ReportCardAttendanceUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateWithoutSubjectsInput = {
@@ -2246,6 +2295,7 @@ export type ReportCardUncheckedUpdateWithoutSubjectsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attendance?: Prisma.ReportCardAttendanceUncheckedUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUncheckedUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardCreateWithoutAttendanceInput = {
@@ -2276,6 +2326,7 @@ export type ReportCardCreateWithoutAttendanceInput = {
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedReportCardsInput
   subjects?: Prisma.ReportCardSubjectCreateNestedManyWithoutReportCardInput
   history?: Prisma.ReportCardHistoryCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardUncheckedCreateWithoutAttendanceInput = {
@@ -2306,6 +2357,7 @@ export type ReportCardUncheckedCreateWithoutAttendanceInput = {
   updatedAt?: Date | string
   subjects?: Prisma.ReportCardSubjectUncheckedCreateNestedManyWithoutReportCardInput
   history?: Prisma.ReportCardHistoryUncheckedCreateNestedManyWithoutReportCardInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardCreateOrConnectWithoutAttendanceInput = {
@@ -2352,6 +2404,7 @@ export type ReportCardUpdateWithoutAttendanceInput = {
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedReportCardsNestedInput
   subjects?: Prisma.ReportCardSubjectUpdateManyWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateWithoutAttendanceInput = {
@@ -2382,6 +2435,7 @@ export type ReportCardUncheckedUpdateWithoutAttendanceInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subjects?: Prisma.ReportCardSubjectUncheckedUpdateManyWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUncheckedUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardCreateWithoutHistoryInput = {
@@ -2412,6 +2466,7 @@ export type ReportCardCreateWithoutHistoryInput = {
   publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedReportCardsInput
   subjects?: Prisma.ReportCardSubjectCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceCreateNestedOneWithoutReportCardInput
+  documents?: Prisma.ReportDocumentCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardUncheckedCreateWithoutHistoryInput = {
@@ -2442,6 +2497,7 @@ export type ReportCardUncheckedCreateWithoutHistoryInput = {
   updatedAt?: Date | string
   subjects?: Prisma.ReportCardSubjectUncheckedCreateNestedManyWithoutReportCardInput
   attendance?: Prisma.ReportCardAttendanceUncheckedCreateNestedOneWithoutReportCardInput
+  documents?: Prisma.ReportDocumentUncheckedCreateNestedManyWithoutReportCardInput
 }
 
 export type ReportCardCreateOrConnectWithoutHistoryInput = {
@@ -2488,6 +2544,7 @@ export type ReportCardUpdateWithoutHistoryInput = {
   publishedBy?: Prisma.UserUpdateOneWithoutPublishedReportCardsNestedInput
   subjects?: Prisma.ReportCardSubjectUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUpdateOneWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateWithoutHistoryInput = {
@@ -2518,6 +2575,147 @@ export type ReportCardUncheckedUpdateWithoutHistoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subjects?: Prisma.ReportCardSubjectUncheckedUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUncheckedUpdateOneWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutReportCardNestedInput
+}
+
+export type ReportCardCreateWithoutDocumentsInput = {
+  id?: string
+  reportNumber: string
+  periodType: $Enums.ReportPeriodType
+  status?: $Enums.ReportCardStatus
+  overallPercentage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  overallGradePoint?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalSubjects?: number
+  passedSubjects?: number
+  failedSubjects?: number
+  attendancePercentage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  teacherRemarks?: string | null
+  principalRemarks?: string | null
+  generatedAt?: Date | string | null
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutReportCardsInput
+  student: Prisma.StudentCreateNestedOneWithoutReportCardsInput
+  enrollment: Prisma.AcademicEnrollmentCreateNestedOneWithoutReportCardsInput
+  academicYear: Prisma.AcademicYearCreateNestedOneWithoutReportCardsInput
+  semester?: Prisma.SemesterCreateNestedOneWithoutReportCardsInput
+  grade: Prisma.GradeCreateNestedOneWithoutReportCardsInput
+  section: Prisma.SectionCreateNestedOneWithoutReportCardsInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedReportCardsInput
+  publishedBy?: Prisma.UserCreateNestedOneWithoutPublishedReportCardsInput
+  subjects?: Prisma.ReportCardSubjectCreateNestedManyWithoutReportCardInput
+  attendance?: Prisma.ReportCardAttendanceCreateNestedOneWithoutReportCardInput
+  history?: Prisma.ReportCardHistoryCreateNestedManyWithoutReportCardInput
+}
+
+export type ReportCardUncheckedCreateWithoutDocumentsInput = {
+  id?: string
+  schoolId: string
+  studentId: string
+  enrollmentId: string
+  academicYearId: string
+  semesterId?: string | null
+  reportNumber: string
+  periodType: $Enums.ReportPeriodType
+  status?: $Enums.ReportCardStatus
+  gradeId: string
+  sectionId: string
+  overallPercentage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  overallGradePoint?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalSubjects?: number
+  passedSubjects?: number
+  failedSubjects?: number
+  attendancePercentage?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  teacherRemarks?: string | null
+  principalRemarks?: string | null
+  generatedAt?: Date | string | null
+  publishedAt?: Date | string | null
+  publishedById?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  subjects?: Prisma.ReportCardSubjectUncheckedCreateNestedManyWithoutReportCardInput
+  attendance?: Prisma.ReportCardAttendanceUncheckedCreateNestedOneWithoutReportCardInput
+  history?: Prisma.ReportCardHistoryUncheckedCreateNestedManyWithoutReportCardInput
+}
+
+export type ReportCardCreateOrConnectWithoutDocumentsInput = {
+  where: Prisma.ReportCardWhereUniqueInput
+  create: Prisma.XOR<Prisma.ReportCardCreateWithoutDocumentsInput, Prisma.ReportCardUncheckedCreateWithoutDocumentsInput>
+}
+
+export type ReportCardUpsertWithoutDocumentsInput = {
+  update: Prisma.XOR<Prisma.ReportCardUpdateWithoutDocumentsInput, Prisma.ReportCardUncheckedUpdateWithoutDocumentsInput>
+  create: Prisma.XOR<Prisma.ReportCardCreateWithoutDocumentsInput, Prisma.ReportCardUncheckedCreateWithoutDocumentsInput>
+  where?: Prisma.ReportCardWhereInput
+}
+
+export type ReportCardUpdateToOneWithWhereWithoutDocumentsInput = {
+  where?: Prisma.ReportCardWhereInput
+  data: Prisma.XOR<Prisma.ReportCardUpdateWithoutDocumentsInput, Prisma.ReportCardUncheckedUpdateWithoutDocumentsInput>
+}
+
+export type ReportCardUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reportNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  periodType?: Prisma.EnumReportPeriodTypeFieldUpdateOperationsInput | $Enums.ReportPeriodType
+  status?: Prisma.EnumReportCardStatusFieldUpdateOperationsInput | $Enums.ReportCardStatus
+  overallPercentage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  overallGradePoint?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  passedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  failedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  attendancePercentage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  teacherRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  principalRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutReportCardsNestedInput
+  student?: Prisma.StudentUpdateOneRequiredWithoutReportCardsNestedInput
+  enrollment?: Prisma.AcademicEnrollmentUpdateOneRequiredWithoutReportCardsNestedInput
+  academicYear?: Prisma.AcademicYearUpdateOneRequiredWithoutReportCardsNestedInput
+  semester?: Prisma.SemesterUpdateOneWithoutReportCardsNestedInput
+  grade?: Prisma.GradeUpdateOneRequiredWithoutReportCardsNestedInput
+  section?: Prisma.SectionUpdateOneRequiredWithoutReportCardsNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedReportCardsNestedInput
+  publishedBy?: Prisma.UserUpdateOneWithoutPublishedReportCardsNestedInput
+  subjects?: Prisma.ReportCardSubjectUpdateManyWithoutReportCardNestedInput
+  attendance?: Prisma.ReportCardAttendanceUpdateOneWithoutReportCardNestedInput
+  history?: Prisma.ReportCardHistoryUpdateManyWithoutReportCardNestedInput
+}
+
+export type ReportCardUncheckedUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  enrollmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  academicYearId?: Prisma.StringFieldUpdateOperationsInput | string
+  semesterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reportNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  periodType?: Prisma.EnumReportPeriodTypeFieldUpdateOperationsInput | $Enums.ReportPeriodType
+  status?: Prisma.EnumReportCardStatusFieldUpdateOperationsInput | $Enums.ReportCardStatus
+  gradeId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.StringFieldUpdateOperationsInput | string
+  overallPercentage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  overallGradePoint?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  passedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  failedSubjects?: Prisma.IntFieldUpdateOperationsInput | number
+  attendancePercentage?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  teacherRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  principalRemarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  generatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  publishedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subjects?: Prisma.ReportCardSubjectUncheckedUpdateManyWithoutReportCardNestedInput
+  attendance?: Prisma.ReportCardAttendanceUncheckedUpdateOneWithoutReportCardNestedInput
+  history?: Prisma.ReportCardHistoryUncheckedUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardCreateManySchoolInput = {
@@ -2575,6 +2773,7 @@ export type ReportCardUpdateWithoutSchoolInput = {
   subjects?: Prisma.ReportCardSubjectUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateWithoutSchoolInput = {
@@ -2605,6 +2804,7 @@ export type ReportCardUncheckedUpdateWithoutSchoolInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUncheckedUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUncheckedUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateManyWithoutSchoolInput = {
@@ -2688,6 +2888,7 @@ export type ReportCardUpdateWithoutStudentInput = {
   subjects?: Prisma.ReportCardSubjectUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateWithoutStudentInput = {
@@ -2717,6 +2918,7 @@ export type ReportCardUncheckedUpdateWithoutStudentInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUncheckedUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUncheckedUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateManyWithoutStudentInput = {
@@ -2827,6 +3029,7 @@ export type ReportCardUpdateWithoutCreatedByInput = {
   subjects?: Prisma.ReportCardSubjectUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateWithoutCreatedByInput = {
@@ -2857,6 +3060,7 @@ export type ReportCardUncheckedUpdateWithoutCreatedByInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUncheckedUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUncheckedUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateManyWithoutCreatedByInput = {
@@ -2914,6 +3118,7 @@ export type ReportCardUpdateWithoutPublishedByInput = {
   subjects?: Prisma.ReportCardSubjectUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateWithoutPublishedByInput = {
@@ -2944,6 +3149,7 @@ export type ReportCardUncheckedUpdateWithoutPublishedByInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUncheckedUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUncheckedUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateManyWithoutPublishedByInput = {
@@ -3027,6 +3233,7 @@ export type ReportCardUpdateWithoutAcademicYearInput = {
   subjects?: Prisma.ReportCardSubjectUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateWithoutAcademicYearInput = {
@@ -3056,6 +3263,7 @@ export type ReportCardUncheckedUpdateWithoutAcademicYearInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUncheckedUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUncheckedUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateManyWithoutAcademicYearInput = {
@@ -3138,6 +3346,7 @@ export type ReportCardUpdateWithoutSemesterInput = {
   subjects?: Prisma.ReportCardSubjectUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateWithoutSemesterInput = {
@@ -3167,6 +3376,7 @@ export type ReportCardUncheckedUpdateWithoutSemesterInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUncheckedUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUncheckedUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateManyWithoutSemesterInput = {
@@ -3249,6 +3459,7 @@ export type ReportCardUpdateWithoutGradeInput = {
   subjects?: Prisma.ReportCardSubjectUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateWithoutGradeInput = {
@@ -3278,6 +3489,7 @@ export type ReportCardUncheckedUpdateWithoutGradeInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUncheckedUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUncheckedUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateManyWithoutGradeInput = {
@@ -3360,6 +3572,7 @@ export type ReportCardUpdateWithoutSectionInput = {
   subjects?: Prisma.ReportCardSubjectUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateWithoutSectionInput = {
@@ -3389,6 +3602,7 @@ export type ReportCardUncheckedUpdateWithoutSectionInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUncheckedUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUncheckedUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateManyWithoutSectionInput = {
@@ -3471,6 +3685,7 @@ export type ReportCardUpdateWithoutEnrollmentInput = {
   subjects?: Prisma.ReportCardSubjectUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateWithoutEnrollmentInput = {
@@ -3500,6 +3715,7 @@ export type ReportCardUncheckedUpdateWithoutEnrollmentInput = {
   subjects?: Prisma.ReportCardSubjectUncheckedUpdateManyWithoutReportCardNestedInput
   attendance?: Prisma.ReportCardAttendanceUncheckedUpdateOneWithoutReportCardNestedInput
   history?: Prisma.ReportCardHistoryUncheckedUpdateManyWithoutReportCardNestedInput
+  documents?: Prisma.ReportDocumentUncheckedUpdateManyWithoutReportCardNestedInput
 }
 
 export type ReportCardUncheckedUpdateManyWithoutEnrollmentInput = {
@@ -3536,11 +3752,13 @@ export type ReportCardUncheckedUpdateManyWithoutEnrollmentInput = {
 export type ReportCardCountOutputType = {
   subjects: number
   history: number
+  documents: number
 }
 
 export type ReportCardCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   subjects?: boolean | ReportCardCountOutputTypeCountSubjectsArgs
   history?: boolean | ReportCardCountOutputTypeCountHistoryArgs
+  documents?: boolean | ReportCardCountOutputTypeCountDocumentsArgs
 }
 
 /**
@@ -3565,6 +3783,13 @@ export type ReportCardCountOutputTypeCountSubjectsArgs<ExtArgs extends runtime.T
  */
 export type ReportCardCountOutputTypeCountHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ReportCardHistoryWhereInput
+}
+
+/**
+ * ReportCardCountOutputType without action
+ */
+export type ReportCardCountOutputTypeCountDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReportDocumentWhereInput
 }
 
 
@@ -3606,6 +3831,7 @@ export type ReportCardSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   subjects?: boolean | Prisma.ReportCard$subjectsArgs<ExtArgs>
   attendance?: boolean | Prisma.ReportCard$attendanceArgs<ExtArgs>
   history?: boolean | Prisma.ReportCard$historyArgs<ExtArgs>
+  documents?: boolean | Prisma.ReportCard$documentsArgs<ExtArgs>
   _count?: boolean | Prisma.ReportCardCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["reportCard"]>
 
@@ -3725,6 +3951,7 @@ export type ReportCardInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   subjects?: boolean | Prisma.ReportCard$subjectsArgs<ExtArgs>
   attendance?: boolean | Prisma.ReportCard$attendanceArgs<ExtArgs>
   history?: boolean | Prisma.ReportCard$historyArgs<ExtArgs>
+  documents?: boolean | Prisma.ReportCard$documentsArgs<ExtArgs>
   _count?: boolean | Prisma.ReportCardCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ReportCardIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3765,6 +3992,7 @@ export type $ReportCardPayload<ExtArgs extends runtime.Types.Extensions.Internal
     subjects: Prisma.$ReportCardSubjectPayload<ExtArgs>[]
     attendance: Prisma.$ReportCardAttendancePayload<ExtArgs> | null
     history: Prisma.$ReportCardHistoryPayload<ExtArgs>[]
+    documents: Prisma.$ReportDocumentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -4198,6 +4426,7 @@ export interface Prisma__ReportCardClient<T, Null = never, ExtArgs extends runti
   subjects<T extends Prisma.ReportCard$subjectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ReportCard$subjectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportCardSubjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attendance<T extends Prisma.ReportCard$attendanceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ReportCard$attendanceArgs<ExtArgs>>): Prisma.Prisma__ReportCardAttendanceClient<runtime.Types.Result.GetResult<Prisma.$ReportCardAttendancePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   history<T extends Prisma.ReportCard$historyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ReportCard$historyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportCardHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  documents<T extends Prisma.ReportCard$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ReportCard$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4755,6 +4984,30 @@ export type ReportCard$historyArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.ReportCardHistoryScalarFieldEnum | Prisma.ReportCardHistoryScalarFieldEnum[]
+}
+
+/**
+ * ReportCard.documents
+ */
+export type ReportCard$documentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReportDocument
+   */
+  select?: Prisma.ReportDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReportDocument
+   */
+  omit?: Prisma.ReportDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReportDocumentInclude<ExtArgs> | null
+  where?: Prisma.ReportDocumentWhereInput
+  orderBy?: Prisma.ReportDocumentOrderByWithRelationInput | Prisma.ReportDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.ReportDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReportDocumentScalarFieldEnum | Prisma.ReportDocumentScalarFieldEnum[]
 }
 
 /**

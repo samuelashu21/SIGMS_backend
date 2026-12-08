@@ -37,6 +37,7 @@ export type GuardianPermissionMinAggregateOutputType = {
   canReceiveNotifications: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
+  canViewStudentDocuments: boolean | null
 }
 
 export type GuardianPermissionMaxAggregateOutputType = {
@@ -52,6 +53,7 @@ export type GuardianPermissionMaxAggregateOutputType = {
   canReceiveNotifications: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
+  canViewStudentDocuments: boolean | null
 }
 
 export type GuardianPermissionCountAggregateOutputType = {
@@ -67,6 +69,7 @@ export type GuardianPermissionCountAggregateOutputType = {
   canReceiveNotifications: number
   createdAt: number
   updatedAt: number
+  canViewStudentDocuments: number
   _all: number
 }
 
@@ -84,6 +87,7 @@ export type GuardianPermissionMinAggregateInputType = {
   canReceiveNotifications?: true
   createdAt?: true
   updatedAt?: true
+  canViewStudentDocuments?: true
 }
 
 export type GuardianPermissionMaxAggregateInputType = {
@@ -99,6 +103,7 @@ export type GuardianPermissionMaxAggregateInputType = {
   canReceiveNotifications?: true
   createdAt?: true
   updatedAt?: true
+  canViewStudentDocuments?: true
 }
 
 export type GuardianPermissionCountAggregateInputType = {
@@ -114,6 +119,7 @@ export type GuardianPermissionCountAggregateInputType = {
   canReceiveNotifications?: true
   createdAt?: true
   updatedAt?: true
+  canViewStudentDocuments?: true
   _all?: true
 }
 
@@ -202,6 +208,7 @@ export type GuardianPermissionGroupByOutputType = {
   canReceiveNotifications: boolean
   createdAt: Date
   updatedAt: Date
+  canViewStudentDocuments: boolean
   _count: GuardianPermissionCountAggregateOutputType | null
   _min: GuardianPermissionMinAggregateOutputType | null
   _max: GuardianPermissionMaxAggregateOutputType | null
@@ -238,6 +245,7 @@ export type GuardianPermissionWhereInput = {
   canReceiveNotifications?: Prisma.BoolFilter<"GuardianPermission"> | boolean
   createdAt?: Prisma.DateTimeFilter<"GuardianPermission"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"GuardianPermission"> | Date | string
+  canViewStudentDocuments?: Prisma.BoolFilter<"GuardianPermission"> | boolean
   relationship?: Prisma.XOR<Prisma.StudentGuardianRelationshipScalarRelationFilter, Prisma.StudentGuardianRelationshipWhereInput>
 }
 
@@ -254,6 +262,7 @@ export type GuardianPermissionOrderByWithRelationInput = {
   canReceiveNotifications?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  canViewStudentDocuments?: Prisma.SortOrder
   relationship?: Prisma.StudentGuardianRelationshipOrderByWithRelationInput
 }
 
@@ -275,6 +284,7 @@ export type GuardianPermissionWhereUniqueInput = Prisma.AtLeast<{
   canReceiveNotifications?: Prisma.BoolFilter<"GuardianPermission"> | boolean
   createdAt?: Prisma.DateTimeFilter<"GuardianPermission"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"GuardianPermission"> | Date | string
+  canViewStudentDocuments?: Prisma.BoolFilter<"GuardianPermission"> | boolean
   relationship?: Prisma.XOR<Prisma.StudentGuardianRelationshipScalarRelationFilter, Prisma.StudentGuardianRelationshipWhereInput>
 }, "id" | "relationshipId" | "relationshipId_schoolId" | "id_schoolId">
 
@@ -291,6 +301,7 @@ export type GuardianPermissionOrderByWithAggregationInput = {
   canReceiveNotifications?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  canViewStudentDocuments?: Prisma.SortOrder
   _count?: Prisma.GuardianPermissionCountOrderByAggregateInput
   _max?: Prisma.GuardianPermissionMaxOrderByAggregateInput
   _min?: Prisma.GuardianPermissionMinOrderByAggregateInput
@@ -312,6 +323,7 @@ export type GuardianPermissionScalarWhereWithAggregatesInput = {
   canReceiveNotifications?: Prisma.BoolWithAggregatesFilter<"GuardianPermission"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"GuardianPermission"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"GuardianPermission"> | Date | string
+  canViewStudentDocuments?: Prisma.BoolWithAggregatesFilter<"GuardianPermission"> | boolean
 }
 
 export type GuardianPermissionCreateInput = {
@@ -325,6 +337,7 @@ export type GuardianPermissionCreateInput = {
   canReceiveNotifications?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  canViewStudentDocuments?: boolean
   relationship: Prisma.StudentGuardianRelationshipCreateNestedOneWithoutPermissionInput
 }
 
@@ -341,6 +354,7 @@ export type GuardianPermissionUncheckedCreateInput = {
   canReceiveNotifications?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  canViewStudentDocuments?: boolean
 }
 
 export type GuardianPermissionUpdateInput = {
@@ -354,6 +368,7 @@ export type GuardianPermissionUpdateInput = {
   canReceiveNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  canViewStudentDocuments?: Prisma.BoolFieldUpdateOperationsInput | boolean
   relationship?: Prisma.StudentGuardianRelationshipUpdateOneRequiredWithoutPermissionNestedInput
 }
 
@@ -370,6 +385,7 @@ export type GuardianPermissionUncheckedUpdateInput = {
   canReceiveNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  canViewStudentDocuments?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type GuardianPermissionCreateManyInput = {
@@ -385,6 +401,7 @@ export type GuardianPermissionCreateManyInput = {
   canReceiveNotifications?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  canViewStudentDocuments?: boolean
 }
 
 export type GuardianPermissionUpdateManyMutationInput = {
@@ -398,6 +415,7 @@ export type GuardianPermissionUpdateManyMutationInput = {
   canReceiveNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  canViewStudentDocuments?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type GuardianPermissionUncheckedUpdateManyInput = {
@@ -413,6 +431,7 @@ export type GuardianPermissionUncheckedUpdateManyInput = {
   canReceiveNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  canViewStudentDocuments?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type GuardianPermissionNullableScalarRelationFilter = {
@@ -443,6 +462,7 @@ export type GuardianPermissionCountOrderByAggregateInput = {
   canReceiveNotifications?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  canViewStudentDocuments?: Prisma.SortOrder
 }
 
 export type GuardianPermissionMaxOrderByAggregateInput = {
@@ -458,6 +478,7 @@ export type GuardianPermissionMaxOrderByAggregateInput = {
   canReceiveNotifications?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  canViewStudentDocuments?: Prisma.SortOrder
 }
 
 export type GuardianPermissionMinOrderByAggregateInput = {
@@ -473,6 +494,7 @@ export type GuardianPermissionMinOrderByAggregateInput = {
   canReceiveNotifications?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  canViewStudentDocuments?: Prisma.SortOrder
 }
 
 export type GuardianPermissionCreateNestedOneWithoutRelationshipInput = {
@@ -518,6 +540,7 @@ export type GuardianPermissionCreateWithoutRelationshipInput = {
   canReceiveNotifications?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  canViewStudentDocuments?: boolean
 }
 
 export type GuardianPermissionUncheckedCreateWithoutRelationshipInput = {
@@ -531,6 +554,7 @@ export type GuardianPermissionUncheckedCreateWithoutRelationshipInput = {
   canReceiveNotifications?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  canViewStudentDocuments?: boolean
 }
 
 export type GuardianPermissionCreateOrConnectWithoutRelationshipInput = {
@@ -560,6 +584,7 @@ export type GuardianPermissionUpdateWithoutRelationshipInput = {
   canReceiveNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  canViewStudentDocuments?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type GuardianPermissionUncheckedUpdateWithoutRelationshipInput = {
@@ -573,6 +598,7 @@ export type GuardianPermissionUncheckedUpdateWithoutRelationshipInput = {
   canReceiveNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  canViewStudentDocuments?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -590,6 +616,7 @@ export type GuardianPermissionSelect<ExtArgs extends runtime.Types.Extensions.In
   canReceiveNotifications?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  canViewStudentDocuments?: boolean
   relationship?: boolean | Prisma.StudentGuardianRelationshipDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["guardianPermission"]>
 
@@ -606,6 +633,7 @@ export type GuardianPermissionSelectCreateManyAndReturn<ExtArgs extends runtime.
   canReceiveNotifications?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  canViewStudentDocuments?: boolean
   relationship?: boolean | Prisma.StudentGuardianRelationshipDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["guardianPermission"]>
 
@@ -622,6 +650,7 @@ export type GuardianPermissionSelectUpdateManyAndReturn<ExtArgs extends runtime.
   canReceiveNotifications?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  canViewStudentDocuments?: boolean
   relationship?: boolean | Prisma.StudentGuardianRelationshipDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["guardianPermission"]>
 
@@ -638,9 +667,10 @@ export type GuardianPermissionSelectScalar = {
   canReceiveNotifications?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  canViewStudentDocuments?: boolean
 }
 
-export type GuardianPermissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "schoolId" | "relationshipId" | "canViewAcademicRecords" | "canViewAttendance" | "canViewExamResults" | "canViewReportCards" | "canViewTimetable" | "canViewAnnouncements" | "canReceiveNotifications" | "createdAt" | "updatedAt", ExtArgs["result"]["guardianPermission"]>
+export type GuardianPermissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "schoolId" | "relationshipId" | "canViewAcademicRecords" | "canViewAttendance" | "canViewExamResults" | "canViewReportCards" | "canViewTimetable" | "canViewAnnouncements" | "canReceiveNotifications" | "createdAt" | "updatedAt" | "canViewStudentDocuments", ExtArgs["result"]["guardianPermission"]>
 export type GuardianPermissionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   relationship?: boolean | Prisma.StudentGuardianRelationshipDefaultArgs<ExtArgs>
 }
@@ -669,6 +699,7 @@ export type $GuardianPermissionPayload<ExtArgs extends runtime.Types.Extensions.
     canReceiveNotifications: boolean
     createdAt: Date
     updatedAt: Date
+    canViewStudentDocuments: boolean
   }, ExtArgs["result"]["guardianPermission"]>
   composites: {}
 }
@@ -1105,6 +1136,7 @@ export interface GuardianPermissionFieldRefs {
   readonly canReceiveNotifications: Prisma.FieldRef<"GuardianPermission", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"GuardianPermission", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"GuardianPermission", 'DateTime'>
+  readonly canViewStudentDocuments: Prisma.FieldRef<"GuardianPermission", 'Boolean'>
 }
     
 

@@ -521,3 +521,18 @@ export type AnnouncementAttachment = Prisma.AnnouncementAttachmentModel
  * 
  */
 export type AnnouncementPublicationHistory = Prisma.AnnouncementPublicationHistoryModel
+/**
+ * Model StudentDocument
+ * 
+ */
+export type StudentDocument = Prisma.StudentDocumentModel
+/**
+ * Model TeacherDocument
+ * 
+ */
+export type TeacherDocument = Prisma.TeacherDocumentModel
+/**
+ * Model ReportDocument
+ * 
+ */
+export type ReportDocument = Prisma.ReportDocumentModel
